@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next";
+import { PREVIEW_CLIENTS, STUDIO_INFO } from "@/lib/studio-data";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = STUDIO_INFO.domain;
+  const now = new Date();
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${base}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${base}/refund-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 }
+  ];
+
+  const previewRoutes: MetadataRoute.Sitemap = Object.keys(PREVIEW_CLIENTS).map(
+    (slug) => ({
+      url: `${base}/preview/${slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8
+    })
+  );
+
+  return [...staticRoutes, ...previewRoutes];
+}
