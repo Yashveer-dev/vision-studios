@@ -28,7 +28,7 @@ export default function TermsPage() {
 
           <h2>2. Fees & Payment Schedule</h2>
           <p>
-            Standard bespoke website builds are billed at $550 USD (or mutually agreed equivalent in AED/INR), split into a 50% commencement invoice ($275 USD) and a 50% completion balance due upon approval of the live staging link and prior to custom domain transfer. Payments are accepted via PayPal, Wise, Bank Wire, or UPI.
+            Standard bespoke website builds are billed at $600 USD (or mutually agreed equivalent in AED/INR), divided into a $300 USD commencement invoice and a $300 USD completion balance due upon approval of the live staging link and prior to custom domain transfer. Payments are accepted exclusively via PayPal or UPI.
           </p>
 
           <h2>3. Delivery Timeline & Revisions</h2>

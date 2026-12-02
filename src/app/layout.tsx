@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: "%s | VISION Studios"
   },
   description:
-    "Bespoke high-conversion websites and direct WhatsApp booking systems for clinics, architectural studios, and boutique hospitality. Delivered in 48 hours at $550 USD.",
+    "Bespoke high-conversion websites and direct WhatsApp booking systems for clinics, architectural studios, and boutique hospitality. Delivered in 48 hours at $600 USD.",
   openGraph: {
     title: "VISION Studios — Bespoke Web & WhatsApp Booking Architecture",
     description:

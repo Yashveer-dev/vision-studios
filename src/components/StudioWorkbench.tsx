@@ -17,9 +17,9 @@ const SECTORS = [
 ] as const;
 
 const CURRENCIES = [
-  { code: "USD", label: "USD ($550)", total: "$550 USD", deposit: "$275 USD" },
-  { code: "AED", label: "AED (2,020)", total: "AED 2,020", deposit: "AED 1,010" },
-  { code: "INR", label: "INR (₹46,500)", total: "₹46,500", deposit: "₹23,250" }
+  { code: "USD", label: "USD ($600)", total: "$600 USD", deposit: "$300 USD" },
+  { code: "AED", label: "AED (2,200)", total: "AED 2,200", deposit: "AED 1,100" },
+  { code: "INR", label: "INR (₹50,500)", total: "₹50,500", deposit: "₹25,250" }
 ] as const;
 
 export function WorkIndexInteractive() {
@@ -119,7 +119,7 @@ export function EnquiryCard() {
 
   const briefText = [
     `Hello VISION Studios,`,
-    `I would like to commission a 48-hour bespoke website build (${activeCurrency.total}, 50% advance).`,
+    `I would like to commission a 48-hour bespoke website build (${activeCurrency.total}, split ${activeCurrency.deposit} + ${activeCurrency.deposit} via PayPal or UPI).`,
     `Business: ${cleanBrand}`,
     `Sector: ${sector}`,
     `City: ${cleanCity}`,
@@ -148,7 +148,7 @@ export function EnquiryCard() {
       <div className="stock-inner">
         <h3>Commission card</h3>
         <p className="price-sub" style={{ marginTop: "var(--space-2xs)" }}>
-          Fixed fee {activeCurrency.total} ({activeCurrency.deposit} to begin, balance on live domain handoff).
+          Fixed fee {activeCurrency.total}, divided {activeCurrency.deposit} to start and {activeCurrency.deposit} on live domain handoff via PayPal or UPI.
         </p>
 
         <div className="field-group">

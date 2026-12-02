@@ -28,7 +28,7 @@ export default function PrivacyPage() {
 
           <h2>2. Payment Processing</h2>
           <p>
-            All card and international transfers are processed directly by regulated payment providers including PayPal and Wise. VISION Studios never stores raw credit card numbers or banking credentials.
+            All international card and domestic transfers are processed directly by regulated payment providers — PayPal and UPI. VISION Studios never stores raw credit card numbers or banking credentials.
           </p>
 
           <h2>3. Data Deletion & Contact</h2>

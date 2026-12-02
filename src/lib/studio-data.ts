@@ -65,10 +65,10 @@ export const STUDIO_INFO = {
   whatsappDigits: "917398201362",
   whatsappDisplay: "+91 73982 01362",
   turnaround: "48 hours",
-  standardPriceUsd: 550,
-  standardPriceAed: 2020,
-  depositUsd: 275,
-  paymentMethods: "PayPal, Wise, Bank Wire, UPI"
+  standardPriceUsd: 600,
+  standardPriceAed: 2200,
+  depositUsd: 300,
+  paymentMethods: "PayPal & UPI"
 } as const;
 
 export function buildWhatsappHref(digits: string, message: string): string {

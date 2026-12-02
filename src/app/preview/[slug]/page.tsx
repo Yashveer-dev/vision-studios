@@ -84,7 +84,7 @@ export default async function ClientPreviewPage({
               className="link-slate"
               style={{ minHeight: "auto" }}
             >
-              Launch on your domain in 48 hours ($550)
+              Launch on your domain in 48 hours ($600)
             </a>
           </div>
         </div>

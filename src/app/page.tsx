@@ -14,7 +14,7 @@ import {
 export default function HomePage() {
   const directWa = buildWhatsappHref(
     STUDIO_INFO.whatsappDigits,
-    "Hello VISION Studios, I would like to discuss a 48-hour bespoke website build ($550 USD)."
+    "Hello VISION Studios, I would like to discuss a 48-hour bespoke website build ($600 USD — $300 + $300 via PayPal or UPI)."
   );
 
   const uniqueCredits = Array.from(
@@ -75,7 +75,7 @@ export default function HomePage() {
                 </a>
               </div>
               <p className="hero-note num">
-                Fixed studio fee $550 USD, staged on a live preview before domain handoff.
+                Fixed studio fee $600 USD ($300 to start, $300 on live domain handoff) via PayPal or UPI.
               </p>
             </div>
 
@@ -131,14 +131,14 @@ export default function HomePage() {
             <div>
               <h2>Transparent studio fee</h2>
               <p className="price-figure num" style={{ marginTop: "var(--space-lg)" }}>
-                $550
+                $600
               </p>
               <p className="price-sub">
-                USD flat fee (approx. AED 2,020). Split 50% to begin and 50% on
+                USD flat fee (approx. AED 2,200). Divided $300 to begin and $300 on
                 custom domain launch.
               </p>
               <p className="price-sub" style={{ marginTop: "var(--space-sm)" }}>
-                Accepted worldwide via {STUDIO_INFO.paymentMethods}.
+                Accepted via {STUDIO_INFO.paymentMethods}.
               </p>
               <div style={{ marginTop: "var(--space-xl)" }}>
                 <a
@@ -169,7 +169,7 @@ export default function HomePage() {
               <h2>Start your 48-hour build</h2>
               <p className="section-intro" style={{ marginTop: "var(--space-md)" }}>
                 Send your business name and current link. We reply directly on
-                WhatsApp with your staging timeline and PayPal or Wise invoice.
+                WhatsApp with your staging timeline and PayPal or UPI payment link.
               </p>
 
               <div className="ruled" style={{ marginTop: "var(--space-xl)" }}>
