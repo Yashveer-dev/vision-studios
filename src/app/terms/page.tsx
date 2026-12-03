@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <>
+    <div className="light-page">
       <header className="slab-nav">
         <div className="container slab-nav-inner">
           <Link href="/" className="brand-mark">{STUDIO_INFO.brand}</Link>
@@ -48,6 +48,6 @@ export default function TermsPage() {
           </p>
         </article>
       </main>
-    </>
+    </div>
   );
 }

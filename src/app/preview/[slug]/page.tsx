@@ -64,7 +64,7 @@ export default async function ClientPreviewPage({
   };
 
   return (
-    <>
+    <div className="light-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(previewSchema) }}
@@ -252,6 +252,6 @@ export default async function ClientPreviewPage({
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }
