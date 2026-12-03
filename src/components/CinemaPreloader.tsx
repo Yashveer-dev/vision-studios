@@ -48,7 +48,6 @@ export function CinemaPreloader({ onReveal }: CinemaPreloaderProps) {
     const tick = (now: number) => {
       const elapsed = now - start;
       const rawRatio = Math.min(1, elapsed / minDuration);
-      // Smooth ease-out curve that holds at 94 until assetsReady flips true
       const eased = 1 - Math.pow(1 - rawRatio, 3);
       const target = assetsReady ? Math.round(eased * 100) : Math.min(94, Math.round(eased * 94));
       setProgress(target);

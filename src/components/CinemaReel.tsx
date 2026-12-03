@@ -173,8 +173,9 @@ export function CinemaReel() {
         });
 
         openTl
-          .to(
+          .fromTo(
             scene1LayerRef.current,
+            { scale: 1, opacity: 1, y: 0 },
             {
               scale: isMobile ? 1.18 : 1.32,
               opacity: 0,
@@ -458,17 +459,16 @@ export function CinemaReel() {
             SCENE 1 + SCENE 2: PINNED CONTINUOUS OPENING -> Z-ZOOM ARRIVAL
            ============================================================ */}
         <section ref={openingPinRef} className="scene-opening-pin">
-          {/* SCENE 1 LAYER */}
-          <div
-            ref={scene1LayerRef}
-            className="scene-layer"
-            style={{
-              opacity: revealed ? 1 : 0,
-              transform: revealed ? "translate3d(0,0,0)" : "translate3d(0,22px,0)",
-              transition: "opacity 0.85s var(--ease-cinema), transform 0.85s var(--ease-cinema)"
-            }}
-          >
-            <div className="s1-grid">
+          {/* SCENE 1 LAYER (owned exclusively by GSAP ScrollTrigger — never conflicts with React state) */}
+          <div ref={scene1LayerRef} className="scene-layer">
+            <div
+              className="s1-grid"
+              style={{
+                opacity: revealed ? 1 : 0.01,
+                transform: revealed ? "translate3d(0,0,0)" : "translate3d(0,20px,0)",
+                transition: "opacity 0.75s var(--ease-cinema), transform 0.75s var(--ease-cinema)"
+              }}
+            >
               <div>
                 <div className="s1-kicker">
                   <Sparkles size={14} />
