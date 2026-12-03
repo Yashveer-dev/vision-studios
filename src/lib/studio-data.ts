@@ -282,5 +282,105 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     addressLine: "Private Ridge Estate, Rajasthan / Uttarakhand",
     previewNote:
       "Direct-booking stay demo built by VISION Studios — live in 48 hours."
+  },
+  "amir-beladi-dubai": {
+    slug: "amir-beladi-dubai",
+    brandName: "Amir Beladi Polyclinic",
+    city: "Al Wasl Road, Jumeirah, Dubai",
+    regionLabel: "Private redesign preview prepared by VISION Studios",
+    niche: "clinic",
+    headline: "Dental, derma & aesthetic care on Al Wasl Road.",
+    subheadline:
+      "Private consultations across smile design, dermatology, and hair restoration — booked directly on WhatsApp in thirty seconds.",
+    storyLead:
+      "Calm clinical presence engineered for Jumeirah patients browsing from Instagram and Google Maps.",
+    storyBody:
+      "Patients choose their department, select a convenient window between 10:30 AM and 8:00 PM, and send a formatted WhatsApp consultation request directly to your Jumeirah reception desk.",
+    whatsappNumber: "971548881488",
+    currency: "AED",
+    rateLabel: "Open daily · 10:30 AM – 8:00 PM",
+    nightlyOrConsultPrice: 350,
+    heroImage: {
+      src: "/images/clinic-dubai.webp",
+      alt: "Calm sunlit travertine clinic reception in Jumeirah Dubai"
+    },
+    secondaryImage: {
+      src: "/images/interiors-dubai.webp",
+      alt: "Minimalist private consultation suite"
+    },
+    offerings: [
+      {
+        number: "01",
+        name: "Cosmetic Dentistry & Smile Care",
+        detail: "Veneers, digital smile diagnostics, implants, and restorative dental protocols.",
+        durationOrRate: "Jumeirah Suite"
+      },
+      {
+        number: "02",
+        name: "Clinical Dermatology & Skin",
+        detail: "Targeted laser treatments, medical facials, and bespoke skin restoration.",
+        durationOrRate: "By Appointment"
+      },
+      {
+        number: "03",
+        name: "Hair & Aesthetic Wellness",
+        detail: "Specialist scalp therapy, injectables, and tailored non-surgical rejuvenation.",
+        durationOrRate: "Daily 10:30–20:00"
+      }
+    ],
+    hours: [
+      { day: "Monday to Sunday", time: "10:30 to 20:00" },
+      { day: "WhatsApp Reception", time: "+971 54 888 1488" }
+    ],
+    addressLine: "Al Wasl Road, Jumeirah, Dubai, UAE",
+    previewNote:
+      "Prepared exclusively for Amir Beladi Polyclinic by VISION Studios — ready to connect to your domain in 48 hours."
+  },
+  "lvl11-interiors-dubai": {
+    slug: "lvl11-interiors-dubai",
+    brandName: "LVL11 Interior Design",
+    city: "Dubai, UAE",
+    regionLabel: "Private flagship preview prepared by VISION Studios",
+    niche: "interiors",
+    headline: "Minimalist Dubai interiors, crafted for living & short-stay ROI.",
+    subheadline:
+      "Turnkey interior styling for Dubai residences and luxury Airbnb properties — book a site walkthrough directly on WhatsApp.",
+    storyLead:
+      "Turn Instagram Reel viewers into qualified villa & Airbnb furnishing consultations without sending them to an unbranded email address.",
+    storyBody:
+      "Homeowners and Airbnb investors browse your aesthetic, choose residential or short-stay furnishing scope, and land a structured project brief straight into your WhatsApp.",
+    whatsappNumber: "971526051603",
+    currency: "AED",
+    rateLabel: "Private Dubai site walkthroughs by appointment",
+    nightlyOrConsultPrice: 1500,
+    heroImage: {
+      src: "/images/interiors-dubai.webp",
+      alt: "Minimalist Dubai luxury residential living room in travertine and pale oak"
+    },
+    secondaryImage: {
+      src: "/images/clinic-dubai.webp",
+      alt: "Sunlit warm stone interior hallway"
+    },
+    offerings: [
+      {
+        number: "01",
+        name: "Luxury Airbnb & Holiday-Home Styling",
+        detail: "Turnkey minimalist furnishing engineered to command premium nightly rates in Dubai.",
+        durationOrRate: "Fast Turnkey"
+      },
+      {
+        number: "02",
+        name: "Private Apartment & Villa Design",
+        detail: "Full material palette, custom furniture sourcing, lighting, and handover styling.",
+        durationOrRate: "Bespoke Scope"
+      }
+    ],
+    hours: [
+      { day: "Monday to Saturday", time: "09:30 to 19:00" },
+      { day: "Direct Studio WhatsApp", time: "+971 52 605 1603" }
+    ],
+    addressLine: "Dubai, United Arab Emirates",
+    previewNote:
+      "Prepared exclusively for LVL11 Interior Design by VISION Studios — ready to go live on your custom domain in 48 hours."
   }
 };
