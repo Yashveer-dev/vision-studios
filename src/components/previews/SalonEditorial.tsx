@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -13,6 +13,7 @@ import {
 import { buildWhatsappHref, type SalonPreviewConfig } from "@/lib/studio-data";
 
 export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
+  const [customBrand, setCustomBrand] = useState(config.brandName);
   const [selectedIds, setSelectedIds] = useState<string[]>([
     config.rituals[0]?.id,
     config.rituals[2]?.id
@@ -23,6 +24,11 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
   const [privateSuite, setPrivateSuite] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState(config.timeSlots[0]);
   const [guestName, setGuestName] = useState("");
+
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get("for")?.trim();
+    if (f) setCustomBrand(f);
+  }, []);
 
   const toggleRitual = (id: string) => {
     setSelectedIds((prev) =>
@@ -35,21 +41,21 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
   };
 
   const chosenRituals = config.rituals.filter((r) => selectedIds.includes(r.id));
-  const totalAed = chosenRituals.reduce((acc, r) => acc + r.priceAed, 0);
+  const totalUsd = chosenRituals.reduce((acc, r) => acc + r.priceUsd, 0);
   const totalMin = chosenRituals.reduce((acc, r) => acc + r.durationMin, 0);
   const hrs = Math.floor(totalMin / 60);
   const mins = totalMin % 60;
   const durationText = hrs > 0 ? `${hrs}h ${mins > 0 ? `${mins}m` : ""}`.trim() : `${mins}m`;
 
   const waMsg = [
-    `Hello ${config.brandName},`,
+    `Hello ${customBrand},`,
     `I'd like to lock a chair appointment:`,
     `Guest: ${guestName.trim() || "Client"}`,
     `Rituals: ${chosenRituals.map((r) => r.name).join(" + ")}`,
     `Stylist: ${selectedStylist}`,
     `Preferred Time: ${selectedSlot}`,
-    privateSuite ? `Private Ladies' / Hijabi Suite: Yes please` : null,
-    `Estimated Total: AED ${totalAed.toLocaleString("en-US")} (${durationText})`
+    privateSuite ? `Private Ladies' / VIP Suite: Yes please` : null,
+    `Estimated Total: $${totalUsd.toLocaleString("en-US")} (${durationText})`
   ]
     .filter(Boolean)
     .join("\n");
@@ -63,17 +69,20 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
         <div className="vs-claim-inner">
           <span className="vs-claim-left">
             <span className="vs-claim-dot" aria-hidden="true" />
-            <span>Luxury Salon Flagship Engine · by VISION Studios</span>
+            <span>
+              Boutique &amp; Salon Edition
+              {customBrand !== config.brandName ? ` · Preview for ${customBrand}` : " · by VISION Studios"}
+            </span>
           </span>
           <div className="vs-claim-actions">
-            <Link href={`/?for=${config.slug}&cur=AED`} className="vs-claim-back">
-              Back to VISION Studios
+            <Link href={`/?for=${encodeURIComponent(customBrand)}`} className="vs-claim-back">
+              VISION Studios
             </Link>
             <Link
-              href={`/?for=${config.slug}&cur=AED#commission`}
+              href={`/?for=${encodeURIComponent(customBrand)}#commission`}
               className="vs-claim-cta"
             >
-              <span>Launch for your salon in 48h (AED 2,200)</span>
+              <span>Launch in 48h ($1,000 + $50/mo)</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -83,7 +92,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
       {/* Editorial Salon Masthead */}
       <header className="sl-masthead">
         <div className="pv-wrap sl-masthead-inner">
-          <span className="sl-wordmark">{config.brandName}</span>
+          <span className="sl-wordmark">{customBrand}</span>
           <span className="sl-suite-tag">{config.privateSuiteLabel}</span>
           <a
             href="#chair-menu"
@@ -101,7 +110,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
             }}
           >
             <span className="num">
-              Chair Bag ({chosenRituals.length} · AED {totalAed.toLocaleString("en-US")})
+              Chair Bag ({chosenRituals.length} · ${totalUsd.toLocaleString("en-US")})
             </span>
           </a>
         </div>
@@ -229,7 +238,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
 
                       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                         <span className="num" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>
-                          AED {ritual.priceAed}
+                          ${ritual.priceUsd}
                         </span>
                         <button
                           type="button"
@@ -282,7 +291,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                   <div key={r.id} style={{ display: "flex", justifyContent: "space-between", gap: 10 }}>
                     <span>{r.name}</span>
                     <span className="num" style={{ color: "var(--sl-rose)" }}>
-                      AED {r.priceAed}
+                      ${r.priceUsd}
                     </span>
                   </div>
                 ))}
@@ -314,7 +323,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                   className="num"
                   style={{ fontFamily: "var(--font-serif)", fontSize: "2.1rem" }}
                 >
-                  AED {totalAed.toLocaleString("en-US")}
+                  ${totalUsd.toLocaleString("en-US")}
                 </span>
               </div>
 

@@ -6,9 +6,8 @@ import {
   ArrowUpRight,
   Clock,
   ExternalLink,
-  Globe,
+  Film,
   Mail,
-  MessageCircle,
   Monitor,
   MoveHorizontal,
   ShieldCheck,
@@ -24,21 +23,19 @@ import {
   type IslandZone
 } from "@/components/DynamicIsland";
 import {
-  FLAGSHIP_WORLDS,
+  DOMAIN_WORLDS,
   HERO_COMPARE_PRESETS,
   LIVE_PROOF,
   MARQUEE_ITEMS,
   PAYBACK_BENCHMARKS,
-  PREVIEW_CLIENTS,
-  STUDIO_INFO,
-  buildWhatsappHref
+  STUDIO_INFO
 } from "@/lib/studio-data";
 
 const SECTORS = [
-  "Aesthetic / Dental Clinic",
-  "Interior & Architecture",
-  "Luxury Salon & Spa",
-  "Boutique Villa / Stay"
+  "Clinic / Med-Spa",
+  "Interior Designer / Architect",
+  "Boutique / Luxury Salon",
+  "Airbnb / Luxury Villa"
 ] as const;
 
 function computeDeliverySlot(): { weekday: string; shortDate: string; full: string } {
@@ -57,10 +54,11 @@ export function StudioExperience() {
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [vipBrand, setVipBrand] = useState<string | null>(null);
+  const [includeWalkthrough, setIncludeWalkthrough] = useState(false);
   const [delivery, setDelivery] = useState(() => ({
-    weekday: "Saturday",
-    shortDate: "Dec 5",
-    full: "Saturday, Dec 5"
+    weekday: "Sunday",
+    shortDate: "Dec 6",
+    full: "Sunday, Dec 6"
   }));
 
   // Zero-lag 0% -> 100% Hero Comparison Slider (pure DOM refs — zero React re-renders!)
@@ -71,7 +69,7 @@ export function StudioExperience() {
   const comparePctRef = useRef(26);
   const draggingRef = useRef(false);
 
-  // Interactive 1-Booking Payback Calculator inside Pricing Bento
+  // Interactive 1-Client Payback Calculator
   const [paybackIdx, setPaybackIdx] = useState(0);
 
   // In-Place Interactive Desktop / 390px iPhone Preview Modal
@@ -82,7 +80,7 @@ export function StudioExperience() {
   } | null>(null);
   const [modalDevice, setModalDevice] = useState<"desktop" | "mobile">("desktop");
 
-  // Commission Sheet State
+  // Commission Sheet State (Email-First International Concierge)
   const [sector, setSector] = useState<string>(SECTORS[0]);
   const [brandName, setBrandName] = useState("");
   const [city, setCity] = useState("");
@@ -105,7 +103,7 @@ export function StudioExperience() {
     []
   );
 
-  // Dynamic +48h date, Timezone-Smart Currency Auto-Detection (Dubai -> AED, India -> INR), & ?for=[slug] VIP Continuity
+  // Dynamic +48h date, Timezone-Smart Currency Auto-Detection (UAE -> AED, India -> INR, US/Global -> USD), & ?for= VIP Banner
   useEffect(() => {
     setDelivery(computeDeliverySlot());
 
@@ -126,19 +124,13 @@ export function StudioExperience() {
       }
     }
 
-    const forSlug = params.get("for");
-    if (forSlug && PREVIEW_CLIENTS[forSlug]) {
-      const cfg = PREVIEW_CLIENTS[forSlug];
-      setVipBrand(cfg.brandName);
-      setBrandName(cfg.brandName);
-      setCity(cfg.city);
-      if (cfg.template === "clinic") setSector(SECTORS[0]);
-      if (cfg.template === "interiors") setSector(SECTORS[1]);
-      if (cfg.template === "salon") setSector(SECTORS[2]);
+    const forName = params.get("for")?.trim();
+    if (forName) {
+      setVipBrand(forName);
+      setBrandName(forName);
     }
   }, []);
 
-  // Close modal on Escape
   useEffect(() => {
     if (!modalDemo) return;
     const onKey = (e: KeyboardEvent) => {
@@ -239,24 +231,26 @@ export function StudioExperience() {
       ? activePayback.avgTicketInr
       : activePayback.avgTicketUsd;
 
-  const cleanBrand = brandName.trim() || "Your Clinic or Studio";
-  const cleanCity = city.trim() || "Dubai";
+  const cleanBrand = brandName.trim() || "Your Brand";
+  const cleanCity = city.trim() || "Global / GCC / US";
   const cleanHandle = handle.trim();
 
   const executiveBrief = [
     `Hi VISION Studios,`,
-    `Booking a 48-hour website build (${curr.total} — ${curr.splitText} via PayPal or UPI, plus ${curr.annualCare} hosting & domain care).`,
+    `Commissioning a 48-hour flagship website (${curr.total} — ${curr.splitText} via PayPal or UPI, plus ${curr.monthlyCare} managed cloud & priority updates).`,
+    includeWalkthrough
+      ? `Add-On: Cinematic Walkthrough Film (${curr.walkthroughAddOn})`
+      : null,
     `Business: ${cleanBrand}`,
-    `Type: ${sector}`,
+    `Domain: ${sector}`,
     `City: ${cleanCity}`,
-    cleanHandle ? `Link / IG: ${cleanHandle}` : null
+    cleanHandle ? `Current Link / IG: ${cleanHandle}` : null
   ]
     .filter(Boolean)
     .join("\n");
 
-  const whatsappUrl = buildWhatsappHref(STUDIO_INFO.whatsappDigits, executiveBrief);
   const mailtoUrl = `mailto:${STUDIO_INFO.email}?subject=${encodeURIComponent(
-    `48-Hour Build — ${cleanBrand}`
+    `48-Hour Flagship Brief — ${cleanBrand}`
   )}&body=${encodeURIComponent(executiveBrief)}`;
 
   const handleCopyBrief = async () => {
@@ -281,13 +275,13 @@ export function StudioExperience() {
         currency={currency}
         onChangeCurrency={setCurrency}
         onJump={jumpTo}
-        whatsappHref={whatsappUrl}
+        mailtoHref={mailtoUrl}
         deliveryDateLabel={delivery.full}
       />
 
       <main>
         {/* ============================================================
-            HERO — AIRY DAYLIGHT + 4-NICHE 0%->100% REALISTIC COMPARISON
+            HERO — AIRY DAYLIGHT + 4-DOMAIN 0%->100% COMPARISON
            ============================================================ */}
         <section ref={heroRef} data-zone="hero" className="hero-daylight">
           <div
@@ -299,7 +293,6 @@ export function StudioExperience() {
                 "opacity 0.5s var(--ease-cinema), transform 0.5s var(--ease-cinema)"
             }}
           >
-            {/* Desktop Currency Switcher (hidden on 390px mobile — accessible cleanly inside Dynamic Island!) */}
             <div className="hero-utility-right hero-hide-mobile">
               <div
                 className="currency-switch-inline"
@@ -323,7 +316,7 @@ export function StudioExperience() {
               <div className="vip-welcome-pill">
                 <span className="island-live-dot" />
                 <span>
-                  Custom flagship for <strong>{vipBrand}</strong> is staged — ready to launch by{" "}
+                  Prepared for <strong>{vipBrand}</strong> — your live build can be deployed by{" "}
                   <strong>{delivery.full}</strong>.
                 </span>
               </div>
@@ -336,15 +329,16 @@ export function StudioExperience() {
                 </h1>
 
                 <p className="hero-sub">
-                  Bespoke design &amp; direct WhatsApp booking, live by{" "}
+                  Bespoke digital flagships for clinics, designers, boutiques &amp;
+                  luxury villas — live by{" "}
                   <strong style={{ color: "var(--ink-primary)", fontWeight: 600 }}>
                     {delivery.full}
                   </strong>{" "}
-                  —{" "}
+                  at{" "}
                   <strong className="num" style={{ color: "var(--ink-primary)", fontWeight: 600 }}>
                     {curr.total}
                   </strong>{" "}
-                  ({curr.splitText}).
+                  ({curr.splitText}) + {curr.monthlyCare}.
                 </p>
 
                 <div className="hero-cta-row">
@@ -361,15 +355,15 @@ export function StudioExperience() {
                     className="btn-quiet"
                     onClick={() => jumpTo("proof")}
                   >
-                    <span>Test 3 live worlds</span>
+                    <span>Explore 4 domains</span>
                   </button>
                 </div>
               </div>
 
-              {/* Zero-Lag 0% -> 100% Realistic Before/After Comparison */}
+              {/* Zero-Lag 0% -> 100% Domain Comparison */}
               <div className="compare-wrap">
                 <div className="compare-niche-bar">
-                  <div className="compare-tabs" role="tablist" aria-label="Industry preview">
+                  <div className="compare-tabs" role="tablist" aria-label="Domain preview">
                     {HERO_COMPARE_PRESETS.map((preset, idx) => (
                       <button
                         key={preset.id}
@@ -398,7 +392,7 @@ export function StudioExperience() {
                       });
                     }}
                   >
-                    Test demo <ArrowUpRight size={12} />
+                    Open world <ArrowUpRight size={12} />
                   </button>
                 </div>
 
@@ -445,7 +439,6 @@ export function StudioExperience() {
                     </div>
                   </div>
 
-                  {/* Realistic Niche "Before" Anti-Template (NO fake grey skeleton bars!) */}
                   <div
                     ref={beforeLayerRef}
                     className="compare-layer compare-before"
@@ -490,7 +483,6 @@ export function StudioExperience() {
             </div>
           </div>
 
-          {/* 0KB JS Smooth Kinetic Marquee */}
           <div className="magic-marquee" aria-hidden="true">
             <div className="magic-marquee-track">
               {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
@@ -504,19 +496,18 @@ export function StudioExperience() {
         </section>
 
         {/* ============================================================
-            3 BESPOKE INDUSTRY WORLDS + 2 LIVE DEPLOYED SYSTEMS
+            4 PURE DOMAIN WORLDS + 2 LIVE PRODUCTION SYSTEMS
            ============================================================ */}
         <section ref={proofRef} id="proof" data-zone="proof" className="band-section band-recessed">
           <div className="vs-container">
             <div className="section-title-row" data-reveal>
               <h2 className="section-h2">
-                Three distinct worlds. <em>Zero templates.</em>
+                Four dedicated domains. <em>Zero templates.</em>
               </h2>
             </div>
 
-            {/* 3 Interactive Flagship Worlds (Clinic · Interiors · Salon) with In-Place Desktop/390px Switcher! */}
-            <div className="worlds-3-grid">
-              {FLAGSHIP_WORLDS.map((w) => (
+            <div className="worlds-4-grid">
+              {DOMAIN_WORLDS.map((w) => (
                 <article
                   key={w.id}
                   className="world-card"
@@ -525,7 +516,7 @@ export function StudioExperience() {
                     setModalDevice("desktop");
                     setModalDemo({
                       title: w.title,
-                      subtitle: `${w.label} · ${w.location}`,
+                      subtitle: w.label,
                       href: w.href
                     });
                   }}
@@ -546,19 +537,19 @@ export function StudioExperience() {
                           setModalDevice("desktop");
                           setModalDemo({
                             title: w.title,
-                            subtitle: `${w.label} · ${w.location}`,
+                            subtitle: w.label,
                             href: w.href
                           });
                         }}
                       >
-                        Preview Desktop / Mobile <ArrowUpRight size={13} />
+                        Desktop / Mobile <ArrowUpRight size={13} />
                       </button>
                       <Link
                         href={w.href}
                         className="world-direct-link"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        Full page
+                        Open {w.href}
                       </Link>
                     </div>
                   </div>
@@ -566,7 +557,6 @@ export function StudioExperience() {
               ))}
             </div>
 
-            {/* 2 Live Production Systems (Real Screenshots inside Safari Border-Beam Frames) */}
             <div
               className="section-title-row"
               style={{ marginTop: "clamp(48px, 6vw, 76px)" }}
@@ -625,7 +615,7 @@ export function StudioExperience() {
         </section>
 
         {/* ============================================================
-            MAGIC UI BENTO PRICING + INTERACTIVE 1-BOOKING PAYBACK + $50/YR CARE
+            PRICING & MONTHLY PASSIVE CARE ($1,000 + $50/mo + $500 VIDEO)
            ============================================================ */}
         <section ref={termsRef} id="terms" data-zone="terms" className="band-section">
           <div className="vs-container">
@@ -646,11 +636,25 @@ export function StudioExperience() {
                   <div className="annual-care-box">
                     <div className="annual-care-head">
                       <ShieldCheck size={17} style={{ color: "var(--accent-live)" }} />
-                      <strong>Hosting, Domain &amp; Deployment Care</strong>
+                      <strong>Managed Cloud, SSL &amp; Priority Updates</strong>
                     </div>
                     <div className="annual-care-row">
-                      <span>Global CDN, SSL &amp; quarterly updates</span>
-                      <strong className="num">{curr.annualCare}</strong>
+                      <span>Global CDN, SSL, domain care &amp; monthly tweaks</span>
+                      <strong className="num">{curr.monthlyCare}</strong>
+                    </div>
+                  </div>
+
+                  <div
+                    className="annual-care-box"
+                    style={{ marginTop: 12, background: "var(--bg-surface)" }}
+                  >
+                    <div className="annual-care-head">
+                      <Film size={17} style={{ color: "var(--accent-live)" }} />
+                      <strong>Optional: Cinematic Walkthrough Film</strong>
+                    </div>
+                    <div className="annual-care-row">
+                      <span>For Interior Designers &amp; Luxury Villas</span>
+                      <strong className="num">{curr.walkthroughAddOn}</strong>
                     </div>
                   </div>
                 </div>
@@ -666,9 +670,7 @@ export function StudioExperience() {
                 </button>
               </div>
 
-              {/* 4-Tile Interactive Magic UI Bento Grid */}
               <div className="magic-bento-grid">
-                {/* Tile 1: Live Dynamic +48h Timeline */}
                 <div className="bento-tile" data-reveal>
                   <div className="bento-icon-wrap">
                     <Clock size={18} />
@@ -696,7 +698,6 @@ export function StudioExperience() {
                   </div>
                 </div>
 
-                {/* Tile 2: Interactive 1-Booking Payback Calculator */}
                 <div className="bento-tile" data-reveal>
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                     {PAYBACK_BENCHMARKS.map((pb, idx) => (
@@ -706,11 +707,7 @@ export function StudioExperience() {
                         className={`mini-tab-chip ${paybackIdx === idx ? "is-active" : ""}`}
                         onClick={() => setPaybackIdx(idx)}
                       >
-                        {pb.id === "clinic"
-                          ? "Clinic"
-                          : pb.id === "interiors"
-                          ? "Interiors"
-                          : "Salon"}
+                        {pb.label}
                       </button>
                     ))}
                   </div>
@@ -723,7 +720,6 @@ export function StudioExperience() {
                   <div className="bento-mini-meta">{activePayback.note}</div>
                 </div>
 
-                {/* Tile 3: Speed & Google Maps */}
                 <div className="bento-tile" data-reveal>
                   <div className="bento-icon-wrap">
                     <Zap size={18} />
@@ -737,14 +733,13 @@ export function StudioExperience() {
                   </div>
                 </div>
 
-                {/* Tile 4: Managed Edge & Custom Domain */}
                 <div className="bento-tile" data-reveal>
                   <div className="bento-icon-wrap">
-                    <Globe size={18} />
+                    <Film size={18} />
                   </div>
-                  <div className="bento-title">100% Ownership &amp; Edge SSL</div>
+                  <div className="bento-title">3D / Villa Walkthrough Film</div>
                   <div className="bento-wa-demo num">
-                    <span>Full source code · {curr.annualCare}</span>
+                    <span>Optional add-on · {curr.walkthroughAddOn}</span>
                   </div>
                 </div>
               </div>
@@ -753,7 +748,7 @@ export function StudioExperience() {
         </section>
 
         {/* ============================================================
-            COMMISSION SHEET — LIVE DYNAMIC DATE + WHATSAPP PREVIEW
+            EMAIL-FIRST INTERNATIONAL COMMISSION SHEET
            ============================================================ */}
         <section
           ref={commissionRef}
@@ -772,7 +767,7 @@ export function StudioExperience() {
               <div className="commission-card" data-reveal>
                 <div className="field-wrap" style={{ marginTop: 0 }}>
                   <span className="field-caption">
-                    Currency ({curr.splitText} · +{curr.annualCare})
+                    Currency ({curr.splitText} · +{curr.monthlyCare})
                   </span>
                   <div className="chip-set">
                     {(["USD", "AED", "INR"] as CurrencyCode[]).map((code) => (
@@ -790,7 +785,7 @@ export function StudioExperience() {
                 </div>
 
                 <div className="field-wrap">
-                  <span className="field-caption">Category</span>
+                  <span className="field-caption">Domain</span>
                   <div className="chip-set">
                     {SECTORS.map((item) => (
                       <button
@@ -808,11 +803,11 @@ export function StudioExperience() {
 
                 <div className="input-pair" style={{ marginTop: 18 }}>
                   <label className="field-wrap" style={{ marginTop: 0 }}>
-                    <span className="field-caption">Brand, clinic, or salon name</span>
+                    <span className="field-caption">Brand or studio name</span>
                     <input
                       type="text"
                       className="clean-input"
-                      placeholder="e.g. Your Clinic or Studio"
+                      placeholder="e.g. Your Brand"
                       value={brandName}
                       onChange={(e) => setBrandName(e.target.value)}
                     />
@@ -823,7 +818,7 @@ export function StudioExperience() {
                     <input
                       type="text"
                       className="clean-input"
-                      placeholder="e.g. Dubai / Udaipur"
+                      placeholder="e.g. Dubai / Miami / London"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                     />
@@ -831,36 +826,48 @@ export function StudioExperience() {
                 </div>
 
                 <label className="field-wrap">
-                  <span className="field-caption">Website or Instagram</span>
+                  <span className="field-caption">Current website or Instagram</span>
                   <input
                     type="text"
                     className="clean-input"
-                    placeholder="e.g. @yourbrand.dxb"
+                    placeholder="e.g. yourbrand.com or @handle"
                     value={handle}
                     onChange={(e) => setHandle(e.target.value)}
                   />
                 </label>
 
+                <label
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 10,
+                    marginTop: 16,
+                    fontSize: "0.86rem",
+                    color: "var(--ink-primary)",
+                    cursor: "pointer"
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    checked={includeWalkthrough}
+                    onChange={(e) => setIncludeWalkthrough(e.target.checked)}
+                  />
+                  <span>
+                    Include Cinematic Property / Room Walkthrough Film ({curr.walkthroughAddOn})
+                  </span>
+                </label>
+
                 <div className="brief-actions">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary shimmer-btn"
-                  >
-                    <MessageCircle size={17} />
-                    <span>Send on WhatsApp</span>
-                  </a>
-                  <a href={mailtoUrl} className="btn-quiet">
-                    <Mail size={16} />
-                    <span>Email</span>
+                  <a href={mailtoUrl} className="btn-primary shimmer-btn">
+                    <Mail size={17} />
+                    <span>Email Brief to {STUDIO_INFO.email}</span>
                   </a>
                   <button
                     type="button"
                     className="btn-quiet"
                     onClick={handleCopyBrief}
                   >
-                    <span>{copied ? "Copied" : "Copy"}</span>
+                    <span>{copied ? "Copied" : "Copy Brief"}</span>
                   </button>
                 </div>
               </div>
@@ -871,10 +878,10 @@ export function StudioExperience() {
                     <div className="concierge-bar">
                       <div>
                         <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>
-                          VISION Studios · {STUDIO_INFO.founder}
+                          VISION Studios Desk
                         </div>
                         <div className="mono-index" style={{ fontSize: "0.7rem" }}>
-                          Dubai · London · India Desk · {STUDIO_INFO.whatsappDisplay}
+                          {STUDIO_INFO.email} · Direct WhatsApp shared on kickoff
                         </div>
                       </div>
                       <span
@@ -888,16 +895,17 @@ export function StudioExperience() {
                         }}
                       >
                         <span className="island-live-dot" />
-                        Online
+                        Active
                       </span>
                     </div>
 
                     <div className="concierge-chat">
                       <div className="chat-out">{executiveBrief}</div>
                       <div className="chat-in">
-                        Received for {cleanBrand} ({cleanCity}). Replying within
-                        15 minutes with your staging plan and {curr.deposit}{" "}
-                        PayPal / Card / UPI kickoff link — live by {delivery.full}.
+                        Received for {cleanBrand} ({cleanCity}). We&apos;ll reply
+                        from {STUDIO_INFO.email} with your structure outline,
+                        direct WhatsApp line, and {curr.deposit} PayPal / Card /
+                        UPI kickoff link — live by {delivery.full}.
                       </div>
                     </div>
                   </div>
@@ -913,6 +921,10 @@ export function StudioExperience() {
           <div className="vs-footer-bottom" style={{ paddingTop: 0 }}>
             <span>© 2026 VISION Studios · {STUDIO_INFO.email}</span>
             <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+              <Link href="/clinics">Clinics</Link>
+              <Link href="/designers">Designers</Link>
+              <Link href="/boutique">Boutique</Link>
+              <Link href="/villas">Villas</Link>
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/refund-policy">Refunds</Link>

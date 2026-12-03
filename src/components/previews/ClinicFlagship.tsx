@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Calendar,
@@ -17,6 +17,7 @@ import {
 } from "@/lib/studio-data";
 
 export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
+  const [customBrand, setCustomBrand] = useState(config.brandName);
   const [activeDeptIdx, setActiveDeptIdx] = useState(0);
   const [selectedService, setSelectedService] = useState(
     config.departments[0]?.items[0]?.title ?? "Private Consultation"
@@ -28,11 +29,16 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
   const [selectedSlot, setSelectedSlot] = useState(config.timeSlots[0]);
   const [patientName, setPatientName] = useState("");
 
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get("for")?.trim();
+    if (f) setCustomBrand(f);
+  }, []);
+
   const activeDept = config.departments[activeDeptIdx] ?? config.departments[0];
   const cleanName = patientName.trim() || "Patient";
 
   const whatsappMsg = [
-    `Hello ${config.advisorName ? config.advisorName + " at " : ""}${config.brandName},`,
+    `Hello ${config.advisorName ? config.advisorName + " at " : ""}${customBrand},`,
     `I would like to book an appointment:`,
     `Name: ${cleanName}`,
     `Treatment: ${selectedService}`,
@@ -60,20 +66,23 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
         <div className="vs-claim-inner">
           <span className="vs-claim-left">
             <span className="vs-claim-dot" aria-hidden="true" />
-            <span>Custom redesign preview for {config.brandName} · by VISION Studios</span>
+            <span>
+              Clinic Flagship Edition
+              {customBrand !== config.brandName ? ` · Preview for ${customBrand}` : " · by VISION Studios"}
+            </span>
           </span>
           <div className="vs-claim-actions">
             <Link
-              href={`/?for=${config.slug}&cur=AED`}
+              href={`/?for=${encodeURIComponent(customBrand)}`}
               className="vs-claim-back"
             >
-              Back to VISION Studios
+              VISION Studios
             </Link>
             <Link
-              href={`/?for=${config.slug}&cur=AED#commission`}
+              href={`/?for=${encodeURIComponent(customBrand)}#commission`}
               className="vs-claim-cta"
             >
-              <span>Launch on your domain in 48h (AED 2,200)</span>
+              <span>Launch in 48h ($1,000 + $50/mo)</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -101,7 +110,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
           <div className="cl-brand">
             <span className="cl-monogram">{config.monogram}</span>
             <div>
-              <div className="cl-brand-name">{config.brandName}</div>
+              <div className="cl-brand-name">{customBrand}</div>
               <div style={{ fontSize: "0.74rem", color: "var(--cl-muted)" }}>
                 {config.city}
               </div>

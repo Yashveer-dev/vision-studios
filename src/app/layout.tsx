@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     template: "%s | VISION Studios"
   },
   description:
-    "Bespoke editorial websites with direct WhatsApp booking for aesthetic clinics, interior studios, and boutique hospitality. Fixed $600 USD ($300 to start, $300 on approval) via PayPal & UPI.",
+    "Bespoke editorial websites for clinics, interior designers, boutiques & luxury villas. Delivered in 48 hours at $1,000 USD ($500 + $500) + $50/mo managed cloud care via PayPal & UPI.",
   openGraph: {
     title: "VISION Studios — 48-Hour Digital Flagships",
     description:
-      "Websites built for brands that sell on taste. Delivered in 48 hours at $600 fixed ($300 + $300) via PayPal & UPI.",
+      "Websites built for brands that sell on taste. Delivered in 48 hours at $1,000 ($500 + $500) + $50/mo via PayPal & UPI.",
     url: STUDIO_INFO.domain,
     siteName: "VISION Studios",
     type: "website",

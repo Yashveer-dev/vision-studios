@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowUpRight, Calculator, MessageCircle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Calculator, Film, MessageCircle } from "lucide-react";
 import {
   buildWhatsappHref,
   type InteriorsPreviewConfig
@@ -16,28 +16,34 @@ const UNIT_SIZES = [
 ] as const;
 
 export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig }) {
+  const [customBrand, setCustomBrand] = useState(config.brandName);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(0);
   const [pkgIdx, setPkgIdx] = useState(0);
   const [unitIdx, setUnitIdx] = useState(1);
   const [neighborhood, setNeighborhood] = useState(config.neighborhoods[0]);
   const [clientName, setClientName] = useState("");
 
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get("for")?.trim();
+    if (f) setCustomBrand(f);
+  }, []);
+
   const activeCol = config.collections[activeCollectionIdx] ?? config.collections[0];
   const activePkg = config.packages[pkgIdx] ?? config.packages[0];
   const activeUnit = UNIT_SIZES[unitIdx] ?? UNIT_SIZES[1];
 
-  const estLow = Math.round((activePkg.baseAed * activeUnit.mult) / 1000) * 1000;
-  const estHigh = Math.round((estLow * 1.28) / 1000) * 1000;
+  const estLow = Math.round((activePkg.baseUsd * activeUnit.mult) / 500) * 500;
+  const estHigh = Math.round((estLow * 1.28) / 500) * 500;
 
   const brief = [
-    `Hello ${config.brandName},`,
-    `I would like to schedule a Dubai property walkthrough / quote:`,
+    `Hello ${customBrand},`,
+    `I would like to schedule a property walkthrough / scope quote:`,
     `Name: ${clientName.trim() || "Property Owner"}`,
     `Package: ${activePkg.name} (${activePkg.daysLabel})`,
     `Property Size: ${activeUnit.label} (${activeUnit.sqft})`,
-    `Location: ${neighborhood}`,
+    `Property Type: ${neighborhood}`,
     `Preferred Aesthetic: ${activeCol.name}`,
-    `Estimator Range: AED ${estLow.toLocaleString("en-US")} – AED ${estHigh.toLocaleString("en-US")}`
+    `Estimator Range: $${estLow.toLocaleString("en-US")} – $${estHigh.toLocaleString("en-US")}`
   ].join("\n");
 
   const waUrl = buildWhatsappHref(config.whatsappNumber, brief);
@@ -49,17 +55,20 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
         <div className="vs-claim-inner">
           <span className="vs-claim-left">
             <span className="vs-claim-dot" aria-hidden="true" />
-            <span>Custom architectural preview for {config.brandName} · by VISION Studios</span>
+            <span>
+              Interior &amp; Architecture Edition
+              {customBrand !== config.brandName ? ` · Preview for ${customBrand}` : " · by VISION Studios"}
+            </span>
           </span>
           <div className="vs-claim-actions">
-            <Link href={`/?for=${config.slug}&cur=AED`} className="vs-claim-back">
-              Back to VISION Studios
+            <Link href={`/?for=${encodeURIComponent(customBrand)}`} className="vs-claim-back">
+              VISION Studios
             </Link>
             <Link
-              href={`/?for=${config.slug}&cur=AED#commission`}
+              href={`/?for=${encodeURIComponent(customBrand)}#commission`}
               className="vs-claim-cta"
             >
-              <span>Launch on your domain in 48h (AED 2,200)</span>
+              <span>Launch in 48h ($1,000 + $50/mo)</span>
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -69,11 +78,11 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
       {/* Minimal Architectural Header */}
       <header className="in-header">
         <div className="pv-wrap in-header-inner">
-          <span className="in-wordmark">{config.brandName}</span>
+          <span className="in-wordmark">{customBrand}</span>
           <span className="in-hoods">{config.neighborhoods.slice(0, 4).join(" · ")}</span>
           <a href="#estimator" className="in-btn-bronze" style={{ minHeight: 40, padding: "0 16px" }}>
             <Calculator size={15} />
-            <span>Fit-Out Estimator</span>
+            <span>Project Estimator</span>
           </a>
         </div>
       </header>
@@ -397,18 +406,35 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
                 ESTIMATED TURNKEY BRIEF · {activeUnit.sqft}
               </div>
 
-              <div
-                className="num"
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(2rem, 3.6vw, 3rem)",
-                  color: "var(--in-ivory)",
-                  marginTop: 10,
-                  lineHeight: 1.05
-                }}
-              >
-                AED {estLow.toLocaleString("en-US")} – {estHigh.toLocaleString("en-US")}
-              </div>
+                <div
+                  className="num"
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: "clamp(2rem, 3.6vw, 3rem)",
+                    color: "var(--in-ivory)",
+                    marginTop: 10,
+                    lineHeight: 1.05
+                  }}
+                >
+                  ${estLow.toLocaleString("en-US")} – ${estHigh.toLocaleString("en-US")} USD
+                </div>
+
+                <div
+                  style={{
+                    marginTop: 14,
+                    padding: "10px 12px",
+                    borderRadius: 6,
+                    border: "1px solid var(--in-line-dark)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    fontSize: "0.78rem",
+                    color: "var(--in-bronze)"
+                  }}
+                >
+                  <Film size={15} />
+                  <span>Optional +$500 Cinematic 3D / Room Walkthrough Film available</span>
+                </div>
 
               <div
                 style={{

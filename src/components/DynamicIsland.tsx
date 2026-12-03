@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowUpRight, ChevronDown, MessageCircle, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, X } from "lucide-react";
 
 export type IslandZone = "hero" | "proof" | "terms" | "commission";
 export type CurrencyCode = "USD" | "AED" | "INR";
@@ -12,37 +12,41 @@ export interface CurrencySpec {
   total: string;
   deposit: string;
   splitText: string;
-  annualCare: string;
+  monthlyCare: string;
+  walkthroughAddOn: string;
   label: string;
 }
 
 export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
   USD: {
     code: "USD",
-    short: "$600",
-    total: "$600",
-    deposit: "$300",
-    splitText: "$300 + $300",
-    annualCare: "$50 / year",
-    label: "USD ($600)"
+    short: "$1,000",
+    total: "$1,000",
+    deposit: "$500",
+    splitText: "$500 + $500",
+    monthlyCare: "$50 / month",
+    walkthroughAddOn: "+$500",
+    label: "USD ($1,000)"
   },
   AED: {
     code: "AED",
-    short: "AED 2,200",
-    total: "AED 2,200",
-    deposit: "AED 1,100",
-    splitText: "AED 1,100 + 1,100",
-    annualCare: "AED 180 / year",
-    label: "AED (2,200)"
+    short: "AED 3,650",
+    total: "AED 3,650",
+    deposit: "AED 1,825",
+    splitText: "AED 1,825 + 1,825",
+    monthlyCare: "AED 185 / month",
+    walkthroughAddOn: "+AED 1,850",
+    label: "AED (3,650)"
   },
   INR: {
     code: "INR",
-    short: "₹50,000",
-    total: "₹50,000",
-    deposit: "₹25,000",
-    splitText: "₹25,000 + ₹25,000",
-    annualCare: "₹4,500 / year",
-    label: "INR (₹50,000)"
+    short: "₹90,000",
+    total: "₹90,000",
+    deposit: "₹45,000",
+    splitText: "₹45,000 + ₹45,000",
+    monthlyCare: "₹4,500 / month",
+    walkthroughAddOn: "+₹45,000",
+    label: "INR (₹90,000)"
   }
 };
 
@@ -54,7 +58,7 @@ interface DynamicIslandProps {
   currency: CurrencyCode;
   onChangeCurrency: (code: CurrencyCode) => void;
   onJump: (target: IslandZone) => void;
-  whatsappHref: string;
+  mailtoHref: string;
   deliveryDateLabel: string;
 }
 
@@ -66,7 +70,7 @@ export function DynamicIsland({
   currency,
   onChangeCurrency,
   onJump,
-  whatsappHref,
+  mailtoHref,
   deliveryDateLabel
 }: DynamicIslandProps) {
   const islandRef = useRef<HTMLDivElement | null>(null);
@@ -123,9 +127,9 @@ export function DynamicIsland({
               {(
                 [
                   ["hero", "Overview"],
-                  ["proof", "Live Builds"],
-                  ["terms", "Pricing & Hosting"],
-                  ["commission", "Start Build"]
+                  ["proof", "4 Domain Worlds"],
+                  ["terms", "Pricing & Care"],
+                  ["commission", "Commission"]
                 ] as Array<[IslandZone, string]>
               ).map(([id, label]) => (
                 <button
@@ -156,14 +160,9 @@ export function DynamicIsland({
               </div>
             </div>
 
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="island-wa-btn"
-            >
-              <MessageCircle size={15} />
-              <span>Start on WhatsApp ({curr.deposit})</span>
+            <a href={mailtoHref} className="island-wa-btn">
+              <Mail size={15} />
+              <span>Email Studio ({curr.deposit} Start)</span>
             </a>
           </div>
         ) : (
@@ -209,10 +208,10 @@ export function DynamicIsland({
               <div className="island-content island-swap" key="proof">
                 <div className="island-left">
                   <span className="island-live-dot" aria-hidden="true" />
-                  <span className="island-wordmark">Live Builds</span>
+                  <span className="island-wordmark">4 Domains</span>
                 </div>
                 <span className="island-mid-text island-hide-xs">
-                  AeroPulse &amp; ODIN
+                  Clinics · Designers · Boutique · Villas
                 </span>
                 <div className="island-right">
                   <button
@@ -225,6 +224,7 @@ export function DynamicIsland({
                   >
                     {curr.short}
                   </button>
+                  <ChevronDown size={14} className="island-chev" />
                 </div>
               </div>
             )}
@@ -235,7 +235,7 @@ export function DynamicIsland({
                   <span className="island-wordmark num">{curr.total}</span>
                 </div>
                 <span className="island-mid-text island-hide-xs num">
-                  {curr.splitText} · +{curr.annualCare}
+                  {curr.splitText} · +{curr.monthlyCare}
                 </span>
                 <div className="island-right">
                   <button
@@ -262,13 +262,11 @@ export function DynamicIsland({
                 </div>
                 <div className="island-right">
                   <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={mailtoHref}
                     className="island-mini-pill island-mini-pill-bright"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <span>WhatsApp</span>
+                    <span>Email Brief</span>
                     <ArrowUpRight size={13} />
                   </a>
                 </div>

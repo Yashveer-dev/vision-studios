@@ -843,6 +843,19 @@ a {
   border-color: var(--ink-primary);
 }
 
+/* 4 Distinct Domain Worlds Grid (2x2 clean architectural symmetry) */
+.worlds-4-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.8vw, 28px);
+}
+
+@media (max-width: 56rem) {
+  .worlds-4-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* 3 Distinct Industry Worlds Grid */
 .worlds-3-grid {
   display: grid;

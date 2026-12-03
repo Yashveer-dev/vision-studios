@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClinicFlagship } from "@/components/previews/ClinicFlagship";
 import { InteriorsAtelier } from "@/components/previews/InteriorsAtelier";
 import { SalonEditorial } from "@/components/previews/SalonEditorial";
+import { VillaSanctuary } from "@/components/previews/VillaSanctuary";
 import { PREVIEW_CLIENTS } from "@/lib/studio-data";
 
 export function generateStaticParams() {
@@ -61,14 +62,15 @@ export default async function ClientPreviewPage({
       ? "MedicalClinic"
       : config.template === "salon"
       ? "BeautySalon"
+      : config.template === "villa"
+      ? "LodgingBusiness"
       : "HomeAndConstructionBusiness";
 
   const previewSchema = {
     "@context": "https://schema.org",
     "@type": schemaType,
     name: config.brandName,
-    description: config.subheadline,
-    areaServed: config.city
+    description: config.subheadline
   };
 
   return (
@@ -80,6 +82,7 @@ export default async function ClientPreviewPage({
       {config.template === "clinic" && <ClinicFlagship config={config} />}
       {config.template === "interiors" && <InteriorsAtelier config={config} />}
       {config.template === "salon" && <SalonEditorial config={config} />}
+      {config.template === "villa" && <VillaSanctuary config={config} />}
     </>
   );
 }
