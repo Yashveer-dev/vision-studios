@@ -411,7 +411,7 @@ export function StudioExperience() {
               {LIVE_PROOF.map((item) => (
                 <article key={item.id} className="proof-card" data-reveal>
                   <div className="proof-card-media">
-                    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                    <img src={item.image} alt={item.alt} loading="eager" decoding="async" />
                     <span className="proof-card-pill">
                       {item.number} · {item.role}
                     </span>
