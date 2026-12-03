@@ -2,9 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, ChevronDown, MessageCircle, X } from "lucide-react";
-import type { WorkItem } from "@/lib/studio-data";
 
-export type IslandZone = "hero" | "standard" | "works" | "terms" | "commission";
+export type IslandZone = "hero" | "proof" | "terms" | "commission";
 export type CurrencyCode = "USD" | "AED" | "INR";
 
 export interface CurrencySpec {
@@ -45,41 +44,30 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
 
 interface DynamicIslandProps {
   zone: IslandZone;
-  scrollProgress: number;
   expanded: boolean;
   onToggleExpand: () => void;
   onCloseExpand: () => void;
-  activeWork: WorkItem;
-  activeWorkIndex: number;
-  totalWorks: number;
   currency: CurrencyCode;
   onChangeCurrency: (code: CurrencyCode) => void;
   onJump: (target: IslandZone) => void;
-  onOpenActiveWork: () => void;
   whatsappHref: string;
   deliveryWeekday: string;
 }
 
 export function DynamicIsland({
   zone,
-  scrollProgress,
   expanded,
   onToggleExpand,
   onCloseExpand,
-  activeWork,
-  activeWorkIndex,
-  totalWorks,
   currency,
   onChangeCurrency,
   onJump,
-  onOpenActiveWork,
   whatsappHref,
   deliveryWeekday
 }: DynamicIslandProps) {
   const islandRef = useRef<HTMLDivElement | null>(null);
   const curr = CURRENCY_MAP[currency];
 
-  // Close command sheet on outside click or Escape
   useEffect(() => {
     if (!expanded) return;
     const onDown = (e: MouseEvent) => {
@@ -98,10 +86,6 @@ export function DynamicIsland({
     };
   }, [expanded, onCloseExpand]);
 
-  const radius = 7.5;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - Math.max(0, Math.min(1, scrollProgress)));
-
   const handleNavClick = (target: IslandZone) => {
     onCloseExpand();
     onJump(target);
@@ -111,7 +95,7 @@ export function DynamicIsland({
     <div className="island-anchor" ref={islandRef}>
       <nav
         className={`dynamic-island zone-${zone} ${expanded ? "is-expanded" : ""}`}
-        aria-label="VISION Studios Dynamic Navigation"
+        aria-label="VISION Studios Navigation"
       >
         {expanded ? (
           <div className="island-sheet">
@@ -135,8 +119,7 @@ export function DynamicIsland({
               {(
                 [
                   ["hero", "Overview"],
-                  ["standard", "Standard"],
-                  ["works", "Selected Work"],
+                  ["proof", "Live Builds (2)"],
                   ["terms", "Terms & Scope"],
                   ["commission", "Commission"]
                 ] as Array<[IslandZone, string]>
@@ -169,21 +152,29 @@ export function DynamicIsland({
               </div>
             </div>
 
-            <div className="island-sheet-foot">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="island-wa-btn"
-              >
-                <MessageCircle size={15} />
-                <span>Start on WhatsApp ({curr.deposit})</span>
-              </a>
-            </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="island-wa-btn"
+            >
+              <MessageCircle size={15} />
+              <span>Start on WhatsApp ({curr.deposit})</span>
+            </a>
           </div>
         ) : (
-          <div className="island-bar" onClick={onToggleExpand} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onToggleExpand(); } }}>
-            {/* STATE 1: HERO */}
+          <div
+            className="island-bar"
+            onClick={onToggleExpand}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggleExpand();
+              }
+            }}
+          >
             {zone === "hero" && (
               <div className="island-content island-swap" key="hero">
                 <div className="island-left">
@@ -210,85 +201,30 @@ export function DynamicIsland({
               </div>
             )}
 
-            {/* STATE 2: STANDARD / PROOF */}
-            {zone === "standard" && (
-              <div className="island-content island-swap" key="standard">
+            {zone === "proof" && (
+              <div className="island-content island-swap" key="proof">
                 <div className="island-left">
-                  <span className="island-wordmark">V.</span>
+                  <span className="island-live-dot" aria-hidden="true" />
+                  <span className="island-wordmark">Live Proof</span>
                 </div>
-                <span className="island-mid-text num">
-                  48h turnaround · WhatsApp native
+                <span className="island-mid-text island-hide-xs">
+                  AeroPulse &amp; ODIN Systems
                 </span>
                 <div className="island-right">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 20 20"
-                    className="island-ring"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="10"
-                      cy="10"
-                      r={radius}
-                      fill="none"
-                      stroke="rgba(255,255,255,0.18)"
-                      strokeWidth="1.6"
-                    />
-                    <circle
-                      cx="10"
-                      cy="10"
-                      r={radius}
-                      fill="none"
-                      stroke="#F7F6F2"
-                      strokeWidth="1.6"
-                      strokeDasharray={circumference}
-                      strokeDashoffset={dashOffset}
-                      strokeLinecap="round"
-                      transform="rotate(-90 10 10)"
-                    />
-                  </svg>
-                </div>
-              </div>
-            )}
-
-            {/* STATE 3: CIRCULAR ORBITAL SHOWCASE — LIVE PROJECT THUMB + TITLE */}
-            {zone === "works" && (
-              <div
-                className="island-content island-swap"
-                key={`work-${activeWork.id}`}
-              >
-                <div className="island-left">
-                  <img
-                    src={activeWork.image.src}
-                    alt=""
-                    className="island-thumb"
-                  />
-                  <div className="island-work-meta">
-                    <span className="island-work-title">{activeWork.title}</span>
-                    <span className="island-work-sub">{activeWork.location}</span>
-                  </div>
-                </div>
-                <div className="island-right">
-                  <span className="island-counter num">
-                    0{activeWorkIndex + 1}/0{totalWorks}
-                  </span>
                   <button
                     type="button"
                     className="island-mini-pill"
                     onClick={(e) => {
                       e.stopPropagation();
-                      onOpenActiveWork();
+                      onJump("terms");
                     }}
                   >
-                    <span>Open</span>
-                    <ArrowUpRight size={13} />
+                    Scope
                   </button>
                 </div>
               </div>
             )}
 
-            {/* STATE 4: TERMS & PRICING */}
             {zone === "terms" && (
               <div className="island-content island-swap" key={`terms-${currency}`}>
                 <div className="island-left">
@@ -312,7 +248,6 @@ export function DynamicIsland({
               </div>
             )}
 
-            {/* STATE 5: COMMISSION CLOSING */}
             {zone === "commission" && (
               <div className="island-content island-swap" key="commission">
                 <div className="island-left">

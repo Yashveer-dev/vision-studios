@@ -170,37 +170,28 @@ a {
 .dynamic-island {
   position: relative;
   color: var(--ink-inverse);
-  background: var(--bg-island);
+  background: rgba(18, 18, 17, 0.94);
   border: 0.5px solid var(--bg-island-border);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow: var(--shadow-island);
   overflow: hidden;
   border-radius: 999px;
   width: 348px;
   min-height: 46px;
-  will-change: width, border-radius;
   transition:
-    width 0.42s var(--ease-island),
-    border-radius 0.42s var(--ease-island),
-    background-color 0.3s ease;
+    width 0.36s var(--ease-island),
+    border-radius 0.36s var(--ease-island);
 }
 
-.dynamic-island.zone-standard {
-  width: 378px;
-}
-
-.dynamic-island.zone-works {
-  width: 448px;
-  border-radius: 26px;
+.dynamic-island.zone-proof {
+  width: 382px;
 }
 
 .dynamic-island.zone-terms {
-  width: 420px;
+  width: 416px;
 }
 
 .dynamic-island.zone-commission {
-  width: 342px;
+  width: 336px;
 }
 
 .dynamic-island.is-expanded {
@@ -790,26 +781,120 @@ a {
 .compare-badge-after {
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--ink-primary);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  backdrop-filter: blur(8px);
 }
 
 .compare-after-card {
   width: min(310px, 82%);
   padding: 14px 16px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.96);
   color: var(--ink-primary);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+/* Feather-light 1-shot CSS reveal + 2-Card Live Production Proof */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+}
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.proof-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.proof-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease-snappy), border-color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.proof-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+}
+
+.proof-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.proof-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proof-card-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-primary);
+}
+
+.proof-card-body {
+  padding: clamp(18px, 2.5vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.proof-card-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.proof-card-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.52;
+}
+
+.proof-card-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+@media (max-width: 56rem) {
+  .proof-duo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .compare-after-name {
