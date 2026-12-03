@@ -239,7 +239,7 @@ export function StudioExperience() {
       ? activePayback.avgTicketInr
       : activePayback.avgTicketUsd;
 
-  const cleanBrand = brandName.trim() || "Amir Beladi Polyclinic";
+  const cleanBrand = brandName.trim() || "Your Clinic or Studio";
   const cleanCity = city.trim() || "Dubai";
   const cleanHandle = handle.trim();
 
@@ -812,7 +812,7 @@ export function StudioExperience() {
                     <input
                       type="text"
                       className="clean-input"
-                      placeholder="e.g. Amir Beladi Polyclinic"
+                      placeholder="e.g. Your Clinic or Studio"
                       value={brandName}
                       onChange={(e) => setBrandName(e.target.value)}
                     />
@@ -835,7 +835,7 @@ export function StudioExperience() {
                   <input
                     type="text"
                     className="clean-input"
-                    placeholder="e.g. @amirbeladi_polyclinic"
+                    placeholder="e.g. @yourbrand.dxb"
                     value={handle}
                     onChange={(e) => setHandle(e.target.value)}
                   />

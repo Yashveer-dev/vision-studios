@@ -262,7 +262,7 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
                         style={{
                           fontFamily: "var(--font-mono)",
                           fontSize: "0.72rem",
-                          color: "var(--in-bronze)"
+                          color: "#7d5a32"
                         }}
                       >
                         PLATE {plate.number}
@@ -433,9 +433,13 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
                   <span style={{ color: "rgba(237,231,221,0.65)" }}>Projected value lift</span>
                   <strong style={{ color: "var(--in-bronze)" }}>{activePkg.upliftPct}</strong>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+                  <span style={{ color: "rgba(237,231,221,0.65)" }}>Preferred aesthetic</span>
+                  <strong style={{ textAlign: "right" }}>{activeCol.name}</strong>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                   <span style={{ color: "rgba(237,231,221,0.65)" }}>Included</span>
-                  <span>{activePkg.bonus}</span>
+                  <span style={{ textAlign: "right" }}>{activePkg.bonus}</span>
                 </div>
               </div>
 
@@ -455,6 +459,33 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
           </div>
         </section>
       </main>
+
+      <footer
+        style={{
+          padding: "26px 0",
+          background: "var(--in-dark)",
+          borderTop: "1px solid var(--in-line-dark)",
+          fontSize: "0.8rem",
+          color: "rgba(237, 231, 221, 0.72)"
+        }}
+      >
+        <div
+          className="pv-wrap"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 12
+          }}
+        >
+          <span>
+            © 2026 {config.brandName} · {config.city}
+          </span>
+          <span>
+            {config.hours.map((h) => `${h.day}: ${h.time}`).join(" · ")} · {config.whatsappDisplay}
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

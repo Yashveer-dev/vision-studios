@@ -19,9 +19,29 @@ export async function generateMetadata({
   if (!config) {
     return { title: "Preview Not Found" };
   }
+  const title = `${config.brandName} — Flagship Preview`;
   return {
-    title: `${config.brandName} — Bespoke Flagship Preview`,
-    description: config.subheadline
+    title,
+    description: config.subheadline,
+    openGraph: {
+      title,
+      description: config.subheadline,
+      type: "website",
+      images: [
+        {
+          url: config.heroImage,
+          width: 1280,
+          height: 714,
+          alt: config.heroAlt
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: config.subheadline,
+      images: [config.heroImage]
+    }
   };
 }
 

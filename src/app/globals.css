@@ -706,9 +706,10 @@ a {
 
 .compare-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 4px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--bg-recessed);
   border: 1px solid var(--border-subtle);
 }

@@ -215,7 +215,9 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
                       className="cl-doc-btn"
                       onClick={() => pickDoctor(doc.name)}
                     >
-                      {isPicked ? "Selected for WhatsApp ✓" : `Book with ${doc.name.split(" ")[1]}`}
+                      {isPicked
+                        ? "Selected for WhatsApp ✓"
+                        : `Book with Dr. ${doc.name.replace(/^Dr\.\s*/i, "").split(" ")[0]}`}
                     </button>
                   </div>
                 );
@@ -468,6 +470,33 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
           </div>
         </section>
       </main>
+
+      <footer
+        style={{
+          padding: "26px 0",
+          background: "var(--cl-bg)",
+          borderTop: "1px solid var(--cl-line)",
+          fontSize: "0.8rem",
+          color: "var(--cl-muted)"
+        }}
+      >
+        <div
+          className="pv-wrap"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 12
+          }}
+        >
+          <span>
+            © 2026 {config.brandName} · {config.addressLine}
+          </span>
+          <span>
+            {config.hoursBadge} · {config.whatsappDisplay}
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

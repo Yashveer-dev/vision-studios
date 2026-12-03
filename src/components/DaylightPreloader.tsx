@@ -15,8 +15,22 @@ export function DaylightPreloader({
   const [stage, setStage] = useState<"loading" | "opening" | "done">("loading");
 
   useEffect(() => {
+    // Skip curtain instantly for VIP prospect redirects (?for=) or repeat visits in the same session
+    try {
+      const hasFor = new URLSearchParams(window.location.search).has("for");
+      if (hasFor || sessionStorage.getItem("vs_seen_intro") === "1") {
+        setProgress(100);
+        setStage("done");
+        onReveal();
+        return;
+      }
+      sessionStorage.setItem("vs_seen_intro", "1");
+    } catch {
+      // ignore storage errors
+    }
+
     const start = performance.now();
-    const minDuration = 1650; // Crisp 1.65s daylight aperture while preloading images & fonts
+    const minDuration = 1550; // Crisp 1.55s first-visit daylight aperture while preloading images & fonts
     let assetsReady = false;
     let raf = 0;
 

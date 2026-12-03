@@ -361,7 +361,7 @@
 .cl-doc-cred {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--cl-brass);
+  color: #7a5e2c;
 }
 
 .cl-doc-btn {
@@ -886,6 +886,22 @@
 
   .sl-cart-card {
     position: static;
+  }
+}
+
+@media (max-width: 48rem) {
+  .vs-claim-bar {
+    position: static;
+    padding: 8px 0;
+  }
+
+  .vs-claim-back {
+    display: none;
+  }
+
+  .vs-claim-inner {
+    font-size: 0.74rem;
+    gap: 8px;
   }
 }
 

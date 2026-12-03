@@ -162,7 +162,7 @@ export const HERO_COMPARE_PRESETS = [
     cta: "Book Dr. Yasaman",
     oldTitle: "Old WordPress Clinic",
     oldUrl: "clinic-site.com/wp-login",
-    oldIssues: ["WhatsApp OFF on mobile", "6.2s Elementor bloat", "Blank Google reviews box"],
+    oldIssues: ["Blank Google reviews box", "Leaked wp-login form", "Zero doctor & insurance triage"],
     image: "/images/clinic-dubai.webp",
     alt: "Sunlit travertine aesthetic clinic reception in Jumeirah Dubai",
     demoHref: "/preview/amir-beladi-dubai"
@@ -197,16 +197,16 @@ export const HERO_COMPARE_PRESETS = [
   },
   {
     id: "villa",
-    tab: "Boutique Villa",
-    brand: "Direct-Booking Sanctuary",
-    subtitle: "Save 18% vs Airbnb & OTA commissions",
-    badge: "0% Platform Fee",
-    cta: "Book Direct",
-    oldTitle: "Airbnb-Only Bio Link",
-    oldUrl: "airbnb.com/h/villa",
-    oldIssues: ["18% lost every booking", "No guest ownership", "Zero Google Maps rank"],
-    image: "/images/villa-sanctuary.webp",
-    alt: "Boutique sandstone heritage villa with tranquil plunge pool",
+    tab: "Airbnb Turnkey",
+    brand: "LVL11 Interior Design",
+    subtitle: "Dubai · DET-Ready Holiday-Home & Villa Fit-Out",
+    badge: "14-Day Turnkey",
+    cta: "Estimate AED",
+    oldTitle: "IG Bio + Gmail Only",
+    oldUrl: "lvl11.interior@gmail.com",
+    oldIssues: ["No owned studio domain", "Zero AED budget filter", "Invisible on Google Search"],
+    image: "/images/interiors-dubai.webp",
+    alt: "Minimalist Dubai travertine and oak turnkey apartment interior",
     demoHref: "/preview/lvl11-interiors-dubai"
   }
 ] as const;
@@ -238,7 +238,7 @@ export const FLAGSHIP_WORLDS = [
     label: "Aesthetic & Dental Clinic",
     title: "Amir Beladi Polyclinic",
     location: "Al Wasl Rd, Jumeirah",
-    signature: "Named DHA doctor roster + insurance triage + case loupe",
+    signature: "Named DHA doctor roster + department pathways + WhatsApp triage",
     image: "/images/clinic-dubai.webp",
     href: "/preview/amir-beladi-dubai"
   },
@@ -268,7 +268,7 @@ export const MARQUEE_ITEMS = [
   "3 Bespoke Niche Engines",
   "120fps Mobile Speed",
   "PayPal · Card · UPI",
-  "Managed Cloud & SSL ($50/yr)",
+  "Managed Cloud & SSL",
   "Local SEO & Google Maps"
 ] as const;
 
@@ -469,8 +469,8 @@ export const PREVIEW_CLIENTS: Record<string, PreviewConfig> = {
     secondaryImage: "/images/clinic-dubai.webp",
     secondaryAlt: "Calm travertine private clinic lounge",
     caseTag: "Marina Smile & Morpheus8 Suite · 7 Days",
-    caseBeforeNote: "Crowded mobile menu & disabled WhatsApp",
-    caseAfterNote: "Direct 1-tap Marina specialist booking",
+    caseBeforeNote: "Uneven ceramic shade & mild crowding",
+    caseAfterNote: "Hand-layered E-max veneers & Philips Zoom finish",
     specialists: [
       {
         name: "Dr. Haroon Malik",
@@ -754,7 +754,7 @@ export const PREVIEW_CLIENTS: Record<string, PreviewConfig> = {
         materials: ["Bleached Ash", "Matte Plaster", "Soft Stone", "Woven Wool"],
         swatches: ["#EFEBE3", "#C7BEB0", "#8D857B", "#FFFFFF"],
         turnaround: "From 7 days",
-        image: "/images/clinic-dubai.webp"
+        image: "/images/villa-sanctuary.webp"
       }
     ],
     packages: [

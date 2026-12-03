@@ -101,7 +101,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
             }}
           >
             <span className="num">
-              Chair Bag ({chosenRituals.length} · AED {totalAed})
+              Chair Bag ({chosenRituals.length} · AED {totalAed.toLocaleString("en-US")})
             </span>
           </a>
         </div>
@@ -132,12 +132,51 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                     key={st.name}
                     type="button"
                     className="chip"
+                    style={{
+                      borderColor:
+                        selectedStylist === st.name ? "var(--sl-plum)" : "var(--sl-blush)",
+                      background:
+                        selectedStylist === st.name ? "var(--sl-plum)" : "var(--sl-card)",
+                      color: selectedStylist === st.name ? "#fbf7f4" : "var(--sl-ink)"
+                    }}
                     aria-pressed={selectedStylist === st.name}
                     onClick={() => setSelectedStylist(st.name)}
                   >
                     {st.name} · {st.specialty}
                   </button>
                 ))}
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
+                <a
+                  href="#chair-menu"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    minHeight: 48,
+                    padding: "0 24px",
+                    borderRadius: 999,
+                    background: "var(--sl-plum)",
+                    color: "#fbf7f4",
+                    fontSize: "0.88rem",
+                    fontWeight: 600,
+                    textDecoration: "none"
+                  }}
+                >
+                  <span>Build Your Visit</span>
+                  <ArrowUpRight size={15} />
+                </a>
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    fontSize: "0.82rem",
+                    color: "var(--sl-muted)"
+                  }}
+                >
+                  {config.addressLine}
+                </span>
               </div>
             </div>
 
@@ -175,7 +214,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                           style={{
                             fontFamily: "var(--font-mono)",
                             fontSize: "0.7rem",
-                            color: "#9e6b4d"
+                            color: "#7d5239"
                           }}
                         >
                           {ritual.category} · {ritual.durationMin} min
@@ -247,6 +286,19 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                     </span>
                   </div>
                 ))}
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 10,
+                    paddingTop: 6,
+                    fontSize: "0.78rem",
+                    opacity: 0.85
+                  }}
+                >
+                  <span>Selected artist</span>
+                  <strong>{selectedStylist}</strong>
+                </div>
               </div>
 
               <div
@@ -351,6 +403,33 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
           </div>
         </section>
       </main>
+
+      <footer
+        style={{
+          padding: "26px 0",
+          background: "var(--sl-bg)",
+          borderTop: "1px solid var(--sl-blush)",
+          fontSize: "0.8rem",
+          color: "var(--sl-muted)"
+        }}
+      >
+        <div
+          className="pv-wrap"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            gap: 12
+          }}
+        >
+          <span>
+            © 2026 {config.brandName} · {config.addressLine}
+          </span>
+          <span>
+            {config.hours.map((h) => `${h.day}: ${h.time}`).join(" · ")}
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }
