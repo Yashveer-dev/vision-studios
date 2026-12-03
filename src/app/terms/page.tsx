@@ -26,9 +26,9 @@ export default function TermsPage() {
             VISION Studios delivers bespoke website design, front-end development, technical SEO schema setup, and WhatsApp booking integrations for commercial clients worldwide. Every project begins with a written scope summary agreed upon via email or WhatsApp prior to invoicing.
           </p>
 
-          <h2>2. Fees & Payment Schedule</h2>
+          <h2>2. Fees, Hosting &amp; Payment Schedule</h2>
           <p>
-            Standard bespoke website builds are billed at $600 USD (or mutually agreed equivalent in AED/INR), divided into a $300 USD commencement invoice and a $300 USD completion balance due upon approval of the live staging link and prior to custom domain transfer. Payments are accepted exclusively via PayPal or UPI.
+            Standard bespoke website builds are billed at $600 USD (or AED 2,200 / ₹50,000 INR), divided into a 50% commencement invoice ($300 / AED 1,100 / ₹25,000) and a 50% completion balance due upon approval of the live staging link and prior to custom domain transfer. Managed hosting, SSL, and deployment maintenance carry an annual renewal of $50 USD / year (AED 180 / ₹4,500 per year). Payments are accepted exclusively via PayPal or UPI.
           </p>
 
           <h2>3. Delivery Timeline & Revisions</h2>

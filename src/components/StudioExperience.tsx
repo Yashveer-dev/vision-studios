@@ -4,10 +4,13 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
-  Check,
+  Clock,
+  Globe,
   Mail,
   MessageCircle,
-  MoveHorizontal
+  MoveHorizontal,
+  ShieldCheck,
+  Zap
 } from "lucide-react";
 import { DaylightPreloader } from "@/components/DaylightPreloader";
 import {
@@ -19,7 +22,7 @@ import {
 import {
   HERO_COMPARE_PRESETS,
   LIVE_PROOF,
-  SCOPE_LEDGER,
+  MARQUEE_ITEMS,
   STUDIO_INFO,
   buildWhatsappHref
 } from "@/lib/studio-data";
@@ -28,12 +31,21 @@ const SECTORS = [
   "Aesthetic / Dental Clinic",
   "Boutique Villa / Stay",
   "Interior & Architecture",
-  "Private Luxury Brand"
+  "Private Brand"
 ] as const;
 
-function getDeliveryWeekday(): string {
+function computeDeliverySlot(): { weekday: string; shortDate: string; full: string } {
   const target = new Date(Date.now() + 48 * 60 * 60 * 1000);
-  return target.toLocaleDateString("en-US", { weekday: "long" });
+  const weekday = target.toLocaleDateString("en-US", { weekday: "long" });
+  const shortDate = target.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric"
+  });
+  return {
+    weekday,
+    shortDate,
+    full: `${weekday}, ${shortDate}`
+  };
 }
 
 export function StudioExperience() {
@@ -41,14 +53,18 @@ export function StudioExperience() {
   const [zone, setZone] = useState<IslandZone>("hero");
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
-  const [deliveryWeekday, setDeliveryWeekday] = useState("Saturday");
+  const [delivery, setDelivery] = useState(() => ({
+    weekday: "Saturday",
+    shortDate: "Dec 5",
+    full: "Saturday, Dec 5"
+  }));
 
-  // Full 0% -> 100% Hero Comparison Slider driven directly by DOM refs (ZERO React re-renders while dragging!)
+  // Zero-lag 0% -> 100% Hero Comparison Slider (pure DOM refs — zero React re-renders!)
   const [comparePresetIdx, setComparePresetIdx] = useState(0);
   const compareStageRef = useRef<HTMLDivElement | null>(null);
   const beforeLayerRef = useRef<HTMLDivElement | null>(null);
   const dividerRef = useRef<HTMLDivElement | null>(null);
-  const comparePctRef = useRef(28);
+  const comparePctRef = useRef(26);
   const draggingRef = useRef(false);
 
   // Commission Sheet State
@@ -58,19 +74,25 @@ export function StudioExperience() {
   const [handle, setHandle] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Section refs for zero-lag IntersectionObserver (fires only 4 times total — NEVER on every pixel!)
   const heroRef = useRef<HTMLElement | null>(null);
   const proofRef = useRef<HTMLElement | null>(null);
   const termsRef = useRef<HTMLElement | null>(null);
   const commissionRef = useRef<HTMLElement | null>(null);
 
   const preloadUrls = useMemo(
-    () => Array.from(new Set(HERO_COMPARE_PRESETS.map((p) => p.image))),
+    () =>
+      Array.from(
+        new Set([
+          ...HERO_COMPARE_PRESETS.map((p) => p.image),
+          ...LIVE_PROOF.map((p) => p.image)
+        ])
+      ),
     []
   );
 
+  // Automatically computes current day + 48h live in visitor's local timezone every single day
   useEffect(() => {
-    setDeliveryWeekday(getDeliveryWeekday());
+    setDelivery(computeDeliverySlot());
   }, []);
 
   const applyComparePct = useCallback((pct: number) => {
@@ -88,7 +110,7 @@ export function StudioExperience() {
     }
   }, []);
 
-  // Zero-lag IntersectionObserver for Dynamic Island morphing + 1-shot calm CSS reveals
+  // Zero-lag IntersectionObserver (fires only on section changes — 120fps native scroll!)
   useEffect(() => {
     const sections: Array<[IslandZone, HTMLElement | null]> = [
       ["hero", heroRef.current],
@@ -123,7 +145,7 @@ export function StudioExperience() {
           }
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
 
@@ -162,18 +184,18 @@ export function StudioExperience() {
 
   const executiveBrief = [
     `Hi VISION Studios,`,
-    `I'd like to book a 48-hour website build (${curr.total} — ${curr.deposit} to start / ${curr.deposit} on approval via PayPal or UPI).`,
+    `Booking a 48-hour website build (${curr.total} — ${curr.splitText} via PayPal or UPI, plus ${curr.annualCare} hosting & domain care).`,
     `Business: ${cleanBrand}`,
     `Type: ${sector}`,
     `City: ${cleanCity}`,
-    cleanHandle ? `Current link / IG: ${cleanHandle}` : null
+    cleanHandle ? `Link / IG: ${cleanHandle}` : null
   ]
     .filter(Boolean)
     .join("\n");
 
   const whatsappUrl = buildWhatsappHref(STUDIO_INFO.whatsappDigits, executiveBrief);
   const mailtoUrl = `mailto:${STUDIO_INFO.email}?subject=${encodeURIComponent(
-    `48-Hour Build Enquiry — ${cleanBrand}`
+    `48-Hour Build — ${cleanBrand}`
   )}&body=${encodeURIComponent(executiveBrief)}`;
 
   const handleCopyBrief = async () => {
@@ -199,12 +221,12 @@ export function StudioExperience() {
         onChangeCurrency={setCurrency}
         onJump={jumpTo}
         whatsappHref={whatsappUrl}
-        deliveryWeekday={deliveryWeekday}
+        deliveryDateLabel={delivery.full}
       />
 
       <main>
         {/* ============================================================
-            HERO — WARM DAYLIGHT STONE + 120FPS 0%->100% COMPARISON
+            HERO — ZERO PREHEADERS, PURE VISUAL IMPACT
            ============================================================ */}
         <section ref={heroRef} data-zone="hero" className="hero-daylight">
           <div
@@ -216,11 +238,7 @@ export function StudioExperience() {
                 "opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema)"
             }}
           >
-            <div className="hero-top-utility">
-              <span className="mono-index">
-                VISION Studios · 48-Hour Digital Flagships
-              </span>
-
+            <div className="hero-utility-right">
               <div
                 className="currency-switch-inline"
                 role="group"
@@ -246,21 +264,24 @@ export function StudioExperience() {
                 </h1>
 
                 <p className="hero-sub">
-                  Bespoke editorial websites with direct WhatsApp booking for
-                  aesthetic clinics, boutique villas, and interior studios. Fixed{" "}
-                  <strong style={{ color: "var(--ink-primary)", fontWeight: 600 }} className="num">
+                  Custom design &amp; direct WhatsApp booking, live by{" "}
+                  <strong style={{ color: "var(--ink-primary)", fontWeight: 600 }}>
+                    {delivery.full}
+                  </strong>{" "}
+                  —{" "}
+                  <strong className="num" style={{ color: "var(--ink-primary)", fontWeight: 600 }}>
                     {curr.total}
                   </strong>{" "}
-                  — delivered live in 48 hours.
+                  ({curr.splitText}).
                 </p>
 
                 <div className="hero-cta-row">
                   <button
                     type="button"
-                    className="btn-primary"
+                    className="btn-primary shimmer-btn"
                     onClick={() => jumpTo("commission")}
                   >
-                    <span>Book a 48h build</span>
+                    <span>Book 48h build</span>
                     <ArrowUpRight size={17} />
                   </button>
                   <button
@@ -268,16 +289,12 @@ export function StudioExperience() {
                     className="btn-quiet"
                     onClick={() => jumpTo("proof")}
                   >
-                    <span>See live builds</span>
+                    <span>See live sites</span>
                   </button>
                 </div>
-
-                <p className="hero-micro-reassure num">
-                  {curr.splitText} · PayPal &amp; UPI · Zero monthly retainer
-                </p>
               </div>
 
-              {/* Zero-Lag 0% -> 100% Before/After Comparison */}
+              {/* Zero-Lag 0% -> 100% Visual Comparison */}
               <div className="compare-wrap">
                 <div className="compare-niche-bar">
                   <div className="compare-tabs" role="tablist" aria-label="Industry preview">
@@ -290,7 +307,7 @@ export function StudioExperience() {
                         className={`compare-tab ${comparePresetIdx === idx ? "is-active" : ""}`}
                         onClick={() => {
                           setComparePresetIdx(idx);
-                          applyComparePct(28);
+                          applyComparePct(26);
                         }}
                       >
                         {preset.tab}
@@ -304,10 +321,10 @@ export function StudioExperience() {
                   ref={compareStageRef}
                   className="compare-stage"
                   role="slider"
-                  aria-label="Drag from 0 to 100 percent to compare generic template with VISION Studios build"
+                  aria-label="Drag from 0 to 100 percent to compare old site with VISION Studios build"
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-valuenow={28}
+                  aria-valuenow={26}
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "ArrowLeft") applyComparePct(comparePctRef.current - 8);
@@ -346,7 +363,7 @@ export function StudioExperience() {
                   <div
                     ref={beforeLayerRef}
                     className="compare-layer compare-before"
-                    style={{ clipPath: "inset(0 72% 0 0)" }}
+                    style={{ clipPath: "inset(0 74% 0 0)" }}
                   >
                     <span className="compare-badge-before">{activePreset.oldLabel}</span>
                     <div className="compare-old-mock">
@@ -360,7 +377,7 @@ export function StudioExperience() {
                     <span className="compare-old-foot">Drag 0%–100%</span>
                   </div>
 
-                  <div ref={dividerRef} className="compare-divider" style={{ left: "28%" }}>
+                  <div ref={dividerRef} className="compare-divider" style={{ left: "26%" }}>
                     <div className="compare-knob">
                       <MoveHorizontal size={17} />
                     </div>
@@ -370,145 +387,191 @@ export function StudioExperience() {
             </div>
           </div>
 
-          <div className="vs-container">
-            <div className="hero-proof-strip">
-              <span className="proof-item">
-                <strong className="num">48h</strong> live staging turnaround
-              </span>
-              <span className="proof-item">
-                <strong className="num">{curr.deposit} + {curr.deposit}</strong> zero-risk 50/50 split
-              </span>
-              <span className="proof-item">
-                <strong>PayPal &amp; UPI</strong> accepted worldwide
-              </span>
-              <span className="proof-item">
-                <strong>100% ownership</strong> on your custom domain
-              </span>
-            </div>
-          </div>
-        </section>
-
-        {/* ============================================================
-            LIVE PRODUCTION PROOF (ONLY YOUR 2 REAL DEPLOYED SYSTEMS!)
-           ============================================================ */}
-        <section ref={proofRef} id="proof" data-zone="proof" className="band-section band-recessed">
-          <div className="vs-container">
-            <div className="section-head-split" data-reveal>
-              <div>
-                <span className="mono-index">Live Production Proof</span>
-                <h2 className="section-h2">
-                  Two live systems. <em>Zero mockups.</em>
-                </h2>
-              </div>
-              <p className="section-lead">
-                Inspect our two live production deployments directly — one proves
-                visual &amp; interactive engineering craft, the other proves
-                real-world WhatsApp conversion architecture.
-              </p>
-            </div>
-
-            <div className="proof-duo-grid">
-              {LIVE_PROOF.map((item) => (
-                <article key={item.id} className="proof-card" data-reveal>
-                  <div className="proof-card-media">
-                    <img src={item.image} alt={item.alt} loading="eager" decoding="async" />
-                    <span className="proof-card-pill">
-                      {item.number} · {item.role}
-                    </span>
-                  </div>
-
-                  <div className="proof-card-body">
-                    <div className="mono-index" style={{ color: "var(--accent-live)" }}>
-                      {item.objective}
-                    </div>
-                    <h3 className="proof-card-title">{item.title}</h3>
-                    <p className="proof-card-copy">{item.summary}</p>
-
-                    <div className="proof-card-foot">
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary"
-                        style={{ minHeight: 44, padding: "0 20px", fontSize: "0.86rem" }}
-                      >
-                        <span>{item.ctaLabel}</span>
-                        <ArrowUpRight size={15} />
-                      </a>
-                    </div>
-                  </div>
-                </article>
+          {/* 0KB JS Smooth Kinetic Marquee Ribbon */}
+          <div className="magic-marquee" aria-hidden="true">
+            <div className="magic-marquee-track">
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                <span key={`${item}-${idx}`} className="magic-marquee-item">
+                  <span className="magic-marquee-dot" />
+                  {item}
+                </span>
               ))}
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            TERMS & DELIVERABLE SCOPE LEDGER ($600 = $300 + $300)
+            REAL LIVE WEBSITES — BROWSER FRAMES + MAGIC BORDER BEAM
+           ============================================================ */}
+        <section ref={proofRef} id="proof" data-zone="proof" className="band-section band-recessed">
+          <div className="vs-container">
+            <div className="section-title-row" data-reveal>
+              <h2 className="section-h2">
+                Built &amp; running <em>live.</em>
+              </h2>
+            </div>
+
+            <div className="live-showcase-grid">
+              {LIVE_PROOF.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="browser-showcase-card"
+                  data-reveal
+                >
+                  <div className="border-beam-glow" aria-hidden="true" />
+                  <div className="browser-chrome">
+                    <div className="browser-dots" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <span className="browser-url">{item.domain}</span>
+                    <span className="browser-open-icon">
+                      <ArrowUpRight size={15} />
+                    </span>
+                  </div>
+
+                  <div className="browser-screen">
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div className="browser-meta">
+                    <div>
+                      <div className="browser-title">{item.title}</div>
+                      <div className="browser-tag">{item.tag}</div>
+                    </div>
+                    <span className="browser-pill">
+                      Visit live <ArrowUpRight size={13} />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ============================================================
+            MAGIC UI BENTO PRICING & HOSTING CARE ($600 / ₹50,000 + $50/yr)
            ============================================================ */}
         <section ref={termsRef} id="terms" data-zone="terms" className="band-section">
-          <div className="vs-container terms-grid">
-            <div data-reveal>
-              <span className="mono-index">Transparent Terms</span>
-              <h2 className="section-h2">
-                Agency craft. <em>Zero retainer drag.</em>
-              </h2>
-              <p className="section-lead" style={{ marginTop: 16 }}>
-                Traditional agencies quote $4,000+ because you fund account
-                managers and six-week meetings. We removed everything except
-                senior design, lightweight mobile engineering, and direct
-                WhatsApp conversion.
-              </p>
+          <div className="vs-container">
+            <div className="bento-pricing-layout">
+              {/* Main Price Vault Card */}
+              <div className="price-hero-card" data-reveal>
+                <div className="price-hero-top">
+                  <div className="price-big num">{curr.total}</div>
+                  <span className="price-split-chip num">{curr.splitText}</span>
+                </div>
 
-              <div className="roi-callout">
-                <strong>Fast payback math:</strong> One cosmetic consult in Dubai
-                (AED 2,200) or three direct boutique villa nights saved from 18%
-                Airbnb fees covers the entire build — and you own the site
-                forever with zero monthly retainer.
-              </div>
+                <div className="price-rails-row">
+                  <span className="rail-tag">PayPal</span>
+                  <span className="rail-tag">UPI</span>
+                  <span className="rail-tag">48h Delivery</span>
+                </div>
 
-              <div style={{ marginTop: 24 }}>
+                <div className="annual-care-box">
+                  <div className="annual-care-head">
+                    <ShieldCheck size={17} style={{ color: "var(--accent-live)" }} />
+                    <strong>Hosting, Domain &amp; Deployment Care</strong>
+                  </div>
+                  <div className="annual-care-row">
+                    <span>Managed global CDN, SSL &amp; updates</span>
+                    <strong className="num">{curr.annualCare}</strong>
+                  </div>
+                </div>
+
                 <button
                   type="button"
-                  className="btn-primary"
+                  className="btn-primary shimmer-btn"
+                  style={{ width: "100%", marginTop: 20 }}
                   onClick={() => jumpTo("commission")}
                 >
-                  <span>Reserve a 48h slot ({curr.deposit})</span>
+                  <span>Start with {curr.deposit}</span>
                   <ArrowUpRight size={16} />
                 </button>
               </div>
-            </div>
 
-            <div className="scope-sheet" data-reveal>
-              <div className="scope-head">
-                <div>
-                  <span className="mono-index">Complete 48-hour flagship</span>
-                  <div className="scope-price num" style={{ marginTop: 4 }}>
-                    {curr.total}
+              {/* 4-Card Magic UI Visual Bento Grid (Replaces Boring Paragraphs!) */}
+              <div className="magic-bento-grid">
+                {/* Tile 1: Live 48h Animated Timeline */}
+                <div className="bento-tile" data-reveal>
+                  <div className="bento-icon-wrap">
+                    <Clock size={18} />
                   </div>
-                </div>
-                <span className="scope-split-pill num">
-                  {curr.deposit} start · {curr.deposit} on approval
-                </span>
-              </div>
-
-              <div className="scope-list" style={{ marginTop: 10 }}>
-                {SCOPE_LEDGER.map((row) => (
-                  <div key={row.item} className="scope-item">
-                    <Check size={16} className="scope-check" />
-                    <div>
-                      <div className="scope-item-title">{row.item}</div>
-                      <div className="scope-item-desc">{row.detail}</div>
+                  <div className="bento-title">Live by {delivery.full}</div>
+                  <div className="bento-timeline">
+                    <div className="bento-step is-lit">
+                      <span className="bento-node" />
+                      <span>Brief</span>
+                    </div>
+                    <div className="bento-line">
+                      <span className="bento-line-beam" />
+                    </div>
+                    <div className="bento-step is-lit">
+                      <span className="bento-node" />
+                      <span>Preview</span>
+                    </div>
+                    <div className="bento-line">
+                      <span className="bento-line-beam" />
+                    </div>
+                    <div className="bento-step">
+                      <span className="bento-node" />
+                      <span>{delivery.shortDate}</span>
                     </div>
                   </div>
-                ))}
+                </div>
+
+                {/* Tile 2: Direct WhatsApp Conversion Chip */}
+                <div className="bento-tile" data-reveal>
+                  <div className="bento-icon-wrap">
+                    <MessageCircle size={18} />
+                  </div>
+                  <div className="bento-title">Direct WhatsApp Desk</div>
+                  <div className="bento-wa-demo">
+                    <span className="island-live-dot" />
+                    <span>Pre-filled booking → Your phone</span>
+                  </div>
+                </div>
+
+                {/* Tile 3: 99 Mobile Speed + Google Maps */}
+                <div className="bento-tile" data-reveal>
+                  <div className="bento-icon-wrap">
+                    <Zap size={18} />
+                  </div>
+                  <div className="bento-title">Instant Mobile &amp; SEO</div>
+                  <div className="bento-speed-row">
+                    <span className="speed-ring num">99</span>
+                    <span className="bento-mini-meta">
+                      Core Web Vitals + Google Maps Schema
+                    </span>
+                  </div>
+                </div>
+
+                {/* Tile 4: Managed Cloud & Domain */}
+                <div className="bento-tile" data-reveal>
+                  <div className="bento-icon-wrap">
+                    <Globe size={18} />
+                  </div>
+                  <div className="bento-title">Custom Domain &amp; SSL</div>
+                  <div className="bento-wa-demo num">
+                    <span>Global edge · {curr.annualCare}</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            COMMISSION SHEET + CALM CONCIERGE PREVIEW
+            COMMISSION SHEET — LIVE DYNAMIC DATE + WHATSAPP PREVIEW
            ============================================================ */}
         <section
           ref={commissionRef}
@@ -517,24 +580,18 @@ export function StudioExperience() {
           className="band-section band-recessed"
         >
           <div className="vs-container">
-            <div className="section-head-split" style={{ marginBottom: 34 }} data-reveal>
-              <div>
-                <span className="mono-index">Commission</span>
-                <h2 className="section-h2">
-                  Your new flagship can be live by <em>{deliveryWeekday}.</em>
-                </h2>
-              </div>
-              <p className="section-lead">
-                Send a 30-second brief on WhatsApp or email. We review your
-                current Instagram or site and reply within 15 minutes with a
-                clear structure plan and your {curr.deposit} PayPal or UPI link.
-              </p>
+            <div className="section-title-row" data-reveal>
+              <h2 className="section-h2">
+                Live by <em>{delivery.full}.</em>
+              </h2>
             </div>
 
             <div className="commission-grid">
               <div className="commission-card" data-reveal>
                 <div className="field-wrap" style={{ marginTop: 0 }}>
-                  <span className="field-caption">Currency ({curr.splitText})</span>
+                  <span className="field-caption">
+                    Currency ({curr.splitText} · +{curr.annualCare})
+                  </span>
                   <div className="chip-set">
                     {(["USD", "AED", "INR"] as CurrencyCode[]).map((code) => (
                       <button
@@ -551,7 +608,7 @@ export function StudioExperience() {
                 </div>
 
                 <div className="field-wrap">
-                  <span className="field-caption">Business category</span>
+                  <span className="field-caption">Category</span>
                   <div className="chip-set">
                     {SECTORS.map((item) => (
                       <button
@@ -569,7 +626,7 @@ export function StudioExperience() {
 
                 <div className="input-pair" style={{ marginTop: 18 }}>
                   <label className="field-wrap" style={{ marginTop: 0 }}>
-                    <span className="field-caption">Brand, clinic, or villa name</span>
+                    <span className="field-caption">Brand or clinic name</span>
                     <input
                       type="text"
                       className="clean-input"
@@ -592,9 +649,7 @@ export function StudioExperience() {
                 </div>
 
                 <label className="field-wrap">
-                  <span className="field-caption">
-                    Current website or Instagram handle (optional)
-                  </span>
+                  <span className="field-caption">Website or Instagram</span>
                   <input
                     type="text"
                     className="clean-input"
@@ -609,21 +664,21 @@ export function StudioExperience() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary"
+                    className="btn-primary shimmer-btn"
                   >
                     <MessageCircle size={17} />
-                    <span>Send brief on WhatsApp</span>
+                    <span>Send on WhatsApp</span>
                   </a>
                   <a href={mailtoUrl} className="btn-quiet">
                     <Mail size={16} />
-                    <span>Email brief</span>
+                    <span>Email</span>
                   </a>
                   <button
                     type="button"
                     className="btn-quiet"
                     onClick={handleCopyBrief}
                   >
-                    <span>{copied ? "Copied" : "Copy text"}</span>
+                    <span>{copied ? "Copied" : "Copy"}</span>
                   </button>
                 </div>
               </div>
@@ -634,10 +689,10 @@ export function StudioExperience() {
                     <div className="concierge-bar">
                       <div>
                         <div style={{ fontWeight: 600, fontSize: "0.9rem" }}>
-                          VISION Studios Concierge
+                          VISION Studios
                         </div>
                         <div className="mono-index" style={{ fontSize: "0.7rem" }}>
-                          {STUDIO_INFO.whatsappDisplay} · GST &amp; IST hours
+                          {STUDIO_INFO.whatsappDisplay}
                         </div>
                       </div>
                       <span
@@ -651,30 +706,19 @@ export function StudioExperience() {
                         }}
                       >
                         <span className="island-live-dot" />
-                        Active
+                        Online
                       </span>
                     </div>
 
                     <div className="concierge-chat">
                       <div className="chat-out">{executiveBrief}</div>
                       <div className="chat-in">
-                        Thanks — received your note for {cleanBrand} ({cleanCity}).
-                        We&apos;ll review your current Instagram/site and reply
-                        here within 15 minutes with a quick structure plan and
-                        your secure {curr.deposit} PayPal / Card / UPI link when
-                        you&apos;re ready.
+                        Received for {cleanBrand} ({cleanCity}). Replying within
+                        15 minutes with your plan and {curr.deposit} PayPal / UPI
+                        kickoff link — live by {delivery.full}.
                       </div>
                     </div>
                   </div>
-                </div>
-
-                <div className="founder-note-card">
-                  <div>
-                    <strong>Led directly by {STUDIO_INFO.founder}</strong>
-                    Direct design &amp; engineering — PayPal (Card / Apple Pay) &amp;
-                    UPI accepted.
-                  </div>
-                  <span className="mono-index">2 slots / wk</span>
                 </div>
               </div>
             </div>
@@ -684,62 +728,13 @@ export function StudioExperience() {
 
       <footer className="vs-footer">
         <div className="vs-container">
-          <div className="vs-footer-grid">
-            <div>
-              <h3>VISION Studios</h3>
-              <p style={{ margin: 0, fontSize: "0.86rem", maxWidth: "40ch" }}>
-                {STUDIO_INFO.parent}. Bespoke 48-hour digital flagships and direct
-                WhatsApp booking architecture. Fixed {curr.total} ({curr.deposit} +{" "}
-                {curr.deposit}) via PayPal &amp; UPI.
-              </p>
+          <div className="vs-footer-bottom" style={{ paddingTop: 0 }}>
+            <span>© 2026 VISION Studios · {STUDIO_INFO.email}</span>
+            <div style={{ display: "flex", gap: 18, flexWrap: "wrap" }}>
+              <Link href="/terms">Terms</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/refund-policy">Refunds</Link>
             </div>
-
-            <div>
-              <h3>Live Systems</h3>
-              <ul>
-                <li>
-                  <a
-                    href="https://aero-pulse-one.vercel.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    AeroPulse Observatory
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://odinsystems.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    ODIN Systems Platform
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3>Billing &amp; Policies</h3>
-              <ul>
-                <li>
-                  <Link href="/terms">Terms of Service</Link>
-                </li>
-                <li>
-                  <Link href="/privacy">Privacy Policy</Link>
-                </li>
-                <li>
-                  <Link href="/refund-policy">Refund &amp; Delivery Policy</Link>
-                </li>
-                <li>
-                  <a href={`mailto:${STUDIO_INFO.email}`}>{STUDIO_INFO.email}</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="vs-footer-bottom">
-            <span>© 2026 VISION Studios · studio.odinsystems.in</span>
-            <span>Dubai · Mumbai · Worldwide · PayPal &amp; UPI</span>
           </div>
         </div>
       </footer>

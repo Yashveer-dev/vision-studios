@@ -12,6 +12,7 @@ export interface CurrencySpec {
   total: string;
   deposit: string;
   splitText: string;
+  annualCare: string;
   label: string;
 }
 
@@ -21,7 +22,8 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     short: "$600",
     total: "$600",
     deposit: "$300",
-    splitText: "$300 to start · $300 on approval",
+    splitText: "$300 + $300",
+    annualCare: "$50 / year",
     label: "USD ($600)"
   },
   AED: {
@@ -29,16 +31,18 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     short: "AED 2,200",
     total: "AED 2,200",
     deposit: "AED 1,100",
-    splitText: "AED 1,100 to start · AED 1,100 on approval",
+    splitText: "AED 1,100 + 1,100",
+    annualCare: "AED 180 / year",
     label: "AED (2,200)"
   },
   INR: {
     code: "INR",
-    short: "₹49,000",
-    total: "₹49,000",
-    deposit: "₹24,500",
-    splitText: "₹24,500 to start · ₹24,500 on approval",
-    label: "INR (₹49,000)"
+    short: "₹50,000",
+    total: "₹50,000",
+    deposit: "₹25,000",
+    splitText: "₹25,000 + ₹25,000",
+    annualCare: "₹4,500 / year",
+    label: "INR (₹50,000)"
   }
 };
 
@@ -51,7 +55,7 @@ interface DynamicIslandProps {
   onChangeCurrency: (code: CurrencyCode) => void;
   onJump: (target: IslandZone) => void;
   whatsappHref: string;
-  deliveryWeekday: string;
+  deliveryDateLabel: string;
 }
 
 export function DynamicIsland({
@@ -63,7 +67,7 @@ export function DynamicIsland({
   onChangeCurrency,
   onJump,
   whatsappHref,
-  deliveryWeekday
+  deliveryDateLabel
 }: DynamicIslandProps) {
   const islandRef = useRef<HTMLDivElement | null>(null);
   const curr = CURRENCY_MAP[currency];
@@ -103,7 +107,7 @@ export function DynamicIsland({
               <div className="island-brand-lock">
                 <span className="island-live-dot" aria-hidden="true" />
                 <span className="island-wordmark">VISION Studios</span>
-                <span className="island-slot-pill">2 slots open</span>
+                <span className="island-slot-pill">Live by {deliveryDateLabel}</span>
               </div>
               <button
                 type="button"
@@ -119,9 +123,9 @@ export function DynamicIsland({
               {(
                 [
                   ["hero", "Overview"],
-                  ["proof", "Live Builds (2)"],
-                  ["terms", "Terms & Scope"],
-                  ["commission", "Commission"]
+                  ["proof", "Live Builds"],
+                  ["terms", "Pricing & Hosting"],
+                  ["commission", "Start Build"]
                 ] as Array<[IslandZone, string]>
               ).map(([id, label]) => (
                 <button
@@ -183,7 +187,7 @@ export function DynamicIsland({
                 </div>
                 <span className="island-divider island-hide-xs" aria-hidden="true" />
                 <span className="island-mid-text island-hide-xs">
-                  48h Digital Flagships
+                  Live by {deliveryDateLabel}
                 </span>
                 <div className="island-right">
                   <button
@@ -205,21 +209,21 @@ export function DynamicIsland({
               <div className="island-content island-swap" key="proof">
                 <div className="island-left">
                   <span className="island-live-dot" aria-hidden="true" />
-                  <span className="island-wordmark">Live Proof</span>
+                  <span className="island-wordmark">Live Builds</span>
                 </div>
                 <span className="island-mid-text island-hide-xs">
-                  AeroPulse &amp; ODIN Systems
+                  AeroPulse &amp; ODIN
                 </span>
                 <div className="island-right">
                   <button
                     type="button"
-                    className="island-mini-pill"
+                    className="island-mini-pill num"
                     onClick={(e) => {
                       e.stopPropagation();
                       onJump("terms");
                     }}
                   >
-                    Scope
+                    {curr.short}
                   </button>
                 </div>
               </div>
@@ -228,10 +232,10 @@ export function DynamicIsland({
             {zone === "terms" && (
               <div className="island-content island-swap" key={`terms-${currency}`}>
                 <div className="island-left">
-                  <span className="island-wordmark num">{curr.total} fixed</span>
+                  <span className="island-wordmark num">{curr.total}</span>
                 </div>
                 <span className="island-mid-text island-hide-xs num">
-                  {curr.deposit} start · {curr.deposit} approval
+                  {curr.splitText} · +{curr.annualCare}
                 </span>
                 <div className="island-right">
                   <button
@@ -253,7 +257,7 @@ export function DynamicIsland({
                 <div className="island-left">
                   <span className="island-live-dot" aria-hidden="true" />
                   <span className="island-mid-text">
-                    Live by {deliveryWeekday}
+                    Live by {deliveryDateLabel}
                   </span>
                 </div>
                 <div className="island-right">

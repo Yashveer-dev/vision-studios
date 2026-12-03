@@ -801,7 +801,500 @@ a {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
 }
 
-/* Feather-light 1-shot CSS reveal + 2-Card Live Production Proof */
+/* =========================================================
+   MAGIC UI VISUAL ELEMENTS (0KB SCROLL JS · GPU ONLY)
+   ========================================================= */
+.hero-utility-right {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: clamp(18px, 3vw, 32px);
+}
+
+.section-title-row {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+/* Shimmer Glaze Primary Button */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s var(--ease-cinema);
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::after {
+  transform: translateX(120%);
+}
+
+/* Infinite Smooth CSS Marquee */
+.magic-marquee {
+  margin-top: clamp(32px, 5vw, 56px);
+  padding-block: 16px;
+  border-top: 1px solid var(--border-subtle);
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.magic-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: marqueeSlide 28s linear infinite;
+}
+
+.magic-marquee:hover .magic-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.magic-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.magic-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent-live);
+}
+
+/* Real Live Website Safari Browser Frames + Magic Border Beam */
+.live-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.browser-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.28s var(--ease-snappy), box-shadow 0.28s ease,
+    border-color 0.25s ease;
+}
+
+.browser-showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-live);
+  box-shadow: var(--shadow-elevated);
+}
+
+.border-beam-glow {
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-live), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.browser-showcase-card:hover .border-beam-glow {
+  opacity: 1;
+  animation: beamSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes beamSweep {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+.browser-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.browser-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.browser-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.browser-url {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.browser-open-icon {
+  color: var(--ink-muted);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.browser-showcase-card:hover .browser-open-icon {
+  color: var(--accent-live);
+  transform: translate(2px, -2px);
+}
+
+.browser-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.2;
+  background: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.browser-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s var(--ease-cinema);
+}
+
+.browser-showcase-card:hover .browser-screen img {
+  transform: scale(1.025);
+}
+
+.browser-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.browser-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.browser-tag {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
+
+.browser-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.browser-showcase-card:hover .browser-pill {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+/* Magic UI Bento Pricing Layout */
+.bento-pricing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: stretch;
+}
+
+.price-hero-card {
+  padding: clamp(24px, 3.2vw, 36px);
+  border-radius: 26px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.price-big {
+  font-size: clamp(2.8rem, 5vw, 4.1rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.price-split-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--accent-live-soft);
+  color: var(--accent-live);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.price-rails-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.rail-tag {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.annual-care-box {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.annual-care-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+}
+
+.annual-care-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.annual-care-row strong {
+  color: var(--ink-primary);
+  font-size: 0.92rem;
+}
+
+.magic-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bento-tile {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: transform 0.24s var(--ease-snappy), border-color 0.2s ease;
+}
+
+.bento-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.bento-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.bento-timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.bento-step {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.bento-node {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.bento-step.is-lit .bento-node {
+  background: var(--accent-live);
+}
+
+.bento-line {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--border-subtle);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.bento-line-beam {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-live);
+  transform-origin: left center;
+  animation: timelinePulse 2.6s var(--ease-cinema) infinite;
+}
+
+@keyframes timelinePulse {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.4;
+  }
+  65% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+}
+
+.bento-wa-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.bento-speed-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speed-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 2.5px solid var(--accent-live);
+  background: var(--accent-live-soft);
+  color: var(--accent-live);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bento-mini-meta {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+@media (max-width: 60rem) {
+  .live-showcase-grid,
+  .bento-pricing-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 36rem) {
+  .magic-bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Feather-light 1-shot CSS reveal */
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 16px, 0);

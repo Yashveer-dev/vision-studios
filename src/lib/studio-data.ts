@@ -1,12 +1,9 @@
 export interface LiveProofItem {
   id: string;
-  number: string;
   title: string;
-  role: string;
-  objective: string;
-  summary: string;
+  domain: string;
+  tag: string;
   href: string;
-  ctaLabel: string;
   image: string;
   alt: string;
 }
@@ -41,7 +38,7 @@ export interface PreviewClientConfig {
 
 export const STUDIO_INFO = {
   brand: "VISION Studios",
-  parent: "Design & engineering house by ODIN Systems",
+  parent: "ODIN Systems",
   founder: "Yashveer Shukla",
   domain: "https://studio.odinsystems.in",
   email: "desk@odinsystems.in",
@@ -50,8 +47,11 @@ export const STUDIO_INFO = {
   turnaround: "48 hours",
   standardPriceUsd: 600,
   standardPriceAed: 2200,
-  standardPriceInr: 49000,
+  standardPriceInr: 50000,
   depositUsd: 300,
+  annualCareUsd: 50,
+  annualCareAed: 180,
+  annualCareInr: 4500,
   paymentMethods: "PayPal & UPI"
 } as const;
 
@@ -65,11 +65,11 @@ export const HERO_COMPARE_PRESETS = [
     id: "clinic",
     tab: "Dubai Clinic",
     brand: "Aesthetic & Dental Flagship",
-    subtitle: "30-second WhatsApp consultation desk",
-    badge: "VISION · Instant Mobile",
+    subtitle: "30-second WhatsApp consult desk",
+    badge: "VISION · 0.4s Mobile",
     cta: "Book Consult",
     oldLabel: "Old Site · 6.2s",
-    oldNote: "Slow form · Patients message rivals",
+    oldNote: "Slow form · Patients bounce",
     image: "/images/clinic-dubai.webp",
     alt: "Sunlit travertine aesthetic clinic reception in Jumeirah Dubai"
   },
@@ -77,11 +77,11 @@ export const HERO_COMPARE_PRESETS = [
     id: "villa",
     tab: "Boutique Villa",
     brand: "Direct-Booking Sanctuary",
-    subtitle: "Save 18% vs Airbnb & OTA commissions",
+    subtitle: "Save 18% vs Airbnb & OTA fees",
     badge: "0% Platform Fee",
     cta: "Book Direct",
     oldLabel: "Airbnb Bio Link",
-    oldNote: "18% lost on every booking",
+    oldNote: "18% lost every booking",
     image: "/images/villa-sanctuary.webp",
     alt: "Boutique sandstone heritage villa with tranquil plunge pool"
   },
@@ -89,11 +89,11 @@ export const HERO_COMPARE_PRESETS = [
     id: "interiors",
     tab: "Interior Studio",
     brand: "Architectural Portfolio",
-    subtitle: "Editorial rooms + private walkthrough briefs",
-    badge: "Gallery Craft",
+    subtitle: "Gallery rooms + private briefs",
+    badge: "Editorial Craft",
     cta: "Book Viewing",
     oldLabel: "Heavy Template",
-    oldNote: "Laggy scroll · High mobile bounce",
+    oldNote: "Laggy scroll · High bounce",
     image: "/images/interiors-dubai.webp",
     alt: "Luxury Dubai living space with pale oak joinery and travertine"
   }
@@ -102,58 +102,32 @@ export const HERO_COMPARE_PRESETS = [
 export const LIVE_PROOF: LiveProofItem[] = [
   {
     id: "aeropulse",
-    number: "01",
     title: "AeroPulse Observatory",
-    role: "Proves Visual & Interactive Craft",
-    objective: "What your brand can look and feel like",
-    summary:
-      "Live production web experience featuring custom WebGL, smooth interactive telemetry, and horological UI precision — proving we build far beyond standard templates.",
+    domain: "aero-pulse-one.vercel.app",
+    tag: "3D WebGL & Visual Craft",
     href: "https://aero-pulse-one.vercel.app",
-    ctaLabel: "Open AeroPulse live",
-    image: "/images/interiors-dubai.webp",
-    alt: "Editorial architectural presentation for AeroPulse Observatory"
+    image: "/images/aeropulse-live.webp",
+    alt: "Live screenshot of AeroPulse Observatory horological 3D telemetry web interface"
   },
   {
     id: "odin-systems",
-    number: "02",
     title: "ODIN Systems",
-    role: "Proves Conversion & WhatsApp Architecture",
-    objective: "How we turn traffic into direct bookings",
-    summary:
-      "Our live commercial infrastructure platform combining fast Next.js front-ends, structured local SEO, and automated WhatsApp client workflows.",
+    domain: "odinsystems.in",
+    tag: "WhatsApp Conversion Engine",
     href: "https://odinsystems.in",
-    ctaLabel: "Open ODIN Systems live",
-    image: "/images/clinic-dubai.webp",
-    alt: "Clean commercial studio presentation for ODIN Systems"
+    image: "/images/odin-live.webp",
+    alt: "Live screenshot of ODIN Systems WhatsApp automation storefront"
   }
 ];
 
-export const SCOPE_LEDGER = [
-  {
-    item: "Custom editorial design",
-    detail:
-      "Tailored typography, photography framing, and calm visual hierarchy matched to your brand — zero generic templates."
-  },
-  {
-    item: "Direct WhatsApp concierge desk",
-    detail:
-      "Structured service, date, or stay selector that lands pre-formatted enquiries straight into your WhatsApp."
-  },
-  {
-    item: "Feather-light mobile engineering",
-    detail:
-      "Built for instant loading and native 120fps scrolling on iPhone & Android — zero heavy lag."
-  },
-  {
-    item: "Google Maps & local SEO foundation",
-    detail:
-      "Clean LocalBusiness or LodgingBusiness structured data, OpenGraph cards, and Core Web Vitals optimization."
-  },
-  {
-    item: "48-hour staging & full ownership",
-    detail:
-      "Preview live within 48 hours, refine across two revision rounds, then launch on your custom domain with 100% code ownership."
-  }
+export const MARQUEE_ITEMS = [
+  "48-Hour Delivery",
+  "Direct WhatsApp Booking",
+  "Custom Editorial Design",
+  "120fps Mobile Speed",
+  "PayPal & UPI",
+  "Global Edge Hosting & SSL",
+  "Local SEO & Google Maps"
 ] as const;
 
 // Kept cleanly for bespoke prospect preview links (/preview/[slug])
@@ -162,7 +136,7 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     slug: "lumiere-derma-dubai",
     brandName: "Lumière Derma & Dental",
     city: "Jumeirah, Dubai",
-    regionLabel: "Interactive preview prepared by VISION Studios",
+    regionLabel: "Interactive preview by VISION Studios",
     niche: "clinic",
     headline: "Quiet clinical precision, booked in thirty seconds.",
     subheadline:
@@ -170,7 +144,7 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     storyLead:
       "Designed for private Dubai practices whose patients expect the calm of a boutique hotel before stepping into reception.",
     storyBody:
-      "Replace slow multi-page forms with a single editorial booking card. Patients select their treatment, pick a preferred window, and send a formatted WhatsApp appointment request directly to your front desk.",
+      "Patients select their treatment, pick a preferred window, and send a formatted WhatsApp appointment request directly to your front desk.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "AED",
     rateLabel: "Private consultation from AED 350",
@@ -210,13 +184,13 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     ],
     addressLine: "Jumeirah Beach Road, Umm Suqeim, Dubai, UAE",
     previewNote:
-      "This live preview demonstrates how VISION Studios upgrades a private clinic into a calm, high-conversion WhatsApp booking flagship in 48 hours."
+      "Interactive industry demo built by VISION Studios — live in 48 hours."
   },
   "maison-noor-interiors": {
     slug: "maison-noor-interiors",
     brandName: "Maison Noor Interiors",
     city: "Dubai Design District",
-    regionLabel: "Interactive preview prepared by VISION Studios",
+    regionLabel: "Interactive preview by VISION Studios",
     niche: "interiors",
     headline: "Residential architecture shaped around desert light.",
     subheadline:
@@ -224,7 +198,7 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     storyLead:
       "Built for interior studios whose real work belongs in Architectural Digest — not trapped inside a dated template.",
     storyBody:
-      "Every room is presented on calm gallery proportions with zero clutter, leading directly into a private WhatsApp project brief.",
+      "Every room is presented on calm gallery proportions leading directly into a private WhatsApp project brief.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "AED",
     rateLabel: "Private site walkthrough by appointment",
@@ -258,7 +232,7 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     ],
     addressLine: "Building 7, Dubai Design District (d3), Dubai, UAE",
     previewNote:
-      "This live preview demonstrates how VISION Studios pairs catalogue-grade architectural framing with instant WhatsApp project intake."
+      "Interactive industry demo built by VISION Studios — live in 48 hours."
   },
   "cedar-house-rishikesh": {
     slug: "cedar-house-rishikesh",
@@ -270,9 +244,9 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     subheadline:
       "Four sunlit heritage suites overlooking the hills, reserved directly with the property host on WhatsApp.",
     storyLead:
-      "Third-party booking platforms take 15% to 20% from every peak-season night — without owning your guest relationship.",
+      "Third-party booking platforms take 15% to 20% from every peak-season night.",
     storyBody:
-      "This direct-booking flagship sits right in your Instagram bio. Guests select their nights, see their transparent direct rate with zero platform markup, and confirm availability straight with the host on WhatsApp.",
+      "Guests select their nights, see their transparent direct rate with zero platform markup, and confirm availability straight with the host on WhatsApp.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "INR",
     rateLabel: "Direct house rate ₹18,000 per night",
@@ -307,6 +281,6 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     ],
     addressLine: "Private Ridge Estate, Rajasthan / Uttarakhand",
     previewNote:
-      "This live direct-booking preview demonstrates how boutique properties eliminate 18% Airbnb and OTA commissions straight from their Instagram bio."
+      "Direct-booking stay demo built by VISION Studios — live in 48 hours."
   }
 };
