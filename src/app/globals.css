@@ -1,4 +1,5 @@
 @import url("./tokens.css");
+@import url("./previews.css");
 
 *,
 *::before,
@@ -808,6 +809,159 @@ a {
   display: flex;
   justify-content: flex-end;
   margin-bottom: clamp(18px, 3vw, 32px);
+}
+
+.vip-welcome-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--accent-live-soft);
+  border: 1px solid rgba(31, 122, 83, 0.24);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+}
+
+.compare-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.compare-live-btn:hover {
+  border-color: var(--ink-primary);
+}
+
+/* 3 Distinct Industry Worlds Grid */
+.worlds-3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.world-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.26s var(--ease-snappy), border-color 0.2s ease,
+    box-shadow 0.26s ease;
+}
+
+.world-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-live);
+  box-shadow: var(--shadow-elevated);
+}
+
+.world-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-recessed);
+}
+
+.world-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-cinema);
+}
+
+.world-card:hover .world-media img {
+  transform: scale(1.03);
+}
+
+.world-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.world-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.world-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.world-sig {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
+.world-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.world-direct-link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.world-direct-link:hover {
+  color: var(--ink-primary);
+}
+
+.mini-tab-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-tab-chip.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+@media (max-width: 60rem) {
+  .worlds-3-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .section-title-row {
@@ -2579,12 +2733,8 @@ a {
     min-height: 44px;
   }
 
-  .dynamic-island.zone-standard {
+  .dynamic-island.zone-proof {
     width: 312px;
-  }
-
-  .dynamic-island.zone-works {
-    width: 344px;
   }
 
   .dynamic-island.zone-terms {
@@ -2593,6 +2743,10 @@ a {
 
   .dynamic-island.zone-commission {
     width: 306px;
+  }
+
+  .hero-hide-mobile {
+    display: none;
   }
 
   .island-hide-xs {
