@@ -5,21 +5,21 @@ import "./globals.css";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090A0F"
+  themeColor: "#F7F6F2"
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(STUDIO_INFO.domain),
   title: {
-    default: "VISION Studios — Become Hard to Ignore",
+    default: "VISION Studios — 48-Hour Digital Flagships & Direct WhatsApp Booking",
     template: "%s | VISION Studios"
   },
   description:
-    "Cinematic, hyper-responsive websites and direct WhatsApp booking architecture for clinics, interior studios, and luxury hospitality. Delivered in 48 hours at $600 USD ($300 + $300) via PayPal & UPI.",
+    "Bespoke editorial websites with direct WhatsApp booking for aesthetic clinics, interior studios, and boutique hospitality. Fixed $600 USD ($300 to start, $300 on approval) via PayPal & UPI.",
   openGraph: {
-    title: "VISION Studios — Become Hard to Ignore",
+    title: "VISION Studios — 48-Hour Digital Flagships",
     description:
-      "60fps digital architecture and direct WhatsApp booking systems delivered in 48 hours at $600 USD via PayPal & UPI.",
+      "Websites built for brands that sell on taste. Delivered in 48 hours at $600 fixed ($300 + $300) via PayPal & UPI.",
     url: STUDIO_INFO.domain,
     siteName: "VISION Studios",
     type: "website",
@@ -38,7 +38,7 @@ const jsonLd = {
   url: STUDIO_INFO.domain,
   email: STUDIO_INFO.email,
   description:
-    "Cinematic web architecture, technical SEO, and direct WhatsApp booking systems for private clinics, interior studios, and boutique hospitality.",
+    "Bespoke 48-hour website design, mobile engineering, technical SEO, and direct WhatsApp booking desks for private clinics, interior studios, and boutique stays.",
   parentOrganization: {
     "@type": "Organization",
     name: "ODIN Systems",
@@ -47,7 +47,7 @@ const jsonLd = {
   areaServed: ["United Arab Emirates", "United Kingdom", "United States", "India"],
   makesOffer: {
     "@type": "Offer",
-    name: "48-Hour Bespoke Website & WhatsApp Booking Build",
+    name: "48-Hour Bespoke Digital Flagship & WhatsApp Booking Desk",
     price: String(STUDIO_INFO.standardPriceUsd),
     priceCurrency: "USD",
     url: `${STUDIO_INFO.domain}/#commission`
@@ -69,7 +69,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
         <script

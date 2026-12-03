@@ -1,51 +1,67 @@
 :root {
-  color-scheme: dark;
-  --obsidian: #08090d;
-  --obsidian-2: #10121a;
-  --obsidian-card: rgba(18, 20, 29, 0.78);
-  --obsidian-border: rgba(216, 195, 158, 0.16);
-  --obsidian-border-strong: rgba(216, 195, 158, 0.38);
+  color-scheme: light;
 
-  --champagne: #d8c39e;
-  --champagne-bright: #efe1c4;
-  --champagne-dim: rgba(216, 195, 158, 0.58);
+  /* Daylight Tonal Elevation — Warm Gallery Stone, ultra-easy on the eyes */
+  --bg-canvas: #f7f6f2;
+  --bg-surface: #ffffff;
+  --bg-recessed: #efece6;
+  --bg-subtle: #e7e3da;
 
-  --ivory: #f5f3ee;
-  --ivory-muted: rgba(245, 243, 238, 0.68);
-  --ivory-soft: rgba(245, 243, 238, 0.44);
+  /* Hardware Dynamic Island Material */
+  --bg-island: rgba(18, 18, 17, 0.9);
+  --bg-island-border: rgba(255, 255, 255, 0.14);
+  --ink-inverse: #f7f6f2;
+  --ink-inverse-muted: rgba(247, 246, 242, 0.68);
 
-  --alabaster: #f6f4ef;
-  --alabaster-2: #ece8df;
-  --alabaster-card: #ffffff;
-  --ink: #111216;
-  --ink-2: #3b3d46;
-  --ink-muted: #6c6f7a;
-  --rule-light: rgba(17, 18, 22, 0.12);
-  --emerald: #0b6e4f;
-  --emerald-soft: rgba(11, 110, 79, 0.1);
+  /* Ink Hierarchy — Soft Charcoal, never harsh #000 */
+  --ink-primary: #141413;
+  --ink-secondary: #54524d;
+  --ink-muted: #7c7972;
 
-  /* Compatibility aliases for legal/preview pages */
-  --color-paper: var(--alabaster);
-  --color-paper-2: var(--alabaster-2);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-muted: var(--ink-muted);
-  --color-rule: var(--rule-light);
-  --color-accent: var(--emerald);
-  --color-focus: var(--champagne);
-  --color-card: var(--alabaster-card);
-  --color-card-edge: rgba(17, 18, 22, 0.12);
-  --color-pencil: var(--ink-muted);
+  /* Hairline Borders */
+  --border-subtle: rgba(20, 20, 19, 0.06);
+  --border-default: rgba(20, 20, 19, 0.11);
+  --border-strong: rgba(20, 20, 19, 0.2);
 
-  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  /* Controlled Architectural Accents */
+  --accent-live: #1f7a53;
+  --accent-live-soft: rgba(31, 122, 83, 0.1);
+  --accent-warm: #9a7b4f;
+  --accent-warm-soft: rgba(154, 123, 79, 0.12);
+
+  /* Optical Shadows */
+  --shadow-card:
+    0 1px 2px rgba(20, 20, 19, 0.04),
+    0 12px 32px -12px rgba(20, 20, 19, 0.08);
+  --shadow-elevated:
+    0 1px 2px rgba(20, 20, 19, 0.05),
+    0 24px 56px -16px rgba(20, 20, 19, 0.12);
+  --shadow-island:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    0 20px 44px -10px rgba(0, 0, 0, 0.22),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
+  /* Compatibility aliases for subpages */
+  --color-paper: var(--bg-canvas);
+  --color-paper-2: var(--bg-recessed);
+  --color-ink: var(--ink-primary);
+  --color-ink-2: var(--ink-secondary);
+  --color-muted: var(--ink-muted);
+  --color-rule: var(--border-default);
+  --color-accent: var(--accent-live);
+  --color-card: var(--bg-surface);
+  --color-card-edge: var(--border-default);
+
+  /* Motion Curves */
   --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 220ms;
-  --dur-med: 480ms;
-  --dur-slow: 900ms;
+  --ease-island: cubic-bezier(0.32, 0.72, 0, 1);
 
   --container: 1360px;
   --gutter: clamp(16px, 4vw, 56px);

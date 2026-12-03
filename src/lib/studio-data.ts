@@ -4,6 +4,7 @@ export interface WorkItem {
   title: string;
   category: string;
   location: string;
+  outcome: string;
   summary: string;
   deliverable: string;
   href: string;
@@ -11,8 +12,6 @@ export interface WorkItem {
   image: {
     src: string;
     alt: string;
-    creditName: string;
-    creditUrl: string;
   };
 }
 
@@ -34,14 +33,10 @@ export interface PreviewClientConfig {
   heroImage: {
     src: string;
     alt: string;
-    creditName: string;
-    creditUrl: string;
   };
   secondaryImage: {
     src: string;
     alt: string;
-    creditName: string;
-    creditUrl: string;
   };
   offerings: Array<{
     number: string;
@@ -59,7 +54,8 @@ export interface PreviewClientConfig {
 
 export const STUDIO_INFO = {
   brand: "VISION Studios",
-  parent: "A subsidiary of ODIN Systems",
+  parent: "Design & engineering house by ODIN Systems",
+  founder: "Yashveer Shukla",
   domain: "https://studio.odinsystems.in",
   email: "desk@odinsystems.in",
   whatsappDigits: "917398201362",
@@ -67,6 +63,7 @@ export const STUDIO_INFO = {
   turnaround: "48 hours",
   standardPriceUsd: 600,
   standardPriceAed: 2200,
+  standardPriceInr: 49000,
   depositUsd: 300,
   paymentMethods: "PayPal & UPI"
 } as const;
@@ -76,126 +73,158 @@ export function buildWhatsappHref(digits: string, message: string): string {
   return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
 }
 
-export const HERO_PHOTO = {
-  src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jinan_Grand_Theater-20150520-RM-170343.jpg/1280px-Jinan_Grand_Theater-20150520-RM-170343.jpg",
-  alt: "Architectural timber-ribbed foyer rising toward a daylight skylight",
-  creditName: "Ermell",
-  creditUrl: "https://commons.wikimedia.org/wiki/File:Jinan_Grand_Theater-20150520-RM-170343.jpg"
-} as const;
+export const HERO_COMPARE_PRESETS = [
+  {
+    id: "clinic",
+    tab: "Dubai Clinic",
+    brand: "Lumière Derma & Dental",
+    subtitle: "Jumeirah · 30-second WhatsApp consults",
+    badge: "VISION · 0.4s Mobile",
+    cta: "Book Consult",
+    oldLabel: "Old Site · 6.2s",
+    oldNote: "Slow form · Patients bounce",
+    image: "/images/clinic-dubai.jpg",
+    alt: "Sunlit travertine aesthetic clinic reception in Jumeirah Dubai"
+  },
+  {
+    id: "villa",
+    tab: "Boutique Villa",
+    brand: "Cedar House Sanctuary",
+    subtitle: "Direct ₹18,000/night · Save 18% vs Airbnb",
+    badge: "0% Platform Commission",
+    cta: "Book Direct",
+    oldLabel: "Airbnb Link",
+    oldNote: "18% lost per night",
+    image: "/images/villa-sanctuary.jpg",
+    alt: "Boutique heritage stone villa overlooking sunlit hills and plunge pool"
+  },
+  {
+    id: "interiors",
+    tab: "Interior Studio",
+    brand: "Maison Noor Interiors",
+    subtitle: "Dubai Design District · Private walkthroughs",
+    badge: "Editorial Showcase",
+    cta: "Request Visit",
+    oldLabel: "Slow Site",
+    oldNote: "Heavy layout · High bounce",
+    image: "/images/interiors-dubai.jpg",
+    alt: "Architectural Dubai villa living room with oak joinery and travertine"
+  }
+] as const;
 
 export const WORK_INDEX: WorkItem[] = [
   {
-    id: "aeropulse",
-    number: "01",
-    title: "AeroPulse Observatory",
-    category: "Spatial WebGL interface",
-    location: "Live production",
-    summary:
-      "Five-act scroll architecture built with Three.js, Lenis physics, procedural audio, and live atmospheric telemetry.",
-    deliverable: "Custom WebGL, GSAP choreography, real-time API integration",
-    href: "https://aero-pulse-one.vercel.app",
-    external: true,
-    image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/1_Mercado_do_Bolh%C3%A3o.jpg/1280px-1_Mercado_do_Bolh%C3%A3o.jpg",
-      alt: "Architectural hall interior with stairs and galleries in monochrome daylight",
-      creditName: "Afsalgado",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:1_Mercado_do_Bolh%C3%A3o.jpg"
-    }
-  },
-  {
     id: "lumiere-derma-dubai",
-    number: "02",
+    number: "01",
     title: "Lumière Derma & Dental",
-    category: "Clinic booking prototype",
-    location: "Dubai, UAE",
+    category: "Aesthetic clinic flagship",
+    location: "Jumeirah, Dubai",
+    outcome: "30-second WhatsApp consult booking",
     summary:
-      "Editorial aesthetic clinic experience engineered for direct WhatsApp appointment booking and local search visibility.",
-    deliverable: "Interactive slot selector, WhatsApp desk handoff, LocalBusiness schema",
+      "Calm clinical aesthetic built for high-ticket dermatology and veneer practices, routing patient enquiries straight to front-desk WhatsApp.",
+    deliverable: "Interactive slot selector, mobile-first build, LocalBusiness schema",
     href: "/preview/lumiere-derma-dubai",
     external: false,
     image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/001_2011_10_02_Einsamkeit.jpg/1280px-001_2011_10_02_Einsamkeit.jpg",
-      alt: "Quiet sunlit gallery room with framed works on pale plaster walls",
-      creditName: "Friedrich Haag",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:001_2011_10_02_Einsamkeit.jpg"
+      src: "/images/clinic-dubai.jpg",
+      alt: "Sunlit travertine reception of Lumière Derma & Dental in Jumeirah Dubai"
+    }
+  },
+  {
+    id: "cedar-house-rishikesh",
+    number: "02",
+    title: "Cedar House Sanctuary",
+    category: "Direct-booking boutique villa",
+    location: "Udaipur & Foothills",
+    outcome: "Built to eliminate 18% OTA fees",
+    summary:
+      "Commission-free direct reservation site for luxury villas with a live stay estimator and instant host confirmation on WhatsApp.",
+    deliverable: "Direct stay calculator, WhatsApp host desk, LodgingBusiness schema",
+    href: "/preview/cedar-house-rishikesh",
+    external: false,
+    image: {
+      src: "/images/villa-sanctuary.jpg",
+      alt: "Sandstone heritage veranda and private plunge pool at Cedar House Sanctuary"
     }
   },
   {
     id: "maison-noor-interiors",
     number: "03",
     title: "Maison Noor Interiors",
-    category: "Architecture studio prototype",
+    category: "Architectural studio flagship",
     location: "Dubai Design District",
+    outcome: "Editorial framing + private briefs",
     summary:
-      "Catalogue-grade residential fit-out presentation pairing full-bleed project rooms with private studio consultations.",
-    deliverable: "Editorial showcase, project enquiry card, Core Web Vitals optimization",
+      "Catalogue-grade residential fit-out presentation pairing warm daylight interiors with structured WhatsApp site-walkthrough intake.",
+    deliverable: "Editorial showcase, private briefing card, Core Web Vitals tuning",
     href: "/preview/maison-noor-interiors",
     external: false,
     image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
-      alt: "Sunlit white architectural dining room with linen tables and rattan chairs",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+      src: "/images/interiors-dubai.jpg",
+      alt: "Honed travertine and pale oak living room designed by Maison Noor Interiors"
     }
   },
   {
-    id: "cedar-house-rishikesh",
+    id: "aeropulse",
     number: "04",
-    title: "Cedar House Sanctuary",
-    category: "Direct-booking stay prototype",
-    location: "Boutique hospitality",
+    title: "AeroPulse Observatory",
+    category: "Live 3D & spatial engineering",
+    location: "Production build",
+    outcome: "Custom interactive craft showcase",
     summary:
-      "Zero-commission stay calculator and instant WhatsApp reservation desk built to convert social guests directly.",
-    deliverable: "Live stay estimator, direct reservation flow, LodgingBusiness schema",
-    href: "/preview/cedar-house-rishikesh",
-    external: false,
+      "Our live interactive engineering benchmark combining Three.js, inertial scroll physics, and real-time environmental telemetry.",
+    deliverable: "Custom WebGL, GSAP choreography, live Open-Meteo integration",
+    href: "https://aero-pulse-one.vercel.app",
+    external: true,
     image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1280px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
-      alt: "Boutique sanctuary lounge with teak daybed, cane armchair and shuttered doors",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
+      src: "/images/interiors-dubai.jpg",
+      alt: "Spatial architecture lighting study for AeroPulse Observatory"
     }
   },
   {
     id: "odin-infrastructure",
     number: "05",
-    title: "ODIN Systems Platform",
-    category: "WhatsApp automation infrastructure",
-    location: "Live production",
+    title: "ODIN Systems",
+    category: "WhatsApp automation suite",
+    location: "Production platform",
+    outcome: "Automated client follow-up engine",
     summary:
-      "Multi-tenant operational web software and automated WhatsApp follow-up architecture built by our parent house.",
-    deliverable: "Next.js App Router, Supabase multi-tenancy, automated WhatsApp pipelines",
+      "Our parent operational platform powering multi-tenant business dashboards and automated WhatsApp renewal workflows.",
+    deliverable: "Next.js App Router, Supabase architecture, automated messaging",
     href: "https://odinsystems.in",
     external: true,
     image: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Spiralbinder%C3%BCcken_--_2022_--_9722.jpg/1280px-Spiralbinder%C3%BCcken_--_2022_--_9722.jpg",
-      alt: "Close study of an architectural grid notebook bound in silver wire",
-      creditName: "Dietmar Rabich",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Spiralbinder%C3%BCcken_--_2022_--_9722.jpg"
+      src: "/images/clinic-dubai.jpg",
+      alt: "Architectural studio workspace representing ODIN Systems platform"
     }
   }
 ];
 
 export const SCOPE_LEDGER = [
   {
-    item: "Bespoke editorial design",
-    detail: "Custom typography, spacing, and visual architecture matched to your brand — never a generic template."
+    item: "Custom editorial design",
+    detail:
+      "Tailored typography, photography framing, and calm visual hierarchy matched to your brand — zero generic templates."
   },
   {
-    item: "Direct WhatsApp booking desk",
-    detail: "Interactive date, service, or consultation selector that hands structured enquiries straight to your WhatsApp."
+    item: "Direct WhatsApp concierge desk",
+    detail:
+      "Structured service, date, or stay selector that lands pre-formatted enquiries straight into your WhatsApp."
   },
   {
-    item: "Technical SEO & Google Maps schema",
-    detail: "Structured LocalBusiness or LodgingBusiness JSON-LD, clean OpenGraph cards, and fast mobile loading."
+    item: "60fps mobile-first engineering",
+    detail:
+      "Lightweight Next.js build tuned for instant opening on iPhone & Android — zero heavy lag or broken layouts."
   },
   {
-    item: "48-hour live delivery",
-    detail: "Staged on a private preview link first, then connected to your custom domain with full code ownership."
+    item: "Google Maps & local SEO foundation",
+    detail:
+      "Clean LocalBusiness or LodgingBusiness structured data, OpenGraph cards, and Core Web Vitals optimization."
   },
   {
-    item: "Two revision rounds",
-    detail: "Refinements to copy, photographs, and booking details included prior to final launch."
+    item: "48-hour staging & full ownership",
+    detail:
+      "Preview live within 48 hours, refine across two revision rounds, then connect to your custom domain with 100% source code ownership and zero monthly retainer."
   }
 ] as const;
 
@@ -204,54 +233,54 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     slug: "lumiere-derma-dubai",
     brandName: "Lumière Derma & Dental",
     city: "Jumeirah, Dubai",
-    regionLabel: "Concept preview prepared by VISION Studios",
+    regionLabel: "Interactive industry demo by VISION Studios",
     niche: "clinic",
     headline: "Quiet clinical precision, booked in thirty seconds.",
     subheadline:
-      "Aesthetic dermatology and cosmetic dentistry on Jumeirah Beach Road, with instant WhatsApp scheduling.",
+      "Aesthetic dermatology and cosmetic dentistry on Jumeirah Beach Road, with direct WhatsApp scheduling.",
     storyLead:
-      "Designed for private Dubai practices whose patients expect the calm of a boutique hotel before they ever step into reception.",
+      "Designed for private Dubai practices whose patients expect the calm of a boutique hotel before they step into reception.",
     storyBody:
-      "Replace slow multi-page forms with a single editorial booking card. Patients select their treatment, pick a preferred window, and send a formatted WhatsApp appointment request directly to your front desk — day or night.",
+      "Replace slow multi-page forms with a single editorial booking card. Patients select their treatment, pick a preferred window, and send a formatted WhatsApp appointment request directly to your front desk.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "AED",
     rateLabel: "Private consultation from AED 350",
     nightlyOrConsultPrice: 350,
     heroImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/001_2011_10_02_Einsamkeit.jpg/1280px-001_2011_10_02_Einsamkeit.jpg",
-      alt: "Minimal pale-plaster consultation gallery bathed in natural daylight",
-      creditName: "Friedrich Haag",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:001_2011_10_02_Einsamkeit.jpg"
+      src: "/images/clinic-dubai.jpg",
+      alt: "Sunlit travertine aesthetic clinic reception in Jumeirah Dubai"
     },
     secondaryImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
-      alt: "Warm sunlit reception room in linen and pale stone",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+      src: "/images/interiors-dubai.jpg",
+      alt: "Warm sunlit private consultation lounge"
     },
     offerings: [
       {
         number: "01",
         name: "Porcelain Veneers & Smile Design",
-        detail: "Digital smile preview, minimal-prep ceramic veneers, and specialist prosthetic finish.",
+        detail:
+          "Digital smile preview, minimal-prep ceramic veneers, and specialist prosthetic finish.",
         durationOrRate: "45 min consult"
       },
       {
         number: "02",
         name: "Clinical Laser & Skin Restoration",
-        detail: "Dermatologist-led pigmentation, vascular, and collagen protocols calibrated for GCC climates.",
+        detail:
+          "Dermatologist-led pigmentation, vascular, and collagen protocols calibrated for GCC climates.",
         durationOrRate: "30 min consult"
       },
       {
         number: "03",
         name: "Invisible Aligners & Bite Architecture",
-        detail: "3D intraoral scan with staged treatment roadmap and direct orthodontist supervision.",
+        detail:
+          "3D intraoral scan with staged treatment roadmap and direct orthodontist supervision.",
         durationOrRate: "40 min consult"
       },
       {
         number: "04",
         name: "Preventive Hygiene & Whitening Suite",
-        detail: "Guided biofilm therapy and clinical-grade shade restoration in a single afternoon visit.",
+        detail:
+          "Guided biofilm therapy and clinical-grade shade restoration in a single afternoon visit.",
         durationOrRate: "60 min visit"
       }
     ],
@@ -262,54 +291,53 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     ],
     addressLine: "Jumeirah Beach Road, Umm Suqeim, Dubai, UAE",
     previewNote:
-      "This live preview demonstrates how VISION Studios upgrades a clinic into a calm, high-conversion WhatsApp booking experience in 48 hours."
+      "This live demo illustrates how VISION Studios upgrades a private clinic into a calm, high-conversion WhatsApp booking flagship in 48 hours."
   },
   "maison-noor-interiors": {
     slug: "maison-noor-interiors",
     brandName: "Maison Noor Interiors",
     city: "Dubai Design District",
-    regionLabel: "Concept preview prepared by VISION Studios",
+    regionLabel: "Interactive industry demo by VISION Studios",
     niche: "interiors",
     headline: "Residential architecture shaped around desert light.",
     subheadline:
       "Turnkey villa fit-out and bespoke joinery across Palm Jumeirah, Emirates Hills, and Dubai Hills.",
     storyLead:
-      "Built for interior studios whose real work belongs in Architectural Digest — not trapped inside a slow, dated template.",
+      "Built for interior studios whose real work belongs in Architectural Digest — not trapped inside a dated template.",
     storyBody:
-      "Every room is presented on cotton-paper proportions with zero visual clutter, leading straight into a private WhatsApp project briefing where villa owners share location, scope, and timeline in one tap.",
+      "Every room is presented on calm gallery proportions with zero clutter, leading directly into a private WhatsApp project brief where villa owners share location, scope, and timeline in one tap.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "AED",
     rateLabel: "Private site walkthrough by appointment",
     nightlyOrConsultPrice: 1500,
     heroImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Jinan_Grand_Theater-20150520-RM-170343.jpg/1280px-Jinan_Grand_Theater-20150520-RM-170343.jpg",
-      alt: "Timber-ribbed interior volume rising to natural skylight",
-      creditName: "Ermell",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Jinan_Grand_Theater-20150520-RM-170343.jpg"
+      src: "/images/interiors-dubai.jpg",
+      alt: "Luxury Dubai villa living room with honed travertine and pale oak joinery"
     },
     secondaryImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1280px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
-      alt: "Quiet timber and cane lounge opening onto shaded shutters",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
+      src: "/images/clinic-dubai.jpg",
+      alt: "Minimalist limestone architectural corridor bathed in morning light"
     },
     offerings: [
       {
         number: "01",
         name: "Full Villa Shell & Core Fit-Out",
-        detail: "Spatial reconfiguration, travertine stonework, MEP coordination, and site supervision.",
+        detail:
+          "Spatial reconfiguration, travertine stonework, MEP coordination, and site supervision.",
         durationOrRate: "16 to 28 weeks"
       },
       {
         number: "02",
         name: "Bespoke Joinery & Kitchen Millwork",
-        detail: "Rift-cut oak cabinetry, honed marble islands, and concealed architectural lighting.",
+        detail:
+          "Rift-cut oak cabinetry, honed marble islands, and concealed architectural lighting.",
         durationOrRate: "8 to 12 weeks"
       },
       {
         number: "03",
         name: "Penthouse Furnishing & Art Curation",
-        detail: "Custom upholstery, European textile sourcing, and turnkey handover styling.",
+        detail:
+          "Custom upholstery, European textile sourcing, and turnkey handover styling.",
         durationOrRate: "6 to 10 weeks"
       }
     ],
@@ -320,55 +348,54 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
     ],
     addressLine: "Building 7, Dubai Design District (d3), Dubai, UAE",
     previewNote:
-      "This live preview demonstrates how VISION Studios pairs catalogue-grade architectural framing with instant WhatsApp project intake."
+      "This live demo illustrates how VISION Studios pairs catalogue-grade architectural framing with instant WhatsApp project intake."
   },
   "cedar-house-rishikesh": {
     slug: "cedar-house-rishikesh",
     brandName: "Cedar House Sanctuary",
-    city: "Tapovan Hills, Rishikesh",
-    regionLabel: "Direct-booking stay preview by VISION Studios",
+    city: "Udaipur & Foothills",
+    regionLabel: "Direct-booking stay demo by VISION Studios",
     niche: "hospitality",
     headline: "Book the villa directly, with zero platform fee.",
     subheadline:
-      "Four sunlit timber suites overlooking the foothills, reserved straight with the house on WhatsApp.",
+      "Four sunlit heritage suites overlooking the hills, reserved directly with the property host on WhatsApp.",
     storyLead:
-      "Third-party booking platforms quietly take 15% to 20% from every peak-season night — without owning your guest relationship.",
+      "Third-party booking platforms take 15% to 20% from every peak-season night — without owning your guest relationship.",
     storyBody:
-      "This direct-booking architecture sits right in your Instagram bio. Guests select their nights, see their transparent direct rate with zero platform markup, and confirm availability directly with the property host on WhatsApp.",
+      "This direct-booking flagship sits right in your Instagram bio. Guests select their nights, see their transparent direct rate with zero platform markup, and confirm availability straight with the host on WhatsApp.",
     whatsappNumber: STUDIO_INFO.whatsappDigits,
     currency: "INR",
-    rateLabel: "Direct house rate ₹14,500 per night",
-    nightlyOrConsultPrice: 14500,
+    rateLabel: "Direct house rate ₹18,000 per night",
+    nightlyOrConsultPrice: 18000,
     commissionSavingsPct: 18,
     heroImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg/1280px-Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
-      alt: "Sunlit boutique villa lounge with teak daybed and green shuttered doors",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg"
+      src: "/images/villa-sanctuary.jpg",
+      alt: "Heritage sandstone veranda and tranquil plunge pool overlooking sunlit hills"
     },
     secondaryImage: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg/1280px-Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
-      alt: "White linen dining terrace inside a private resort house",
-      creditName: "Basile Morin",
-      creditUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg"
+      src: "/images/interiors-dubai.jpg",
+      alt: "Sunlit private suite interior in natural stone and timber"
     },
     offerings: [
       {
         number: "01",
         name: "The Veranda Suite",
-        detail: "King suite with private shaded deck, rain shower, and morning breakfast tray.",
-        durationOrRate: "₹14,500 / night"
+        detail:
+          "King suite with private shaded deck, rain shower, and morning breakfast tray.",
+        durationOrRate: "₹18,000 / night"
       },
       {
         number: "02",
         name: "Full Four-Bedroom Villa Buyout",
-        detail: "Private heated plunge pool, house chef on call, and bonfire courtyard for up to 10 guests.",
-        durationOrRate: "₹52,000 / night"
+        detail:
+          "Private heated plunge pool, house chef on call, and courtyard dining for up to 10 guests.",
+        durationOrRate: "₹64,000 / night"
       },
       {
         number: "03",
-        name: "Direct Guest Benefit",
-        detail: "Late 1 PM checkout and airport pickup coordination included exclusively on direct bookings.",
+        name: "Direct Guest Privilege",
+        detail:
+          "Late 1 PM checkout and private airport transfer coordination included exclusively on direct bookings.",
         durationOrRate: "Included direct"
       }
     ],
@@ -377,8 +404,8 @@ export const PREVIEW_CLIENTS: Record<string, PreviewClientConfig> = {
       { day: "Check-out", time: "11:00 (13:00 direct guests)" },
       { day: "Host WhatsApp desk", time: "08:00 to 22:00 daily" }
     ],
-    addressLine: "Upper Tapovan Ridge, Rishikesh, Uttarakhand",
+    addressLine: "Private Ridge Estate, Rajasthan / Uttarakhand",
     previewNote:
-      "This live direct-booking preview demonstrates how boutique stays eliminate 18% Airbnb and OTA commissions straight from their Instagram bio."
+      "This live direct-booking demo illustrates how boutique properties eliminate 18% Airbnb and OTA commissions straight from their Instagram bio."
   }
 };

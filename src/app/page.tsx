@@ -1,5 +1,5 @@
-import { CinemaReel } from "@/components/CinemaReel";
+import { StudioExperience } from "@/components/StudioExperience";
 
 export default function HomePage() {
-  return <CinemaReel />;
+  return <StudioExperience />;
 }

@@ -227,28 +227,10 @@ export default async function ClientPreviewPage({
         <div className="container">
           <div className="colophon-bottom" style={{ paddingTop: 0 }}>
             <span>
-              Interactive concept prepared by{" "}
+              Interactive industry demo prepared by{" "}
               <Link href="/">{STUDIO_INFO.brand}</Link>
             </span>
-            <span>
-              Photographs:{" "}
-              <a
-                href={client.heroImage.creditUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {client.heroImage.creditName}
-              </a>
-              ,{" "}
-              <a
-                href={client.secondaryImage.creditUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {client.secondaryImage.creditName}
-              </a>{" "}
-              (Wikimedia Commons)
-            </span>
+            <span>48-Hour Digital Flagships · $600 ($300 + $300) · PayPal &amp; UPI</span>
           </div>
         </div>
       </footer>
