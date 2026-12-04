@@ -210,8 +210,9 @@ export function DynamicIsland({
                   <span className="island-live-dot" aria-hidden="true" />
                   <span className="island-wordmark">4 Domains</span>
                 </div>
+                <span className="island-divider island-hide-xs" aria-hidden="true" />
                 <span className="island-mid-text island-hide-xs">
-                  Clinics · Designers · Boutique · Villas
+                  Clinics · Designers · Stays
                 </span>
                 <div className="island-right">
                   <button

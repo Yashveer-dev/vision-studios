@@ -104,7 +104,7 @@ export function StudioExperience() {
     []
   );
 
-  // Dynamic +48h date, Timezone-Smart Currency Auto-Detection (UAE -> AED, India -> INR, US/Global -> USD), & ?for= VIP Banner
+  // Always default strictly to USD ($1,000); switch only on explicit ?cur= param or user toggle
   useEffect(() => {
     setDelivery(computeDeliverySlot());
 
@@ -112,17 +112,6 @@ export function StudioExperience() {
     const curParam = params.get("cur")?.toUpperCase();
     if (curParam === "AED" || curParam === "INR" || curParam === "USD") {
       setCurrency(curParam);
-    } else {
-      try {
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-        if (/Dubai|Muscat|Qatar|Riyadh|Bahrain|Kuwait/i.test(tz)) {
-          setCurrency("AED");
-        } else if (/Kolkata|Calcutta/i.test(tz)) {
-          setCurrency("INR");
-        }
-      } catch {
-        // Default USD
-      }
     }
 
     const forName = params.get("for")?.trim();

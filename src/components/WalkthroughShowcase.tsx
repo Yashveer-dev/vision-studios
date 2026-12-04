@@ -14,20 +14,20 @@ export interface WalkthroughFilm {
 
 export const WALKTHROUGH_FILMS: WalkthroughFilm[] = [
   {
-    id: "waterfront",
-    tag: "INTERIOR & WATERFRONT EDITION",
-    title: "The Waterfront Residence",
-    caption: "Living stillness · Coastal breeze, warm walnut & human presence",
-    videoSrc: "/videos/walkthrough-waterfront.mp4",
-    posterSrc: "/images/joon-palm-villa.webp"
+    id: "pine-cottage",
+    tag: "2-ROOM HILLSIDE HOMESTAY · 15s",
+    title: "The Rainy Mist Pine Cottage",
+    caption: "Everyday timber porch → warm rainy interior nook · Acoustic rain soundscape",
+    videoSrc: "/videos/walkthrough-pine-cottage.mp4",
+    posterSrc: "/images/poster-pine-cottage.webp"
   },
   {
-    id: "heritage",
-    tag: "HOMESTAY & BOUTIQUE VILLA EDITION",
-    title: "The Heritage Plunge Sanctuary",
-    caption: "Golden-hour glide · Warm tea service, sandstone arches & still water",
-    videoSrc: "/videos/walkthrough-heritage.mp4",
-    posterSrc: "/images/villa-sanctuary.webp"
+    id: "city-flat",
+    tag: "650 SQ.FT CITY APARTMENT · 15s",
+    title: "The Dusk City Flat",
+    caption: "Compact 1BR living room → twilight string-lit balcony · Soft Rhodes piano",
+    videoSrc: "/videos/walkthrough-city-flat.mp4",
+    posterSrc: "/images/poster-city-flat.webp"
   }
 ];
 
