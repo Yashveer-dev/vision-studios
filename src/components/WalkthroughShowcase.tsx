@@ -15,7 +15,7 @@ export interface WalkthroughFilm {
 export const WALKTHROUGH_FILMS: WalkthroughFilm[] = [
   {
     id: "pine-cottage",
-    tag: "2-ROOM HILLSIDE HOMESTAY · 15s",
+    tag: "HILLSIDE HOMESTAY · 15s EXCERPT (FULL FILM ~40s)",
     title: "The Rainy Mist Pine Cottage",
     caption: "Everyday timber porch → warm rainy interior nook · Acoustic rain soundscape",
     videoSrc: "/videos/walkthrough-pine-cottage.mp4",
@@ -23,7 +23,7 @@ export const WALKTHROUGH_FILMS: WalkthroughFilm[] = [
   },
   {
     id: "city-flat",
-    tag: "650 SQ.FT CITY APARTMENT · 15s",
+    tag: "650 SQ.FT CITY FLAT · 15s EXCERPT (FULL FILM ~40s)",
     title: "The Dusk City Flat",
     caption: "Compact 1BR living room → twilight string-lit balcony · Soft Rhodes piano",
     videoSrc: "/videos/walkthrough-city-flat.mp4",
@@ -121,7 +121,7 @@ export function WalkthroughShowcase({
         <div>
           <span className="walkthrough-kicker">
             <Film size={14} />
-            <span>Cinematic Property Walkthroughs · {priceLabel}</span>
+            <span>~40-Second Signature Property Walkthroughs · {priceLabel}</span>
           </span>
           <h2 className="section-h2" style={{ marginTop: 10 }}>
             Feel the stay before <em>arriving.</em>

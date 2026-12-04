@@ -612,7 +612,7 @@ export function CharlestonBnb() {
           <div className="pv-wrap">
             <div style={{ marginBottom: 14, display: "inline-flex", alignItems: "center", gap: 8, color: "#1E352B", fontSize: "0.8rem", fontWeight: 600 }}>
               <Sparkles size={14} />
-              <span>OPTIONAL ADD-ON: WE CAN ALSO TURN YOUR PIAZZAS &amp; GARDEN INTO A SOOTHING 15s WALKTHROUGH FILM</span>
+              <span>OPTIONAL ADD-ON: WE CAN ALSO TURN YOUR PIAZZAS &amp; GARDEN INTO A SOOTHING ~40s WALKTHROUGH FILM</span>
             </div>
             <WalkthroughShowcase priceLabel="$1,000" compact />
           </div>
