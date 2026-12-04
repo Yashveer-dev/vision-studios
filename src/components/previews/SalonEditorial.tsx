@@ -14,6 +14,7 @@ import { buildWhatsappHref, type SalonPreviewConfig } from "@/lib/studio-data";
 
 export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
   const [customBrand, setCustomBrand] = useState(config.brandName);
+  const [customAddress, setCustomAddress] = useState(config.addressLine);
   const [selectedIds, setSelectedIds] = useState<string[]>([
     config.rituals[0]?.id,
     config.rituals[2]?.id
@@ -26,8 +27,11 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
   const [guestName, setGuestName] = useState("");
 
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for")?.trim();
+    const q = new URLSearchParams(window.location.search);
+    const f = q.get("for")?.trim();
     if (f) setCustomBrand(f);
+    const a = q.get("addr")?.trim() || q.get("city")?.trim();
+    if (a) setCustomAddress(a);
   }, []);
 
   const toggleRitual = (id: string) => {
@@ -184,7 +188,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
                     color: "var(--sl-muted)"
                   }}
                 >
-                  {config.addressLine}
+                  {customAddress}
                 </span>
               </div>
             </div>
@@ -432,7 +436,7 @@ export function SalonEditorial({ config }: { config: SalonPreviewConfig }) {
           }}
         >
           <span>
-            © 2026 {config.brandName} · {config.addressLine}
+            © 2026 {customBrand} · {customAddress}
           </span>
           <span>
             {config.hours.map((h) => `${h.day}: ${h.time}`).join(" · ")}

@@ -17,6 +17,8 @@ const UNIT_SIZES = [
 
 export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig }) {
   const [customBrand, setCustomBrand] = useState(config.brandName);
+  const [customCity, setCustomCity] = useState(config.city);
+  const [customPhone, setCustomPhone] = useState(config.whatsappDisplay);
   const [activeCollectionIdx, setActiveCollectionIdx] = useState(0);
   const [pkgIdx, setPkgIdx] = useState(0);
   const [unitIdx, setUnitIdx] = useState(1);
@@ -24,8 +26,16 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
   const [clientName, setClientName] = useState("");
 
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for")?.trim();
+    const q = new URLSearchParams(window.location.search);
+    const f = q.get("for")?.trim();
     if (f) setCustomBrand(f);
+    const c = q.get("city")?.trim();
+    if (c) {
+      setCustomCity(c);
+      setNeighborhood(c);
+    }
+    const p = q.get("phone")?.trim();
+    if (p) setCustomPhone(p);
   }, []);
 
   const activeCol = config.collections[activeCollectionIdx] ?? config.collections[0];
@@ -505,10 +515,10 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
           }}
         >
           <span>
-            © 2026 {config.brandName} · {config.city}
+            © 2026 {customBrand} · {customCity}
           </span>
           <span>
-            {config.hours.map((h) => `${h.day}: ${h.time}`).join(" · ")} · {config.whatsappDisplay}
+            {config.hours.map((h) => `${h.day}: ${h.time}`).join(" · ")} · {customPhone}
           </span>
         </div>
       </footer>

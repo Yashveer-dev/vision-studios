@@ -18,6 +18,11 @@ import {
 
 export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
   const [customBrand, setCustomBrand] = useState(config.brandName);
+  const [customMonogram, setCustomMonogram] = useState(config.monogram);
+  const [customCity, setCustomCity] = useState(config.city);
+  const [customAddress, setCustomAddress] = useState(config.addressLine);
+  const [customPhone, setCustomPhone] = useState(config.whatsappDisplay);
+  const [customServices, setCustomServices] = useState<string[]>([]);
   const [activeDeptIdx, setActiveDeptIdx] = useState(0);
   const [selectedService, setSelectedService] = useState(
     config.departments[0]?.items[0]?.title ?? "Private Consultation"
@@ -30,8 +35,26 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
   const [patientName, setPatientName] = useState("");
 
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for")?.trim();
-    if (f) setCustomBrand(f);
+    const q = new URLSearchParams(window.location.search);
+    const f = q.get("for")?.trim();
+    if (f) {
+      setCustomBrand(f);
+      const words = f.replace(/[^A-Za-z0-9 ]/g, "").trim().split(/\s+/).filter(Boolean);
+      const mono = words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : f.slice(0, 2).toUpperCase();
+      if (mono) setCustomMonogram(mono);
+    }
+    const c = q.get("city")?.trim();
+    if (c) setCustomCity(c);
+    const a = q.get("addr")?.trim();
+    if (a) setCustomAddress(a);
+    else if (c) setCustomAddress(c);
+    const p = q.get("phone")?.trim();
+    if (p) setCustomPhone(p);
+    const svcs = q.get("services")?.split("|").map((s) => s.trim()).filter(Boolean);
+    if (svcs && svcs.length > 0) {
+      setCustomServices(svcs.slice(0, 3));
+      setSelectedService(svcs[0]);
+    }
   }, []);
 
   const activeDept = config.departments[activeDeptIdx] ?? config.departments[0];
@@ -108,11 +131,11 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
       <header className="cl-header">
         <div className="pv-wrap cl-header-inner">
           <div className="cl-brand">
-            <span className="cl-monogram">{config.monogram}</span>
+            <span className="cl-monogram">{customMonogram}</span>
             <div>
               <div className="cl-brand-name">{customBrand}</div>
               <div style={{ fontSize: "0.74rem", color: "var(--cl-muted)" }}>
-                {config.city}
+                {customCity}
               </div>
             </div>
           </div>
@@ -141,7 +164,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
               <p className="cl-sub">{config.subheadline}</p>
 
               <div className="cl-pills">
-                {config.trustPills.map((pill) => (
+                {(customServices.length > 0 ? customServices : config.trustPills).map((pill) => (
                   <span key={pill} className="cl-pill">
                     {pill}
                   </span>
@@ -169,7 +192,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
                 }}
               >
                 <MapPin size={14} style={{ color: "var(--cl-emerald)" }} />
-                <span>{config.addressLine}</span>
+                <span>{customAddress}</span>
               </div>
             </div>
 
@@ -333,7 +356,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
                 Every patient request arrives pre-sorted with doctor preference,
                 concern, and insurance or smile-photo status — straight to{" "}
                 <strong style={{ color: "var(--cl-ink)" }}>
-                  {config.whatsappDisplay}
+                  {customPhone}
                 </strong>
                 .
               </p>
@@ -369,7 +392,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
                 >
                   <strong>Location</strong>
                   <span style={{ color: "var(--cl-muted)", textAlign: "right" }}>
-                    {config.addressLine}
+                    {customAddress}
                   </span>
                 </div>
               </div>
@@ -377,7 +400,7 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
 
             <div className="cl-triage-card">
               <div style={{ fontWeight: 600, fontSize: "1.12rem" }}>
-                Book with {config.brandName}
+                Book with {customBrand}
               </div>
 
               <div className="field-group">
@@ -499,10 +522,10 @@ export function ClinicFlagship({ config }: { config: ClinicPreviewConfig }) {
           }}
         >
           <span>
-            © 2026 {config.brandName} · {config.addressLine}
+            © 2026 {customBrand} · {customAddress}
           </span>
           <span>
-            {config.hoursBadge} · {config.whatsappDisplay}
+            {config.hoursBadge} · {customPhone}
           </span>
         </div>
       </footer>

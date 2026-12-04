@@ -10,6 +10,8 @@ import {
 
 export function VillaSanctuary({ config }: { config: VillaPreviewConfig }) {
   const [customBrand, setCustomBrand] = useState(config.brandName);
+  const [customMonogram, setCustomMonogram] = useState(config.monogram);
+  const [customTagline, setCustomTagline] = useState(config.tagline);
   const [suiteIdx, setSuiteIdx] = useState(0);
   const [nights, setNights] = useState(4);
   const [guests, setGuests] = useState(2);
@@ -17,8 +19,16 @@ export function VillaSanctuary({ config }: { config: VillaPreviewConfig }) {
   const [checkIn, setCheckIn] = useState("");
 
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get("for")?.trim();
-    if (f) setCustomBrand(f);
+    const q = new URLSearchParams(window.location.search);
+    const f = q.get("for")?.trim();
+    if (f) {
+      setCustomBrand(f);
+      const words = f.replace(/[^A-Za-z0-9 ]/g, "").trim().split(/\s+/).filter(Boolean);
+      const mono = words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : f.slice(0, 2).toUpperCase();
+      if (mono) setCustomMonogram(mono);
+    }
+    const c = q.get("city")?.trim();
+    if (c) setCustomTagline(`${c} · Direct-Booking Flagship`);
   }, []);
 
   const suite = config.suites[suiteIdx] ?? config.suites[0];
@@ -70,11 +80,11 @@ export function VillaSanctuary({ config }: { config: VillaPreviewConfig }) {
       <header className="cl-header" style={{ background: "rgba(246, 242, 235, 0.94)" }}>
         <div className="pv-wrap cl-header-inner">
           <div className="cl-brand">
-            <span className="cl-monogram">{config.monogram}</span>
+            <span className="cl-monogram">{customMonogram}</span>
             <div>
               <div className="cl-brand-name">{customBrand}</div>
               <div style={{ fontSize: "0.74rem", color: "var(--cl-muted)" }}>
-                {config.tagline}
+                {customTagline}
               </div>
             </div>
           </div>
