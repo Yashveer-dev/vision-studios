@@ -25,7 +25,7 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     deposit: "$500",
     splitText: "$500 + $500",
     monthlyCare: "$50 / month",
-    walkthroughAddOn: "+$500",
+    walkthroughAddOn: "$1,000",
     label: "USD ($1,000)"
   },
   AED: {
@@ -35,7 +35,7 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     deposit: "AED 1,825",
     splitText: "AED 1,825 + 1,825",
     monthlyCare: "AED 185 / month",
-    walkthroughAddOn: "+AED 1,850",
+    walkthroughAddOn: "AED 3,650",
     label: "AED (3,650)"
   },
   INR: {
@@ -45,7 +45,7 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     deposit: "₹45,000",
     splitText: "₹45,000 + ₹45,000",
     monthlyCare: "₹4,500 / month",
-    walkthroughAddOn: "+₹45,000",
+    walkthroughAddOn: "₹90,000",
     label: "INR (₹90,000)"
   }
 };

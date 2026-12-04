@@ -16,6 +16,7 @@ import {
   Zap
 } from "lucide-react";
 import { DaylightPreloader } from "@/components/DaylightPreloader";
+import { WalkthroughShowcase } from "@/components/WalkthroughShowcase";
 import {
   CURRENCY_MAP,
   DynamicIsland,
@@ -54,7 +55,7 @@ export function StudioExperience() {
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [vipBrand, setVipBrand] = useState<string | null>(null);
-  const [includeWalkthrough, setIncludeWalkthrough] = useState(false);
+  const [commissionOffer, setCommissionOffer] = useState<"website" | "film" | "bundle">("website");
   const [delivery, setDelivery] = useState(() => ({
     weekday: "Sunday",
     shortDate: "Dec 6",
@@ -235,12 +236,16 @@ export function StudioExperience() {
   const cleanCity = city.trim() || "Global / GCC / US";
   const cleanHandle = handle.trim();
 
+  const offerSummary =
+    commissionOffer === "film"
+      ? `Cinematic Property Walkthrough Film (${curr.walkthroughAddOn} — 50/50 split via PayPal or UPI)`
+      : commissionOffer === "bundle"
+      ? `Flagship Website (${curr.total} + ${curr.monthlyCare}) + Cinematic Walkthrough Film (${curr.walkthroughAddOn})`
+      : `48-hour flagship website (${curr.total} — ${curr.splitText} via PayPal or UPI, plus ${curr.monthlyCare} managed cloud & priority updates)`;
+
   const executiveBrief = [
     `Hi VISION Studios,`,
-    `Commissioning a 48-hour flagship website (${curr.total} — ${curr.splitText} via PayPal or UPI, plus ${curr.monthlyCare} managed cloud & priority updates).`,
-    includeWalkthrough
-      ? `Add-On: Cinematic Walkthrough Film (${curr.walkthroughAddOn})`
-      : null,
+    `Commissioning: ${offerSummary}.`,
     `Business: ${cleanBrand}`,
     `Domain: ${sector}`,
     `City: ${cleanCity}`,
@@ -558,6 +563,20 @@ export function StudioExperience() {
             </div>
 
             <div
+              style={{ marginTop: "clamp(52px, 6.5vw, 84px)" }}
+              data-reveal
+            >
+              <WalkthroughShowcase
+                priceLabel={curr.walkthroughAddOn}
+                onCommissionFilm={() => {
+                  setCommissionOffer("film");
+                  setSector("Airbnb / Luxury Villa");
+                  jumpTo("commission");
+                }}
+              />
+            </div>
+
+            <div
               className="section-title-row"
               style={{ marginTop: "clamp(48px, 6vw, 76px)" }}
               data-reveal
@@ -650,10 +669,10 @@ export function StudioExperience() {
                   >
                     <div className="annual-care-head">
                       <Film size={17} style={{ color: "var(--accent-live)" }} />
-                      <strong>Optional: Cinematic Walkthrough Film</strong>
+                      <strong>Cinematic Walkthrough Film (Standalone or Bundled)</strong>
                     </div>
                     <div className="annual-care-row">
-                      <span>For Interior Designers &amp; Luxury Villas</span>
+                      <span>For Homestays, Villas &amp; Interior Designers</span>
                       <strong className="num">{curr.walkthroughAddOn}</strong>
                     </div>
                   </div>
@@ -737,9 +756,9 @@ export function StudioExperience() {
                   <div className="bento-icon-wrap">
                     <Film size={18} />
                   </div>
-                  <div className="bento-title">3D / Villa Walkthrough Film</div>
+                  <div className="bento-title">Cinematic Walkthrough Film</div>
                   <div className="bento-wa-demo num">
-                    <span>Optional add-on · {curr.walkthroughAddOn}</span>
+                    <span>Standalone or bundled · {curr.walkthroughAddOn}</span>
                   </div>
                 </div>
               </div>
@@ -836,26 +855,35 @@ export function StudioExperience() {
                   />
                 </label>
 
-                <label
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 10,
-                    marginTop: 16,
-                    fontSize: "0.86rem",
-                    color: "var(--ink-primary)",
-                    cursor: "pointer"
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={includeWalkthrough}
-                    onChange={(e) => setIncludeWalkthrough(e.target.checked)}
-                  />
-                  <span>
-                    Include Cinematic Property / Room Walkthrough Film ({curr.walkthroughAddOn})
-                  </span>
-                </label>
+                <div className="field-wrap">
+                  <span className="field-caption">What would you like to commission?</span>
+                  <div className="chip-set">
+                    <button
+                      type="button"
+                      className="choice-chip num"
+                      aria-pressed={commissionOffer === "website"}
+                      onClick={() => setCommissionOffer("website")}
+                    >
+                      Flagship Website ({curr.total})
+                    </button>
+                    <button
+                      type="button"
+                      className="choice-chip num"
+                      aria-pressed={commissionOffer === "film"}
+                      onClick={() => setCommissionOffer("film")}
+                    >
+                      Walkthrough Film ({curr.walkthroughAddOn})
+                    </button>
+                    <button
+                      type="button"
+                      className="choice-chip num"
+                      aria-pressed={commissionOffer === "bundle"}
+                      onClick={() => setCommissionOffer("bundle")}
+                    >
+                      Website + Film Bundle
+                    </button>
+                  </div>
+                </div>
 
                 <div className="brief-actions">
                   <a href={mailtoUrl} className="btn-primary shimmer-btn">

@@ -28,7 +28,7 @@ export default function TermsPage() {
 
           <h2>2. Fees, Monthly Care &amp; Payment Schedule</h2>
           <p>
-            Standard bespoke flagship builds are billed at $1,000 USD (AED 3,650 / ₹90,000 INR), divided into a 50% commencement invoice ($500 / AED 1,825 / ₹45,000) and a 50% completion balance due upon approval of the live staging link and prior to custom domain launch. Managed global CDN hosting, auto-SSL, domain DNS care, and priority monthly content updates are billed at $50 USD / month (AED 185 / ₹4,500 per month). Optional Cinematic Walkthrough Films are billed at $500 USD (AED 1,850 / ₹45,000). Payments are accepted via PayPal (Card / Apple Pay) or UPI.
+            Standard bespoke flagship builds are billed at $1,000 USD (AED 3,650 / ₹90,000 INR), divided into a 50% commencement invoice ($500 / AED 1,825 / ₹45,000) and a 50% completion balance due upon approval of the live staging link and prior to custom domain launch. Managed global CDN hosting, auto-SSL, domain DNS care, and priority monthly content updates are billed at $50 USD / month (AED 185 / ₹4,500 per month). Standalone or bundled Cinematic Property Walkthrough Films are billed at $1,000 USD (AED 3,650 / ₹90,000 INR), split 50/50. Payments are accepted via PayPal (Card / Apple Pay) or UPI.
           </p>
 
           <h2>3. Delivery Timeline & Revisions</h2>

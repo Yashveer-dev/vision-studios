@@ -171,9 +171,9 @@ export const STUDIO_INFO = {
   monthlyCareUsd: 50,
   monthlyCareAed: 185,
   monthlyCareInr: 4500,
-  walkthroughUsd: 500,
-  walkthroughAed: 1850,
-  walkthroughInr: 45000,
+  walkthroughUsd: 1000,
+  walkthroughAed: 3650,
+  walkthroughInr: 90000,
   paymentMethods: "PayPal & UPI"
 } as const;
 
@@ -568,7 +568,7 @@ export const DOMAIN_DEMOS: {
     ],
     hours: [
       { day: "Studio Briefs", time: "24/7 Structured Qualification" },
-      { day: "Walkthrough Film Add-On", time: "+$500 Cinematic 3D/Room Film" }
+      { day: "Walkthrough Film", time: "$1,000 Standalone or Bundled" }
     ]
   },
 
@@ -713,7 +713,7 @@ export const DOMAIN_DEMOS: {
       "0% Airbnb / Booking.com service fees",
       "Instant direct host confirmation",
       "Direct-only late checkout & transfers",
-      "Optional +$500 Cinematic Property Walkthrough Film"
+      "Optional $1,000 Cinematic Villa Walkthrough Film"
     ],
     policies: [
       { label: "Check-in / Check-out", value: "14:00 / 11:00 (13:00 Direct Guests)" },

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Calendar, Check, Film, ShieldCheck } from "lucide-react";
+import { WalkthroughShowcase } from "@/components/WalkthroughShowcase";
 import {
   STUDIO_INFO,
   type VillaPreviewConfig
@@ -207,6 +208,13 @@ export function VillaSanctuary({ config }: { config: VillaPreviewConfig }) {
           </div>
         </section>
 
+        {/* Live Cinematic Villa Walkthrough Showcase */}
+        <section className="cl-band cl-band-stone">
+          <div className="pv-wrap">
+            <WalkthroughShowcase priceLabel="$1,000" compact />
+          </div>
+        </section>
+
         {/* Direct Zero-Commission Stay Calculator */}
         <section id="direct-calc" className="cl-band">
           <div className="pv-wrap cl-triage-grid">
@@ -232,10 +240,10 @@ export function VillaSanctuary({ config }: { config: VillaPreviewConfig }) {
                 <Film size={20} style={{ color: "var(--cl-emerald)", flexShrink: 0, marginTop: 2 }} />
                 <div style={{ fontSize: "0.86rem", color: "var(--cl-muted)" }}>
                   <strong style={{ color: "var(--cl-ink)", display: "block" }}>
-                    Optional +$500 Cinematic Villa Walkthrough Film
+                    Cinematic Villa Walkthrough Film ($1,000 Standalone or Bundled)
                   </strong>
-                  Turn your property photography &amp; room flow into a 35-second luxury
-                  walkthrough reel embedded right in your hero.
+                  Turn your property photography &amp; room flow into an indulgent
+                  soothing walkthrough film embedded right in your flagship.
                 </div>
               </div>
 

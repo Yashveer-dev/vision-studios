@@ -443,7 +443,7 @@ export function InteriorsAtelier({ config }: { config: InteriorsPreviewConfig })
                   }}
                 >
                   <Film size={15} />
-                  <span>Optional +$500 Cinematic 3D / Room Walkthrough Film available</span>
+                  <span>Cinematic 3D / Room Walkthrough Film ($1,000 Standalone or Bundled)</span>
                 </div>
 
               <div
