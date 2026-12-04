@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { PreviewRadar } from "@/components/PreviewRadar";
 import { STUDIO_INFO } from "@/lib/studio-data";
 import "./globals.css";
 
@@ -77,7 +78,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <PreviewRadar />
+        {children}
+      </body>
     </html>
   );
 }
