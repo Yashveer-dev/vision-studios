@@ -11,6 +11,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/designers`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/boutique`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/villas`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/preview/22-charlotte`, lastModified: now, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/preview/greenhouse-coorg`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/preview/greenhouse-coorg/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/refund-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 }
