@@ -3,31 +3,33 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowDown,
   ArrowUpRight,
   Award,
   Calendar,
-  Car,
   Check,
-  Coffee,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Film,
   Flame,
   MapPin,
   MessageCircle,
+  Minus,
   Phone,
+  Plus,
   ShieldCheck,
   Sparkles,
   Trees,
-  Users,
   Utensils,
   Volume2,
-  VolumeX,
-  Wifi
+  VolumeX
 } from "lucide-react";
 
 interface RoomCategory {
   id: string;
-  tier: "couple" | "family" | "group";
+  shortTab: string;
   tierBadge: string;
   name: string;
   bed: string;
@@ -45,10 +47,10 @@ interface RoomCategory {
 const ROOMS: RoomCategory[] = [
   {
     id: "estate-cottage",
-    tier: "couple",
+    shortTab: "Forest Cottage",
     tierBadge: "Most Loved · Private Forest Cottage",
     name: "Private Coffee Estate Cottage",
-    bed: "King Bed · Pitched Red-Tile Roof · Attached Western Bath",
+    bed: "King Bed · Red-Tile Roof · Attached Western Bath",
     maxGuests: 3,
     defaultGuests: 2,
     splitBasis: 2,
@@ -56,16 +58,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 3675,
     image: "/images/greenhouse/room-cottage.webp",
     summary:
-      "Tucked beneath towering silver-oak and coffee trees in a quiet zone of the estate — private sit-out veranda, king bed, 24/7 hot geyser, and birdsong at dawn.",
-    perks: ["Complimentary Breakfast", "Quiet Plantation Zone", "24/7 Hot Geyser"],
+      "Tucked beneath silver-oak & coffee trees in a quiet plantation zone — private sit-out veranda, 24/7 hot geyser, and birdsong at dawn.",
+    perks: ["Free Breakfast", "Quiet Couple Zone", "24/7 Hot Geyser"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "balcony-king",
-    tier: "couple",
-    tierBadge: "Sunset Lake & Garden View",
+    shortTab: "Balcony King",
+    tierBadge: "Sunset Lake & Plantation View",
     name: "Plantation Balcony King Room",
-    bed: "King Bed · Private View Balcony · Attached Western Bath",
+    bed: "King Bed · Private View Balcony · Western Bath",
     maxGuests: 3,
     defaultGuests: 2,
     splitBasis: 2,
@@ -73,16 +75,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 3360,
     image: "/images/greenhouse/room-balcony.webp",
     summary:
-      "Elevated private balcony overlooking misty greenery and evening sunset skies — guest favourite for slow Coorg filter coffee at dusk.",
-    perks: ["Private View Balcony", "Complimentary Breakfast", "WFH-Ready WiFi"],
+      "Elevated private balcony overlooking misty greenery and sunset skies — guest favourite for slow Coorg filter coffee at dusk.",
+    perks: ["Private Balcony", "Free Breakfast", "WFH WiFi"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "deluxe-queen",
-    tier: "couple",
+    shortTab: "Deluxe Queen",
     tierBadge: "Smart Couple Escape",
     name: "Deluxe Estate Queen Room",
-    bed: "Queen Bed · Attached Western Bath & 24/7 Geyser",
+    bed: "Queen Bed · Attached Western Bath & Geyser",
     maxGuests: 3,
     defaultGuests: 2,
     splitBasis: 2,
@@ -90,16 +92,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 3360,
     image: "/images/greenhouse/room-deluxe.webp",
     summary:
-      "Spotless, peaceful room steps from our open-air Coorg dining pavilion, garden lawn, and plantation walking trail.",
-    perks: ["₹1,344 / guest (for 2)", "Complimentary Breakfast", "Free Gated Parking"],
+      "Spotless, peaceful room steps from our open-air Kodava dining pavilion, garden lawn, and 5-acre plantation walk.",
+    perks: ["₹1,344/guest (for 2)", "Free Breakfast", "Gated Parking"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "family-3bhk",
-    tier: "family",
+    shortTab: "3BHK Family",
     tierBadge: "3 Private Bedrooms · Up to 9 Guests",
     name: "3BHK Private Family Residence",
-    bed: "3 Bedrooms · Living Hall · Attached Western Baths & Geysers",
+    bed: "3 Bedrooms · Living Hall · Attached Western Baths",
     maxGuests: 9,
     defaultGuests: 6,
     splitBasis: 6,
@@ -107,16 +109,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 12036,
     image: "/images/greenhouse/room-3bhk.webp",
     summary:
-      "Three separate bedrooms with a shared family living space — ideal for parents, kids, and grandparents travelling together near Dubare.",
-    perks: ["Elder-Friendly Easy Access", "Pure-Veg & Kodava Meals", "Up to 9 Guests"],
+      "Three separate bedrooms under one roof — built for parents, kids & grandparents travelling together near Dubare.",
+    perks: ["Elder-Friendly", "Pure-Veg & Kodava Food", "Up to 9 Guests"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "family-5",
-    tier: "family",
+    shortTab: "5-Share Suite",
     tierBadge: "Single-Suite Family Stay · Up to 6",
     name: "Family 5-Sharing Suite",
-    bed: "Spacious Multi-Bed Suite · Attached Western Bath & Geyser",
+    bed: "Multi-Bed Family Suite · Attached Bath & Geyser",
     maxGuests: 6,
     defaultGuests: 5,
     splitBasis: 5,
@@ -124,16 +126,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 11800,
     image: "/images/greenhouse/room-5share.webp",
     summary:
-      "Generous single-suite layout so parents and children stay together comfortably with 100% privacy, power backup, and safe doorstep parking.",
-    perks: ["Kids Under 6 Stay Free", "24/7 Caretaker Support", "Breakfast Included"],
+      "Generous single-suite layout so parents and children stay together with 100% privacy, power backup & doorstep parking.",
+    perks: ["Kids <6 Free", "24/7 Caretaker", "Free Breakfast"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "cottage-6",
-    tier: "group",
+    shortTab: "6-Share Group",
     tierBadge: "Friends & Road-Trip Favourite · Up to 9",
     name: "Cottage 6-Sharing Group Retreat",
-    bed: "Group King Layout · Attached Bath · Direct Lawn Access",
+    bed: "Group King Layout · Attached Bath · Lawn Access",
     maxGuests: 9,
     defaultGuests: 7,
     splitBasis: 9,
@@ -141,16 +143,16 @@ const ROOMS: RoomCategory[] = [
     otaInr: 11800,
     image: "/images/greenhouse/room-6share.webp",
     summary:
-      "Built for Bengaluru & Mysuru friend groups — step right out onto the garden for badminton, lawn cricket, evening BBQ, and bonfire nights.",
-    perks: ["₹1,049 / guest (for 9)", "Cricket, Badminton & Games", "Campfire Zone Access"],
+      "Built for Bengaluru & Mysuru friend groups — step right onto the lawn for badminton, cricket, BBQ & bonfire nights.",
+    perks: ["₹1,049/guest (for 9)", "Cricket & Badminton", "Bonfire Zone"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   },
   {
     id: "entire-villa",
-    tier: "group",
-    tierBadge: "Exclusive Estate Buyout · Up to 18 Guests",
+    shortTab: "6BR Full Villa",
+    tierBadge: "Exclusive Buyout · Up to 18 Guests",
     name: "Entire 6-Bedroom Estate Villa",
-    bed: "6 Bedrooms · 6 Attached Baths · Private Lawn & Bonfire Arena",
+    bed: "6 Bedrooms · 6 Baths · Private Lawn & Bonfire",
     maxGuests: 18,
     defaultGuests: 14,
     splitBasis: 16,
@@ -158,52 +160,46 @@ const ROOMS: RoomCategory[] = [
     otaInr: 59000,
     image: "/images/greenhouse/room-villa.webp",
     summary:
-      "Reserve the entire 6-bedroom villa, private garden lawn, and dedicated campfire circle exclusively for your family celebration, reunion, or team offsite.",
-    perks: ["Save ₹11,800/night Direct", "100% Exclusive Villa & Lawn", "Custom Feast Concierge"],
+      "Reserve the entire 6-bedroom villa, private garden lawn & dedicated campfire arena exclusively for your reunion or offsite.",
+    perks: ["Save ₹11,800/night", "100% Private Lawn", "Up to 18 Guests"],
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   }
 ];
 
 const EXPERIENCES = [
   {
-    title: "Pure-Veg & Kodava Home Kitchen",
-    tag: "Breakfast Free · Lunch/Dinner to Order",
-    desc: "Fresh South Indian pure-veg & authentic Coorg non-veg meals cooked to order — mild kids' meals & warm milk happily arranged.",
+    title: "Pure-Veg & Kodava Kitchen",
+    sub: "Free breakfast · Fresh meals & kids' food to order",
     img: "/images/greenhouse/exp-dining.webp",
     icon: Utensils
   },
   {
-    title: "Starlit Campfire & Evening Music",
-    tag: "Dedicated Garden Bonfire Zone",
-    desc: "Unwind beside a crackling outdoor campfire with music under the stars (respecting Kodagu 10:00 PM quiet hours for peaceful sleep).",
+    title: "Starlit Campfire & Music",
+    sub: "Garden bonfire circle (10 PM Kodagu quiet hours)",
     img: "/images/greenhouse/exp-campfire.webp",
     icon: Flame
   },
   {
-    title: "Live Outdoor Veg & Non-Veg BBQ",
-    tag: "Freshly Grilled by the Fire",
-    desc: "Smoky, freshly marinated vegetarian and non-vegetarian barbecue platters served hot right beside your evening bonfire.",
+    title: "Live Veg & Non-Veg BBQ",
+    sub: "Smoky outdoor grills served hot beside the fire",
     img: "/images/greenhouse/exp-bbq.webp",
     icon: Sparkles
   },
   {
-    title: "5-Acre Coffee & Pepper Walk",
-    tag: "Complimentary On-Estate Trail",
-    desc: "Guided morning walk through our own 5-acre coffee & spice plantation — breathe misty Kodagu air with fresh estate filter coffee.",
+    title: "5-Acre Plantation Walk",
+    sub: "Guided morning coffee & pepper trail on estate",
     img: "/images/greenhouse/exp-plantation.webp",
     icon: Trees
   },
   {
-    title: "Off-Road Forest Jeep Safari",
-    tag: "Curated by Host Zayan",
-    desc: "4x4 off-road jeep adventures across scenic Coorg ridges, forest streams, and misty viewpoints arranged right from our gate.",
+    title: "4x4 Forest Jeep Safari",
+    sub: "Off-road ridge & stream trails curated by Zayan",
     img: "/images/greenhouse/exp-jeep.webp",
     icon: Compass
   },
   {
     title: "Trekking, Cricket & Badminton",
-    tag: "Indoor & Lawn Activities",
-    desc: "Guided morning hill treks plus on-estate lawn cricket, badminton, football, chess, and cards for kids, families, and groups.",
+    sub: "Guided treks + lawn cricket, badminton & board games",
     img: "/images/greenhouse/exp-trekking.webp",
     icon: MapPin
   }
@@ -211,202 +207,207 @@ const EXPERIENCES = [
 
 const NEARBY = [
   {
-    name: "Dubare Elephant River Camp",
-    dist: "1.2 km · 3 min drive",
-    desc: "Watch & feed elephants bathing along the Cauvery River bank right down Dubare Road.",
+    title: "Dubare Elephant River Camp",
+    sub: "1.2 km (3 min) · Feed & watch elephants on the Cauvery",
     img: "/images/greenhouse/near-dubare.webp"
   },
   {
-    name: "Kaveri Nisargadhama Bamboo Island",
-    dist: "6.5 km · 12 min drive",
-    desc: "64-acre Cauvery river island with hanging rope bridge, bamboo groves, and deer park.",
+    title: "Kaveri Nisargadhama Island",
+    sub: "6.5 km (12 min) · Hanging rope bridge, bamboo & deer park",
     img: "/images/greenhouse/near-nisargadhama.webp"
   },
   {
-    name: "Kushalnagar Town & NH-275",
-    dist: "9 km · 15 min smooth tarmac",
-    desc: "Easy sedan-friendly paved access from Mysuru/Bengaluru highway, Golden Temple (Bylakuppe), ATMs & pharmacies.",
+    title: "Kushalnagar & Golden Temple",
+    sub: "9 km (15 min tarmac) · NH-275 highway & Bylakuppe",
     img: "/images/greenhouse/estate-view.webp"
   },
   {
-    name: "Harangi Backwaters & Madikeri",
-    dist: "14 km / 28 km scenic drive",
-    desc: "Tranquil sunset reservoir backwaters (14 km) and Madikeri's Raja's Seat & Abbey Falls (28 km).",
+    title: "Harangi Backwaters & Madikeri",
+    sub: "14 km / 28 km · Sunset reservoir, Raja's Seat & Abbey Falls",
     img: "/images/greenhouse/near-harangi.webp"
+  }
+];
+
+const FAQS = [
+  {
+    q: "What meals are included, and do you serve Pure-Veg & Kids' meals?",
+    a: "Complimentary freshly cooked breakfast and morning estate filter coffee/tea are included. Both pure-veg South Indian and homestyle Kodava non-veg lunches, dinners, and evening BBQs are prepared fresh to order (mild kids' meals & warm milk available)."
+  },
+  {
+    q: "Is the estate comfortable for seniors, couples & WFH?",
+    a: "Yes — smooth sedan-friendly tarmac road off Kushalnagar/NH-275, doorstep gated parking, attached Western baths with 24/7 hot geysers, power backup, estate WiFi, and quiet couple cottages separated from the bonfire lawn."
+  },
+  {
+    q: "What are check-in/out timings & reschedule terms?",
+    a: "Check-in is 1:00 PM (13:00) and check-out is 11:00 AM. Direct WhatsApp bookings with Host Zayan include complimentary 72-hour date reschedule support."
   }
 ];
 
 const REVIEWS = [
   {
-    guest: "Sharmishtha · Group Stay",
-    quote:
-      "Cozy rooms, great food, and an awesome bonfire setup. The coffee plantation is just metres away — special mention to Zayan for managing everything smoothly!"
+    by: "Sharmishtha · Group Stay",
+    text: "Cozy rooms, great food & awesome bonfire setup. Coffee plantation is metres away — special mention to Zayan for managing everything smoothly!"
   },
   {
-    guest: "Kiran · Family Holiday",
-    quote:
-      "Without doubt one of my favourite homestays in Coorg. Warmly welcomed by Zayan and the staff — the atmosphere truly felt like home."
+    by: "Kiran · Family Holiday",
+    text: "One of my favourite homestays in Coorg! Warmly welcomed by Zayan and staff — truly felt like home."
   },
   {
-    guest: "Pratik · Family with Elders",
-    quote:
-      "Very peaceful and right near Dubare Camp. Caretaker Mr. Nizam is so supportive and helpful, and the home-cooked dinner was delicious."
-  },
-  {
-    guest: "Shekar · Couple & Kids",
-    quote:
-      "Spotless hygiene and 24-hour hospitality near Dubare Elephant Camp. We planned for only one night and extended another day because of the service!"
+    by: "Pratik · Family with Elders",
+    text: "Peaceful & right near Dubare Camp. Caretaker Mr. Nizam is so helpful and the home-cooked dinner was delicious."
   }
 ];
 
-function CoorgLazyImage({
-  src,
-  alt,
-  eager = false,
-  aspectRatio = "16 / 10"
-}: {
-  src: string;
-  alt: string;
-  eager?: boolean;
-  aspectRatio?: string;
-}) {
-  const [loaded, setLoaded] = useState(eager);
-  const imgRef = useRef<HTMLImageElement | null>(null);
+const PAGE_LABELS = [
+  "Sanctuary",
+  "7 Stays",
+  "Direct Tariff",
+  "Estate & Dubare",
+  "Coorg Film",
+  "Host Desk"
+];
 
-  useEffect(() => {
-    if (imgRef.current?.complete) {
-      setLoaded(true);
-    }
-  }, [src]);
+export function GreenhouseCoorg() {
+  // Loading screen -> Center-card unfold state
+  const [stage, setStage] = useState<"loading" | "unfolding" | "open">("loading");
+  const [activePage, setActivePage] = useState<number>(0);
 
-  return (
-    <div className="gh-lazy-wrap" style={{ aspectRatio }}>
-      {!loaded && (
-        <div className="gh-lazy-mist" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
-            <path
-              d="M24 8L9 21h5v16h20V21h5L24 8z"
-              stroke="#2C4A2E"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity="0.45"
-            />
-            <path
-              d="M16 7c3-4 13-4 16 0"
-              stroke="#4D7A32"
-              strokeWidth="2"
-              strokeLinecap="round"
-              opacity="0.55"
-            />
-          </svg>
-        </div>
-      )}
-      <img
-        ref={imgRef}
-        src={src}
-        alt={alt}
-        loading={eager ? "eager" : "lazy"}
-        decoding={eager ? "sync" : "async"}
-        fetchPriority={eager ? "high" : "auto"}
-        onLoad={() => setLoaded(true)}
-        className={`gh-lazy-img ${loaded ? "is-loaded" : ""}`}
-      />
-    </div>
-  );
-}
+  // Room & Booking state
+  const [roomIdx, setRoomIdx] = useState<number>(0);
+  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
+  const [nights, setNights] = useState<number>(2);
+  const [guests, setGuests] = useState<number>(2);
+  const [elderFriendly, setElderFriendly] = useState<boolean>(false);
+  const [includeMeals, setIncludeMeals] = useState<boolean>(false);
 
-/**
- * Non-blocking Floating Dubare Coracle & Tree-House Toast (~0.9s):
- * Never blocks hero LCP paint (< 1s LCP!) while giving guests a memorable
- * Coorg river coracle + Greenhouse tree-over-cottage welcome animation.
- */
-function CoorgCoracleBadge() {
-  const [gone, setGone] = useState(false);
+  // Page 4 & 5 & 6 interactive sub-states (keeps every page strictly 1-screen!)
+  const [exploreTab, setExploreTab] = useState<"estate" | "nearby">("estate");
+  const [muted, setMuted] = useState<boolean>(true);
+  const [reviewIdx, setReviewIdx] = useState<number>(0);
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
-  useEffect(() => {
-    const t = window.setTimeout(() => setGone(true), 1350);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  if (gone) return null;
-
-  return (
-    <div className="gh-coracle-toast" aria-hidden="true">
-      <svg width="46" height="38" viewBox="0 0 120 96" fill="none">
-        <path
-          className="gh-mist-wisp"
-          d="M46 22c0-5 6-6 6-11M60 20c0-5 6-6 6-11M74 22c0-5 6-6 6-11"
-          stroke="#A8C488"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M42 40L60 25L78 40"
-          stroke="#F6F4EC"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <g className="gh-coracle-boat">
-          <path
-            d="M28 54C33 70 87 70 92 54H28Z"
-            fill="#50731E"
-            stroke="#F6F4EC"
-            strokeWidth="2.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M74 43L89 68"
-            stroke="#D9B471"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-          />
-        </g>
-        <path
-          d="M16 75C28 71 40 79 52 75C64 71 76 79 88 75C96 72 102 75 106 76"
-          stroke="#A8C488"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div>
-        <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.02rem", color: "#F6F4EC", lineHeight: 1.1 }}>
-          Welcome to Coorg&rsquo;s 5-Acre Sanctuary
-        </div>
-        <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", color: "#A8C488", letterSpacing: "0.06em", marginTop: 2 }}>
-          DUBARE ROAD · KUSHALNAGAR
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Dedicated Coorg Misty Homestay Film Player (No city-flat bleed!)
- */
-function CoorgEstateFilmSection() {
+  const deckRef = useRef<HTMLDivElement | null>(null);
+  const pageRefs = useRef<(HTMLElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [muted, setMuted] = useState(true);
+  const pickerRef = useRef<HTMLDivElement | null>(null);
 
+  const activeRoom = ROOMS[roomIdx] ?? ROOMS[0];
+
+  // Stage 1 -> Stage 2 (Center-Card Unfold) -> Stage 3 (Interactive Deck)
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        }
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(v);
-    return () => io.disconnect();
+    const t1 = window.setTimeout(() => setStage("unfolding"), 1050);
+    const t2 = window.setTimeout(() => setStage("open"), 1800);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
   }, []);
+
+  // Close custom StayPicker on outside click
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) {
+        setPickerOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  // Gentle auto-cycle reviews on Page 5
+  useEffect(() => {
+    const iv = window.setInterval(() => {
+      setReviewIdx((i) => (i + 1) % REVIEWS.length);
+    }, 4500);
+    return () => window.clearInterval(iv);
+  }, []);
+
+  // 120fps GPU Page-Flip Scroll Engine
+  useEffect(() => {
+    const deck = deckRef.current;
+    if (!deck) return;
+
+    let raf = 0;
+    const updatePages = () => {
+      raf = 0;
+      const vh = deck.clientHeight || window.innerHeight || 1;
+      const scrollTop = deck.scrollTop;
+      const currentIdx = Math.min(
+        PAGE_LABELS.length - 1,
+        Math.max(0, Math.round(scrollTop / vh))
+      );
+      setActivePage((prev) => (prev === currentIdx ? prev : currentIdx));
+
+      // Pause/play film only when Page 5 (index 4) is active
+      const v = videoRef.current;
+      if (v) {
+        if (currentIdx === 4) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      }
+
+      pageRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const progress = (scrollTop - idx * vh) / vh; // 0 = centered, >0 = scrolled past (departing upward), <0 = incoming below
+        const inner = el.firstElementChild as HTMLElement | null;
+        if (!inner) return;
+
+        if (progress > 0.005 && progress < 1.1) {
+          // Page being flipped over as next page rises
+          const p = Math.min(1, progress);
+          const scale = 1 - p * 0.065;
+          const rotX = p * 8;
+          const fade = 1 - p * 0.38;
+          inner.style.transformOrigin = "center top";
+          inner.style.transform = `perspective(1300px) translate3d(0, ${p * 26}px, 0) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
+          inner.style.opacity = fade.toFixed(3);
+        } else if (progress < -0.005 && progress > -1.1) {
+          // Incoming page flipping into place from below
+          const p = Math.min(1, Math.abs(progress));
+          const rotX = -p * 5;
+          const scale = 1 - p * 0.025;
+          inner.style.transformOrigin = "center bottom";
+          inner.style.transform = `perspective(1300px) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
+          inner.style.opacity = "1";
+        } else {
+          inner.style.transform = "none";
+          inner.style.opacity = "1";
+        }
+      });
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updatePages);
+    };
+
+    updatePages();
+    deck.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      deck.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const jumpToPage = (idx: number) => {
+    const deck = deckRef.current;
+    if (!deck) return;
+    deck.scrollTo({
+      top: idx * deck.clientHeight,
+      behavior: "smooth"
+    });
+  };
+
+  const selectRoom = (idx: number, goToTariff = false) => {
+    const rm = ROOMS[idx] ?? ROOMS[0];
+    setRoomIdx(idx);
+    setGuests(rm.defaultGuests);
+    setPickerOpen(false);
+    if (goToTariff) jumpToPage(2);
+  };
 
   const toggleSound = () => {
     const v = videoRef.current;
@@ -417,174 +418,26 @@ function CoorgEstateFilmSection() {
     if (!next) v.play().catch(() => {});
   };
 
-  return (
-    <section className="cl-band">
-      <div className="pv-wrap">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-            gap: 26,
-            alignItems: "center",
-            background: "var(--gh-card)",
-            border: "1px solid rgba(30,51,27,0.12)",
-            borderRadius: 22,
-            padding: "clamp(18px, 3vw, 28px)"
-          }}
-        >
-          <div>
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 7,
-                padding: "5px 12px",
-                borderRadius: 999,
-                background: "var(--gh-moss)",
-                color: "var(--gh-forest)",
-                fontSize: "0.73rem",
-                fontWeight: 700
-              }}
-            >
-              <Film size={14} />
-              <span>COORG MONSOON &amp; WINTER MOOD</span>
-            </span>
-            <h2 className="cl-h2" style={{ marginTop: 10 }}>
-              Feel the misty plantation calm <em>before</em> you pack.
-            </h2>
-            <p style={{ margin: "10px 0 0", fontSize: "0.9rem", color: "var(--gh-muted)", lineHeight: 1.6 }}>
-              Rain-kissed timber verandas, steaming filter coffee at dawn, and
-              five quiet acres of green Kodagu canopy — tap the sound button on
-              the film to hear the gentle rain &amp; acoustic ambience.
-            </p>
-            <p
-              style={{
-                margin: "12px 0 0",
-                padding: "10px 13px",
-                borderRadius: 12,
-                background: "#F1F4EC",
-                fontSize: "0.79rem",
-                color: "var(--gh-forest)",
-                lineHeight: 1.5
-              }}
-            >
-              <strong>Note for Greenhouse Homestay:</strong> We can also produce
-              a bespoke <strong>~40-second Signature Estate Walkthrough Film</strong>{" "}
-              from your real cottages, bonfire &amp; plantation paths for both
-              this website and Instagram Reels (zero camera crew needed).
-            </p>
-          </div>
-
-          <div
-            style={{
-              position: "relative",
-              borderRadius: 18,
-              overflow: "hidden",
-              aspectRatio: "16 / 9",
-              background: "#162114"
-            }}
-          >
-            <video
-              ref={videoRef}
-              src="/videos/walkthrough-pine-cottage.mp4"
-              poster="/images/poster-pine-cottage.webp"
-              muted={muted}
-              loop
-              playsInline
-              preload="metadata"
-              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-            />
-            <span
-              style={{
-                position: "absolute",
-                top: 12,
-                left: 12,
-                padding: "4px 10px",
-                borderRadius: 999,
-                background: "rgba(22,33,20,0.78)",
-                color: "#F6F4EC",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.66rem"
-              }}
-            >
-              MISTY ESTATE WALKTHROUGH SAMPLE
-            </span>
-            <button
-              type="button"
-              onClick={toggleSound}
-              style={{
-                position: "absolute",
-                bottom: 12,
-                right: 12,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 7,
-                minHeight: 36,
-                padding: "0 14px",
-                borderRadius: 999,
-                border: "1px solid rgba(255,255,255,0.28)",
-                background: muted ? "rgba(22,33,20,0.84)" : "#4B711D",
-                color: "#F6F4EC",
-                fontSize: "0.76rem",
-                fontWeight: 600,
-                cursor: "pointer"
-              }}
-            >
-              {muted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-              <span>{muted ? "Tap for soothing rain sound" : "Ambient sound on"}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function GreenhouseCoorg() {
-  const [personaFilter, setPersonaFilter] = useState<"all" | "couple" | "family" | "group">("all");
-  const [selectedRoomId, setSelectedRoomId] = useState<string>("estate-cottage");
-  const [nights, setNights] = useState<number>(2);
-  const [guests, setGuests] = useState<number>(2);
-  const [guestName, setGuestName] = useState<string>("");
-  const [checkIn, setCheckIn] = useState<string>("");
-  const [elderFriendly, setElderFriendly] = useState<boolean>(false);
-  const [includeMeals, setIncludeMeals] = useState<boolean>(false);
-
-  const visibleRooms =
-    personaFilter === "all" ? ROOMS : ROOMS.filter((r) => r.tier === personaFilter);
-
-  const activeRoom = ROOMS.find((r) => r.id === selectedRoomId) ?? ROOMS[0];
-
-  const handleSelectRoom = (room: RoomCategory) => {
-    setSelectedRoomId(room.id);
-    setGuests(room.defaultGuests);
-    document.getElementById("direct-booking")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const directTotal = activeRoom.directInr * nights;
   const otaTotal = activeRoom.otaInr * nights;
   const totalSaved = otaTotal - directTotal;
-  const perPersonPerNight = Math.round(
+  const perGuestPerNight = Math.round(
     activeRoom.directInr / Math.max(1, Math.min(guests, activeRoom.maxGuests))
   );
 
-  // Clean general availability WhatsApp link for Hero / Contact
   const generalWaHref =
     "https://wa.me/919380695521?text=" +
     encodeURIComponent(
-      "Hi Zayan! Checking room availability & direct website tariff at Greenhouse Homestay Coorg."
+      "Hi Zayan! Checking availability & direct estate tariff at Greenhouse Homestay Coorg."
     );
 
-  // Detailed calculator WhatsApp link
   const calcWaMessage = [
     `Hi Zayan & Greenhouse Homestay team!`,
     `I'd like to reserve direct via your website (Direct Estate Tariff):`,
     `• Stay: ${activeRoom.name}`,
     `• Duration: ${nights} ${nights === 1 ? "Night" : "Nights"} · ${guests} ${guests === 1 ? "Guest" : "Guests"}`,
-    checkIn ? `• Check-in Date: ${checkIn}` : null,
-    guestName.trim() ? `• Guest Name: ${guestName.trim()}` : null,
     elderFriendly ? `• Note: Travelling with family/seniors (prefer easy ground access)` : null,
-    includeMeals ? `• Add-on: Please share home-cooked Veg/Kodava dinner & BBQ options` : null,
+    includeMeals ? `• Add-on: Please share Pure-Veg / Kodava Dinner & BBQ menu` : null,
     `• Direct Tariff: ₹${directTotal.toLocaleString("en-IN")} incl. GST & breakfast (saving ₹${totalSaved.toLocaleString("en-IN")} vs OTA)`
   ]
     .filter(Boolean)
@@ -595,1247 +448,1450 @@ export function GreenhouseCoorg() {
   const yashveerWaHref =
     "https://wa.me/917398201362?text=" +
     encodeURIComponent(
-      "Hi Yashveer, just checked the custom Greenhouse Homestay Coorg website preview — let's discuss taking it live on greenhousehomestay.com!"
+      "Hi Yashveer, just opened the Greenhouse Homestay Coorg page-flip preview — let's discuss launching it live!"
     );
 
   return (
-    <div className="w-clinic gh-root">
-      <CoorgCoracleBadge />
-
+    <div className="gh-shell">
       <style>{`
-        .gh-root {
-          --gh-forest: #1E331B;
+        .gh-shell {
+          --gh-forest: #1C3119;
+          --gh-deep: #132211;
           --gh-leaf: #4B711D;
-          --gh-moss: #EAF0E3;
-          --gh-canvas: #F6F4EC;
+          --gh-moss: #E7EFE0;
+          --gh-paper: #F6F3EB;
           --gh-card: #FCFBF7;
-          --gh-gold: #C89B4B;
-          --gh-ink: #182316;
-          --gh-muted: #53614F;
-          background: var(--gh-canvas);
+          --gh-ink: #172215;
+          --gh-muted: #52604E;
+          --gh-line: rgba(28, 49, 25, 0.13);
+          position: relative;
+          width: 100vw;
+          height: 100dvh;
+          overflow: hidden;
+          background: var(--gh-deep);
           color: var(--gh-ink);
-          scroll-behavior: smooth;
-          padding-bottom: 68px;
+          font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
         }
-        @media (min-width: 768px) {
-          .gh-root { padding-bottom: 0; }
-        }
-        .gh-coracle-toast {
+
+        /* 1. Bespoke Full-Screen Coorg Coracle & Tree-Over-Cottage Loading Screen */
+        .gh-loader {
           position: fixed;
-          bottom: 22px;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 9999;
-          background: rgba(26, 45, 23, 0.94);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(168, 196, 136, 0.35);
-          box-shadow: 0 18px 40px rgba(0,0,0,0.22);
-          border-radius: 999px;
-          padding: 10px 20px 10px 14px;
-          display: inline-flex;
+          inset: 0;
+          z-index: 200;
+          background: radial-gradient(circle at 50% 38%, #213B1D 0%, #122010 75%);
+          color: #F6F3EB;
+          display: flex;
+          flex-direction: column;
           align-items: center;
-          gap: 12px;
+          justify-content: center;
+          padding: 24px;
+          transition: opacity 0.42s ease, visibility 0.42s ease;
+        }
+        .gh-loader.is-done {
+          opacity: 0;
+          visibility: hidden;
           pointer-events: none;
-          white-space: nowrap;
-          animation: ghToastIn 0.28s ease, ghToastOut 0.35s ease 1.0s forwards;
         }
-        @keyframes ghToastIn {
-          from { opacity: 0; transform: translate(-50%, 12px); }
-          to { opacity: 1; transform: translate(-50%, 0); }
+        .gh-loader-card {
+          width: min(320px, 86vw);
+          padding: 28px 24px 24px;
+          border-radius: 26px;
+          background: rgba(246, 243, 235, 0.06);
+          border: 1px solid rgba(168, 196, 136, 0.26);
+          backdrop-filter: blur(12px);
+          text-align: center;
+          box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
         }
-        @keyframes ghToastOut {
-          to { opacity: 0; transform: translate(-50%, 8px); visibility: hidden; }
-        }
-        .gh-coracle-boat {
-          animation: ghBob 0.9s ease-in-out infinite alternate;
+        .gh-boat-anim {
+          animation: ghCoracleGlide 1.5s ease-in-out infinite alternate;
           transform-origin: center;
         }
-        .gh-mist-wisp {
-          animation: ghMistRise 1.1s ease-in-out infinite alternate;
+        .gh-steam-anim {
+          animation: ghSteamFloat 1.2s ease-in-out infinite alternate;
         }
-        @keyframes ghBob {
-          0% { transform: translateY(-2px) rotate(-1.5deg); }
-          100% { transform: translateY(2px) rotate(1.5deg); }
+        @keyframes ghCoracleGlide {
+          0% { transform: translateX(-5px) translateY(-1px) rotate(-1.5deg); }
+          100% { transform: translateX(5px) translateY(2px) rotate(1.5deg); }
         }
-        @keyframes ghMistRise {
+        @keyframes ghSteamFloat {
           0% { opacity: 0.35; transform: translateY(2px); }
-          100% { opacity: 0.95; transform: translateY(-3px); }
+          100% { opacity: 0.95; transform: translateY(-4px); }
         }
-        .gh-lazy-wrap {
-          position: relative;
+        .gh-progress-track {
           width: 100%;
+          height: 3px;
+          border-radius: 999px;
+          background: rgba(246, 243, 235, 0.14);
           overflow: hidden;
-          background: #E5E9DD;
+          margin-top: 18px;
         }
-        .gh-lazy-mist {
-          position: absolute;
-          inset: 0;
-          display: grid;
-          place-items: center;
-          background: linear-gradient(110deg, #E5E9DD 25%, #F1F4EC 45%, #E5E9DD 65%);
-          background-size: 200% 100%;
-          animation: ghShimmer 1.5s linear infinite;
-        }
-        @keyframes ghShimmer {
-          to { background-position-x: -200%; }
-        }
-        .gh-lazy-img {
-          width: 100%;
+        .gh-progress-bar {
           height: 100%;
-          object-fit: cover;
-          display: block;
-          opacity: 0;
-          transform: scale(1.02);
-          transition: opacity 0.42s ease, transform 0.5s ease;
+          width: 100%;
+          background: linear-gradient(90deg, #8FB369, #E5C17B);
+          transform-origin: left center;
+          animation: ghFillProgress 1.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        .gh-lazy-img.is-loaded {
-          opacity: 1;
+        @keyframes ghFillProgress {
+          from { transform: scaleX(0.08); }
+          to { transform: scaleX(1); }
+        }
+
+        /* 2. Center-Card Unfold Opening Stage (Opens outward from middle like an invitation card!) */
+        .gh-unfold-stage {
+          width: 100%;
+          height: 100dvh;
+          will-change: clip-path, transform;
+          transition:
+            clip-path 0.76s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gh-unfold-stage.is-folded {
+          clip-path: inset(30% 34% 30% 34% round 28px);
+          transform: scale(0.92);
+        }
+        @media (max-width: 640px) {
+          .gh-unfold-stage.is-folded {
+            clip-path: inset(26% 14% 26% 14% round 26px);
+            transform: scale(0.92);
+          }
+        }
+        .gh-unfold-stage.is-unfolding,
+        .gh-unfold-stage.is-open {
+          clip-path: inset(0% 0% 0% 0% round 0px);
           transform: scale(1);
         }
-        .gh-beam-card {
+
+        /* Fixed Compact Folio Top Bar (52px) */
+        .gh-topbar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 54px;
+          z-index: 80;
+          background: rgba(246, 243, 235, 0.92);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--gh-line);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 clamp(12px, 3vw, 28px);
+          gap: 10px;
+        }
+        .gh-dots {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+        }
+        .gh-dot-btn {
+          appearance: none;
+          border: none;
+          background: rgba(28, 49, 25, 0.16);
+          height: 7px;
+          width: 7px;
+          padding: 0;
+          border-radius: 999px;
+          cursor: pointer;
+          transition: width 0.22s ease, background-color 0.22s ease;
+        }
+        .gh-dot-btn.is-active {
+          width: 22px;
+          background: var(--gh-forest);
+        }
+
+        /* 3. Smooth 100dvh Scroll-Snap Page-Flip Deck */
+        .gh-deck {
+          width: 100%;
+          height: 100dvh;
+          overflow-y: auto;
+          overflow-x: hidden;
+          scroll-snap-type: y mandatory;
+          scroll-behavior: smooth;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior-y: contain;
+        }
+        .gh-page {
+          width: 100%;
+          height: 100dvh;
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
           position: relative;
+          display: flex;
+          padding: 60px clamp(10px, 2.5vw, 26px) 10px;
+          box-sizing: border-box;
+        }
+        .gh-sheet {
+          width: 100%;
+          max-width: 1120px;
+          height: 100%;
+          margin: 0 auto;
+          background: var(--gh-paper);
+          border: 1px solid rgba(28, 49, 25, 0.12);
           border-radius: 24px;
-          padding: 2px;
-          background: linear-gradient(135deg, rgba(75,113,29,0.32), rgba(200,155,75,0.4), rgba(30,51,27,0.22));
-          overflow: hidden;
+          box-shadow: 0 -14px 36px rgba(10, 18, 9, 0.22), 0 12px 30px rgba(10, 18, 9, 0.14);
+          padding: clamp(14px, 2.4vh, 28px) clamp(14px, 3vw, 36px);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          overflow-y: auto;
+          overflow-x: hidden;
+          box-sizing: border-box;
+          will-change: transform, opacity;
         }
-        .gh-beam-card::before {
-          content: "";
-          position: absolute;
-          inset: -60%;
-          background: conic-gradient(from 0deg, transparent 74%, #4B711D 87%, #D9B471 95%, transparent 100%);
-          animation: ghSpinBeam 8s linear infinite;
+        .gh-sheet-alt {
+          background: #EFECE2;
         }
-        @keyframes ghSpinBeam {
-          to { transform: rotate(360deg); }
+
+        /* Chapter Header (Strictly ONE Heading Per Page!) */
+        .gh-folio-kicker {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          font-family: var(--font-mono, monospace);
+          font-size: 0.68rem;
+          text-transform: uppercase;
+          letter-spacing: 0.09em;
+          color: var(--gh-leaf);
+          font-weight: 700;
         }
-        .gh-beam-inner {
-          position: relative;
-          z-index: 1;
-          background: var(--gh-card);
-          border-radius: 22px;
-          padding: clamp(18px, 3.2vw, 34px);
+        .gh-page-h {
+          font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+          font-weight: 400;
+          font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+          line-height: 1.06;
+          letter-spacing: -0.015em;
+          margin: 4px 0 0;
+          color: var(--gh-ink);
         }
-        .gh-shimmer-btn {
+        .gh-page-h em {
+          font-style: italic;
+          color: var(--gh-leaf);
+        }
+
+        /* Buttons & Pills */
+        .gh-btn-primary {
           position: relative;
           overflow: hidden;
           display: inline-flex;
           align-items: center;
           justify-content: center;
           gap: 8px;
-          min-height: 46px;
-          padding: 0 20px;
+          min-height: 42px;
+          padding: 0 18px;
           border-radius: 999px;
           background: var(--gh-forest);
-          color: #F6F4EC;
+          color: #F6F3EB;
           font-weight: 600;
-          font-size: 0.9rem;
+          font-size: 0.85rem;
           text-decoration: none;
           border: none;
           cursor: pointer;
-          transition: transform 0.16s ease, background-color 0.2s ease;
+          white-space: nowrap;
         }
-        .gh-shimmer-btn:hover {
-          transform: translateY(-1px);
-          background: #142412;
-        }
-        .gh-shimmer-btn::after {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: -120%;
-          width: 65%;
-          height: 100%;
-          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-          animation: ghBtnSweep 3.8s ease-in-out infinite;
-        }
-        @keyframes ghBtnSweep {
-          0%, 58% { left: -120%; }
-          100% { left: 160%; }
-        }
-        .gh-marquee {
-          overflow: hidden;
-          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-        }
-        .gh-marquee-track {
-          display: flex;
-          gap: 16px;
-          width: max-content;
-          animation: ghScrollMarquee 36s linear infinite;
-        }
-        .gh-marquee-track:hover {
-          animation-play-state: paused;
-        }
-        @keyframes ghScrollMarquee {
-          to { transform: translateX(-50%); }
-        }
-        .gh-room-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-          gap: 20px;
-          margin-top: 24px;
-        }
-        .gh-room-card {
+        .gh-btn-ghost {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 7px;
+          min-height: 42px;
+          padding: 0 16px;
+          border-radius: 999px;
           background: var(--gh-card);
-          border: 1px solid rgba(30, 51, 27, 0.12);
-          border-radius: 20px;
-          overflow: hidden;
+          color: var(--gh-ink);
+          border: 1px solid var(--gh-line);
+          font-weight: 600;
+          font-size: 0.84rem;
+          text-decoration: none;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+        .gh-pill-tab {
+          appearance: none;
+          border: 1px solid var(--gh-line);
+          background: var(--gh-card);
+          color: var(--gh-ink);
+          padding: 6px 12px;
+          border-radius: 999px;
+          font-size: 0.76rem;
+          font-weight: 600;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .gh-pill-tab.is-active {
+          background: var(--gh-forest);
+          border-color: var(--gh-forest);
+          color: #F6F3EB;
+        }
+        .gh-pill-strip {
           display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+          gap: 6px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          padding-bottom: 2px;
         }
-        .gh-room-card:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 16px 34px rgba(24, 35, 22, 0.08);
-          border-color: var(--gh-leaf);
+        .gh-pill-strip::-webkit-scrollbar { display: none; }
+
+        /* Custom Zero-Truncation 2-Line Stay Category Picker */
+        .gh-picker-wrap {
+          position: relative;
+          width: 100%;
         }
-        .gh-room-card.is-selected {
-          border: 2px solid var(--gh-forest);
-          box-shadow: 0 14px 30px rgba(30, 51, 27, 0.12);
-        }
-        .gh-mobile-bar {
-          position: fixed;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          z-index: 90;
-          background: rgba(24, 35, 22, 0.96);
-          backdrop-filter: blur(12px);
-          color: #F6F4EC;
-          padding: 10px 16px;
+        .gh-picker-trigger {
+          width: 100%;
+          appearance: none;
+          background: #FFFFFF;
+          border: 1.5px solid rgba(28, 49, 25, 0.24);
+          border-radius: 14px;
+          padding: 9px 14px;
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 10px;
-          border-top: 1px solid rgba(168,196,136,0.22);
-        }
-        @media (min-width: 768px) {
-          .gh-mobile-bar { display: none; }
-        }
-        .gh-root .cl-tab {
-          appearance: none;
-          border: 1px solid rgba(30, 51, 27, 0.18);
-          background: #FCFBF7;
-          color: var(--gh-ink);
-          padding: 8px 14px;
-          border-radius: 999px;
-          font-size: 0.82rem;
-          font-weight: 600;
+          text-align: left;
           cursor: pointer;
-          transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+          transition: border-color 0.16s ease, box-shadow 0.16s ease;
         }
-        .gh-root .cl-tab:hover {
+        .gh-picker-trigger:focus-visible,
+        .gh-picker-trigger.is-open {
+          outline: none;
           border-color: var(--gh-forest);
+          box-shadow: 0 0 0 3px rgba(75, 113, 29, 0.15);
         }
-        .gh-root .cl-tab.is-active {
-          background: var(--gh-forest);
-          border-color: var(--gh-forest);
-          color: #F6F4EC;
-        }
-        .gh-sticky-header {
-          position: sticky;
-          top: 0;
+        .gh-picker-menu {
+          position: absolute;
+          top: calc(100% + 6px);
+          left: 0;
+          right: 0;
           z-index: 60;
+          background: #FFFFFF;
+          border: 1px solid rgba(28, 49, 25, 0.18);
+          border-radius: 16px;
+          box-shadow: 0 18px 40px rgba(15, 26, 14, 0.18);
+          max-height: 240px;
+          overflow-y: auto;
+          padding: 6px;
         }
-        .gh-footer {
-          padding: 28px 0;
-          font-size: 0.84rem;
-        }
-        .gh-footer-inner {
+        .gh-picker-opt {
+          width: 100%;
+          appearance: none;
+          border: none;
+          background: transparent;
+          padding: 8px 10px;
+          border-radius: 10px;
           display: flex;
-          flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
-          gap: 14px;
+          gap: 8px;
+          text-align: left;
+          cursor: pointer;
         }
-        @media (max-width: 480px) {
-          .gh-header-cta {
-            padding: 0 12px !important;
-            font-size: 0.76rem !important;
-            white-space: nowrap;
-          }
-          .gh-root .cl-brand-name {
-            font-size: 0.96rem;
-          }
+        .gh-picker-opt:hover,
+        .gh-picker-opt.is-picked {
+          background: var(--gh-moss);
         }
-        .gh-claim-sub { display: inline; }
-        @media (max-width: 640px) {
-          .gh-claim-sub { display: none; }
+
+        /* Responsive Two-Column Desktop -> Compact Single-Screen Mobile Grids */
+        .gh-split {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          gap: clamp(14px, 2.6vw, 30px);
+          align-items: center;
+          flex: 1;
+          min-height: 0;
+        }
+        .gh-exp-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        @media (max-width: 820px) {
+          .gh-split {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+          }
+          .gh-exp-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+          }
+          .gh-hide-sm {
+            display: none !important;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
-          .gh-coracle-toast { display: none; }
-          .gh-beam-card::before, .gh-shimmer-btn::after, .gh-marquee-track { animation: none; }
+          .gh-loader { display: none; }
+          .gh-unfold-stage.is-folded { clip-path: none; transform: none; }
         }
       `}</style>
 
-      {/* Compact Owner Preview Ribbon (Zero USD/$1,000 bounce — routes straight to Yashveer on WhatsApp) */}
-      <div className="vs-claim-bar">
-        <div className="vs-claim-inner">
-          <span className="vs-claim-left">
-            <span className="vs-claim-dot" aria-hidden="true" />
-            <span>
-              Custom Preview for Greenhouse Homestay
-              <span className="gh-claim-sub"> · Plugs into your existing Zotel UPI &amp; WhatsApp</span>
-            </span>
-          </span>
-          <div className="vs-claim-actions">
-            <a
-              href={yashveerWaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="vs-claim-cta"
-            >
-              <span>Go Live on greenhousehomestay.com · Chat with Yashveer</span>
-              <ArrowUpRight size={14} />
-            </a>
+      {/* STAGE 1: Creative Full-Screen Coorg Coracle & Tree-House Loading Screen */}
+      <div className={`gh-loader ${stage !== "loading" ? "is-done" : ""}`} aria-hidden="true">
+        <div className="gh-loader-card">
+          <svg width="108" height="86" viewBox="0 0 128 100" fill="none" style={{ margin: "0 auto" }}>
+            {/* Rising Coorg morning coffee mist */}
+            <path
+              className="gh-steam-anim"
+              d="M48 22c0-5 6-6 6-11M64 19c0-5 6-6 6-11M80 22c0-5 6-6 6-11"
+              stroke="#A8C488"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            {/* Tree canopy & pitched cottage roof from Greenhouse Homestay's real logo */}
+            <circle cx="52" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
+            <circle cx="64" cy="24" r="6" fill="#8FB369" opacity="0.9" />
+            <circle cx="76" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
+            <path
+              d="M42 44L64 28L86 44"
+              stroke="#F6F3EB"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <rect x="58" y="39" width="12" height="10" rx="1.5" stroke="#D9B471" strokeWidth="1.8" />
+            {/* Traditional Dubare round coracle boat gliding on the Cauvery */}
+            <g className="gh-boat-anim">
+              <path
+                d="M28 58C34 75 94 75 100 58H28Z"
+                fill="#4B711D"
+                stroke="#F6F3EB"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M40 63L52 70M58 63L70 71M76 63L86 69"
+                stroke="#F6F3EB"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                opacity="0.6"
+              />
+              <path d="M78 46L95 73" stroke="#E5C17B" strokeWidth="2.6" strokeLinecap="round" />
+            </g>
+            {/* Cauvery river ripples */}
+            <path
+              d="M14 81C28 76 42 85 56 81C70 76 84 85 98 81C106 78 112 81 116 82"
+              stroke="#8FB369"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", marginTop: 8 }}>
+            Greenhouse Homestay
+          </div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.1em", color: "#A8C488", marginTop: 4 }}>
+            CROSSING TO 5 ACRES OF COFFEE CALM · COORG
+          </div>
+          <div className="gh-progress-track">
+            <div className="gh-progress-bar" />
           </div>
         </div>
       </div>
 
-      {/* Sticky Header with Real Greenhouse Logo */}
-      <header
-        className="cl-header gh-sticky-header"
-        style={{
-          background: "rgba(246, 244, 236, 0.94)",
-          backdropFilter: "blur(12px)",
-          borderBottom: "1px solid rgba(30, 51, 27, 0.1)"
-        }}
+      {/* STAGE 2: Center-Card Unfold Stage + 6-Page 100dvh Folio Deck */}
+      <div
+        className={`gh-unfold-stage ${
+          stage === "loading"
+            ? "is-folded"
+            : stage === "unfolding"
+            ? "is-unfolding"
+            : "is-open"
+        }`}
       >
-        <div className="pv-wrap cl-header-inner">
-          <a href="#top" className="cl-brand" style={{ textDecoration: "none", minWidth: 0 }}>
+        {/* Fixed Compact Top Folio Bar */}
+        <header className="gh-topbar">
+          <button
+            type="button"
+            onClick={() => jumpToPage(0)}
+            style={{
+              appearance: "none",
+              border: "none",
+              background: "transparent",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: 0,
+              cursor: "pointer",
+              minWidth: 0
+            }}
+          >
             <img
               src="/images/greenhouse/logo.webp"
-              alt="Greenhouse Homestay Coorg Logo"
-              width={48}
-              height={34}
-              style={{ objectFit: "contain", display: "block", flexShrink: 0 }}
+              alt="Greenhouse Homestay Coorg"
+              width={42}
+              height={30}
+              style={{ objectFit: "contain", flexShrink: 0 }}
             />
-            <div style={{ minWidth: 0 }}>
-              <div className="cl-brand-name" style={{ color: "var(--gh-forest)", whiteSpace: "nowrap" }}>
+            <div style={{ textAlign: "left", minWidth: 0 }}>
+              <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--gh-forest)", whiteSpace: "nowrap" }}>
                 Greenhouse Homestay
               </div>
-              <div style={{ fontSize: "0.71rem", color: "var(--gh-muted)", whiteSpace: "nowrap" }}>
-                Dubare Rd · Coorg
+              <div className="gh-hide-sm" style={{ fontSize: "0.67rem", color: "var(--gh-muted)" }}>
+                Dubare Road · Kushalnagar, Coorg
               </div>
             </div>
-          </a>
+          </button>
 
-          <nav className="cl-nav" aria-label="Greenhouse Homestay navigation">
-            <a href="#stays">Rooms &amp; Villa</a>
-            <a href="#direct-booking">Direct Tariff</a>
-            <a href="#experiences">Estate Life</a>
-            <a href="#nearby">Near Dubare</a>
-            <a href="#faqs">FAQs</a>
+          {/* Page Flip Progress Dots (01..06) */}
+          <nav className="gh-dots" aria-label="Folio pages">
+            {PAGE_LABELS.map((lbl, idx) => (
+              <button
+                key={lbl}
+                type="button"
+                className={`gh-dot-btn ${activePage === idx ? "is-active" : ""}`}
+                onClick={() => jumpToPage(idx)}
+                aria-label={`Jump to page ${idx + 1}: ${lbl}`}
+                title={`0${idx + 1} · ${lbl}`}
+              />
+            ))}
           </nav>
 
-          <a href="#direct-booking" className="gh-shimmer-btn gh-header-cta" style={{ minHeight: 38, padding: "0 15px", fontSize: "0.82rem", flexShrink: 0 }}>
-            <Calendar size={14} />
-            <span>Book Direct</span>
+          <a
+            href={yashveerWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 5,
+              padding: "6px 12px",
+              borderRadius: 999,
+              background: "var(--gh-forest)",
+              color: "#F6F3EB",
+              fontSize: "0.73rem",
+              fontWeight: 600,
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+              flexShrink: 0
+            }}
+          >
+            <span>Go Live</span>
+            <span className="gh-hide-sm">· Chat with Yashveer</span>
+            <ArrowUpRight size={13} />
           </a>
-        </div>
-      </header>
+        </header>
 
-      <main id="top">
-        {/* Hero Section */}
-        <section className="cl-hero">
-          <div className="pv-wrap cl-hero-grid">
-            <div>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 8,
-                  padding: "6px 13px",
-                  borderRadius: 999,
-                  background: "var(--gh-moss)",
-                  color: "var(--gh-forest)",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  marginBottom: 16
-                }}
-              >
-                <Award size={14} />
-                <span>300+ Happy Guest Reviews · 1.2 km from Dubare Elephant Camp</span>
+        {/* 6-Page 100dvh Scroll-Snap Folio Deck */}
+        <div className="gh-deck" ref={deckRef}>
+          {/* ================= PAGE 01 / 06: THE SANCTUARY ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[0] = el;
+            }}
+          >
+            <div className="gh-sheet">
+              <div className="gh-folio-kicker">
+                <span>PAGE 01 / 06 · THE SANCTUARY</span>
+                <span>DUBARE ROAD · COORG</span>
               </div>
 
-              <h1 className="cl-h1" style={{ color: "var(--gh-ink)" }}>
-                Five acres of <em>coffee-estate</em> calm on Dubare Road.
-              </h1>
-
-              <p className="cl-sub" style={{ color: "var(--gh-muted)" }}>
-                A gated Coorg coffee &amp; pepper sanctuary in Kushalnagar —
-                private forest cottages for couples, spacious 3BHK &amp; family
-                suites, and an exclusive 6-bedroom villa buyout with home-cooked
-                Kodava meals, bonfire nights, and{" "}
-                <strong>privileged 20% direct estate tariffs</strong>.
-              </p>
-
-              {/* Quick Persona Jump Pills */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 18 }}>
-                <button
-                  type="button"
-                  className="cl-pill"
-                  style={{ cursor: "pointer", border: "1px solid rgba(30,51,27,0.18)" }}
-                  onClick={() => {
-                    setPersonaFilter("couple");
-                    handleSelectRoom(ROOMS[0]);
-                  }}
-                >
-                  Couples: Cottages from ₹2,688
-                </button>
-                <button
-                  type="button"
-                  className="cl-pill"
-                  style={{ cursor: "pointer", border: "1px solid rgba(30,51,27,0.18)" }}
-                  onClick={() => {
-                    setPersonaFilter("family");
-                    handleSelectRoom(ROOMS[3]);
-                  }}
-                >
-                  Families: 3BHK Residence ₹9,629
-                </button>
-                <button
-                  type="button"
-                  className="cl-pill"
-                  style={{ cursor: "pointer", border: "1px solid rgba(30,51,27,0.18)" }}
-                  onClick={() => {
-                    setPersonaFilter("group");
-                    handleSelectRoom(ROOMS[6]);
-                  }}
-                >
-                  Full 6BR Villa Buyout: ₹47,200
-                </button>
-              </div>
-
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-                <a href="#stays" className="gh-shimmer-btn">
-                  <span>Explore All 7 Stays</span>
-                  <ArrowUpRight size={16} />
-                </a>
-                <a
-                  href={generalWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cl-btn cl-btn-ghost"
-                  style={{ minHeight: 46 }}
-                >
-                  <MessageCircle size={16} />
-                  <span>WhatsApp Host Zayan</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="cl-hero-frame">
-              <CoorgLazyImage
-                src="/images/greenhouse/room-cottage.webp"
-                alt="Private red-tiled roof coffee estate cottage at Greenhouse Homestay Coorg"
-                eager
-                aspectRatio="16 / 11"
-              />
-              <div className="cl-hero-caption">
-                <strong>Private Coffee Estate Cottage · Kushalnagar</strong>
-                <span style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>
-                  ₹2,940 Direct · Breakfast Included
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Magic UI Guest Review Marquee */}
-        <section style={{ padding: "14px 0 32px" }}>
-          <div className="pv-wrap">
-            <div className="gh-marquee" aria-label="Verified guest reviews">
-              <div className="gh-marquee-track">
-                {[...REVIEWS, ...REVIEWS].map((r, i) => (
+              <div className="gh-split">
+                <div>
                   <div
-                    key={`${r.guest}-${i}`}
                     style={{
-                      width: 330,
-                      background: "var(--gh-card)",
-                      border: "1px solid rgba(30, 51, 27, 0.1)",
-                      borderRadius: 16,
-                      padding: "14px 18px",
-                      flexShrink: 0
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "4px 11px",
+                      borderRadius: 999,
+                      background: "var(--gh-moss)",
+                      color: "var(--gh-forest)",
+                      fontSize: "0.72rem",
+                      fontWeight: 700,
+                      marginBottom: 10
                     }}
                   >
-                    <div style={{ fontSize: "0.75rem", fontWeight: 700, color: "var(--gh-leaf)" }}>
-                      ★★★★★ · {r.guest}
-                    </div>
-                    <p style={{ margin: "6px 0 0", fontSize: "0.83rem", color: "var(--gh-ink)", lineHeight: 1.5 }}>
-                      &ldquo;{r.quote}&rdquo;
-                    </p>
+                    <Award size={13} />
+                    <span>300+ Reviews · 1.2 km to Dubare Elephant Camp</span>
                   </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* All 7 Real Rooms & Villas with Persona Filters */}
-        <section id="stays" className="cl-band" style={{ background: "#EFECE1" }}>
-          <div className="pv-wrap">
-            {/* Family, Senior, WFH & Driveway Trust Strip */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-                gap: 10,
-                marginBottom: 24
-              }}
-            >
-              {[
-                "Smooth Tarmac Driveway · Free Gated Sedan/SUV Parking",
-                "Pure-Veg South Indian & Kodava Kitchen · Kids' Mild Meals",
-                "24/7 Hot Geysers, Western Baths, WiFi & Power Backup",
-                "Quiet Couple Cottages Separated from Evening Bonfire Lawn"
-              ].map((assurance) => (
+                  <h1 className="gh-page-h" style={{ fontSize: "clamp(1.85rem, 4.3vw, 3.2rem)" }}>
+                    Five acres of <em>coffee-estate</em> calm.
+                  </h1>
+
+                  <p style={{ margin: "10px 0 0", fontSize: "clamp(0.84rem, 1.4vw, 0.96rem)", color: "var(--gh-muted)", lineHeight: 1.55 }}>
+                    Private forest cottages, 3BHK family suites &amp; a 6-bedroom
+                    villa buyout in Kushalnagar — home-cooked Kodava dining,
+                    bonfire nights, and <strong>20% direct estate savings</strong>.
+                  </p>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
+                    <button type="button" className="gh-pill-tab" onClick={() => selectRoom(0, true)}>
+                      Couples · ₹2,688+
+                    </button>
+                    <button type="button" className="gh-pill-tab" onClick={() => selectRoom(3, true)}>
+                      3BHK Family · ₹9,629
+                    </button>
+                    <button type="button" className="gh-pill-tab" onClick={() => selectRoom(6, true)}>
+                      6BR Villa · ₹47,200
+                    </button>
+                  </div>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
+                    <button type="button" className="gh-btn-primary" onClick={() => jumpToPage(1)}>
+                      <span>Flip Through 7 Stays</span>
+                      <ArrowDown size={15} />
+                    </button>
+                    <a href={generalWaHref} target="_blank" rel="noopener noreferrer" className="gh-btn-ghost">
+                      <MessageCircle size={15} />
+                      <span>WhatsApp Zayan</span>
+                    </a>
+                  </div>
+                </div>
+
                 <div
-                  key={assurance}
                   style={{
-                    background: "var(--gh-card)",
-                    border: "1px solid rgba(30,51,27,0.1)",
-                    borderRadius: 12,
-                    padding: "10px 13px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    fontSize: "0.78rem",
-                    fontWeight: 600,
-                    color: "var(--gh-forest)"
+                    borderRadius: 20,
+                    overflow: "hidden",
+                    border: "1px solid var(--gh-line)",
+                    background: "#FFF"
                   }}
                 >
-                  <Check size={14} color="#4B711D" style={{ flexShrink: 0 }} />
-                  <span>{assurance}</span>
+                  <img
+                    src="/images/greenhouse/room-cottage.webp"
+                    alt="Private Coffee Estate Cottage at Greenhouse Homestay Coorg"
+                    fetchPriority="high"
+                    style={{
+                      width: "100%",
+                      aspectRatio: "16 / 10",
+                      maxHeight: "34dvh",
+                      objectFit: "cover",
+                      display: "block"
+                    }}
+                  />
+                  <div
+                    style={{
+                      padding: "9px 14px",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      fontSize: "0.76rem"
+                    }}
+                  >
+                    <strong>Private Coffee Estate Cottage</strong>
+                    <span style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>₹2,940 Direct</span>
+                  </div>
                 </div>
-              ))}
-            </div>
+              </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 16 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                <span>Smooth Tarmac Access · Free Gated Parking · Pure-Veg &amp; Kodava Kitchen</span>
+                <button
+                  type="button"
+                  onClick={() => jumpToPage(1)}
+                  style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}
+                >
+                  Swipe Up to Flip Page ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= PAGE 02 / 06: 7 STAYS DECK ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[1] = el;
+            }}
+          >
+            <div className="gh-sheet gh-sheet-alt">
               <div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.73rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--gh-leaf)", fontWeight: 600 }}>
-                  17 ROOMS ACROSS 5 ACRES · CHECK-IN 1:00 PM / CHECK-OUT 11:00 AM
-                </span>
-                <h2 className="cl-h2" style={{ marginTop: 6 }}>
-                  Crafted for <em>every</em> kind of Coorg stay.
+                <div className="gh-folio-kicker">
+                  <span>PAGE 02 / 06 · ROOMS &amp; VILLA</span>
+                  <span>STAY {roomIdx + 1} OF {ROOMS.length}</span>
+                </div>
+                <h2 className="gh-page-h">
+                  Seven stays across <em>five green acres.</em>
+                </h2>
+
+                <div className="gh-pill-strip" style={{ marginTop: 10 }}>
+                  {ROOMS.map((r, i) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      className={`gh-pill-tab ${roomIdx === i ? "is-active" : ""}`}
+                      onClick={() => selectRoom(i, false)}
+                    >
+                      {r.shortTab}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Single-Screen Interactive Room Folio Card */}
+              <div
+                className="gh-split"
+                style={{
+                  background: "var(--gh-card)",
+                  border: "1px solid var(--gh-line)",
+                  borderRadius: 20,
+                  padding: "clamp(12px, 2vw, 22px)",
+                  margin: "10px 0"
+                }}
+              >
+                <div style={{ position: "relative", borderRadius: 14, overflow: "hidden" }}>
+                  <img
+                    src={activeRoom.image}
+                    alt={activeRoom.name}
+                    style={{
+                      width: "100%",
+                      aspectRatio: "16 / 10",
+                      maxHeight: "28dvh",
+                      objectFit: "cover",
+                      display: "block"
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: 10,
+                      left: 10,
+                      background: "rgba(23,34,21,0.86)",
+                      color: "#F6F3EB",
+                      fontSize: "0.68rem",
+                      fontWeight: 600,
+                      padding: "4px 10px",
+                      borderRadius: 999
+                    }}
+                  >
+                    {activeRoom.tierBadge}
+                  </span>
+                </div>
+
+                <div>
+                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 }}>
+                    <div style={{ fontSize: "clamp(1.3rem, 2.4vw, 1.7rem)", fontWeight: 700, color: "var(--gh-forest)" }}>
+                      ₹{activeRoom.directInr.toLocaleString("en-IN")}
+                      <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "var(--gh-muted)" }}> / night</span>
+                    </div>
+                    <span style={{ fontSize: "0.78rem", color: "#8B5E34", textDecoration: "line-through" }}>
+                      ₹{activeRoom.otaInr.toLocaleString("en-IN")} OTA
+                    </span>
+                  </div>
+
+                  <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-leaf)" }}>
+                    Incl. GST &amp; Breakfast · ₹{Math.round(activeRoom.directInr / activeRoom.splitBasis).toLocaleString("en-IN")}/guest (for {activeRoom.splitBasis}) · Max {activeRoom.maxGuests}
+                  </div>
+
+                  <h3 style={{ margin: "6px 0 3px", fontSize: "1.12rem" }}>{activeRoom.name}</h3>
+                  <div style={{ fontSize: "0.76rem", color: "var(--gh-muted)", fontWeight: 600 }}>{activeRoom.bed}</div>
+                  <p style={{ margin: "6px 0 10px", fontSize: "0.82rem", color: "var(--gh-muted)", lineHeight: 1.45 }}>
+                    {activeRoom.summary}
+                  </p>
+
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 12 }}>
+                    {activeRoom.perks.map((p) => (
+                      <span
+                        key={p}
+                        style={{
+                          fontSize: "0.7rem",
+                          padding: "3px 9px",
+                          borderRadius: 999,
+                          background: "var(--gh-moss)",
+                          color: "var(--gh-forest)",
+                          fontWeight: 600
+                        }}
+                      >
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <button type="button" className="gh-btn-primary" style={{ flex: 1 }} onClick={() => jumpToPage(2)}>
+                      <Calendar size={14} />
+                      <span>Calculate Direct Tariff</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="gh-btn-ghost"
+                      style={{ padding: "0 11px" }}
+                      onClick={() => selectRoom((roomIdx - 1 + ROOMS.length) % ROOMS.length)}
+                      aria-label="Previous stay"
+                    >
+                      <ChevronLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="gh-btn-ghost"
+                      style={{ padding: "0 11px" }}
+                      onClick={() => selectRoom((roomIdx + 1) % ROOMS.length)}
+                      aria-label="Next stay"
+                    >
+                      <ChevronRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                <span>Check-in 1:00 PM · Check-out 11:00 AM</span>
+                <button type="button" onClick={() => jumpToPage(2)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
+                  Next Page: Direct Tariff ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= PAGE 03 / 06: DIRECT TARIFF CALCULATOR ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[2] = el;
+            }}
+          >
+            <div className="gh-sheet">
+              <div>
+                <div className="gh-folio-kicker">
+                  <span>PAGE 03 / 06 · DIRECT ESTATE TARIFF</span>
+                  <span>SAVE 20% VS OTA</span>
+                </div>
+                <h2 className="gh-page-h">
+                  Reserve directly with <em>Host Zayan.</em>
                 </h2>
               </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }} role="group" aria-label="Filter rooms by traveller type">
-                {[
-                  { id: "all", label: "All 7 Stays" },
-                  { id: "couple", label: "Couples & Quiet Cottages" },
-                  { id: "family", label: "Families & Seniors (Up to 9)" },
-                  { id: "group", label: "Groups & 6BR Villa Buyout" }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-pressed={personaFilter === tab.id}
-                    className={`cl-tab ${personaFilter === tab.id ? "is-active" : ""}`}
-                    onClick={() => setPersonaFilter(tab.id as typeof personaFilter)}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="gh-room-grid">
-              {visibleRooms.map((room) => {
-                const isSelected = room.id === activeRoom.id;
-                const honestPerGuest = Math.round(room.directInr / room.splitBasis);
-                return (
-                  <article
-                    key={room.id}
-                    className={`gh-room-card ${isSelected ? "is-selected" : ""}`}
-                  >
-                    <div>
-                      <div style={{ position: "relative" }}>
-                        <CoorgLazyImage src={room.image} alt={room.name} aspectRatio="16 / 10" />
-                        <span
-                          style={{
-                            position: "absolute",
-                            top: 12,
-                            left: 12,
-                            background: "rgba(24, 35, 22, 0.86)",
-                            color: "#F6F4EC",
-                            fontSize: "0.69rem",
-                            fontWeight: 600,
-                            padding: "4px 10px",
-                            borderRadius: 999
-                          }}
-                        >
-                          {room.tierBadge}
-                        </span>
-                      </div>
-
-                      <div style={{ padding: "18px 18px 12px" }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                          <div className="num" style={{ fontSize: "1.22rem", fontWeight: 700, color: "var(--gh-forest)" }}>
-                            ₹{room.directInr.toLocaleString("en-IN")}
-                            <span style={{ fontSize: "0.76rem", fontWeight: 500, color: "var(--gh-muted)" }}> / night</span>
-                          </div>
-                          <span className="num" style={{ fontSize: "0.78rem", color: "#8B5E34", textDecoration: "line-through" }}>
-                            ₹{room.otaInr.toLocaleString("en-IN")} OTA
-                          </span>
-                        </div>
-
-                        <div style={{ fontSize: "0.74rem", color: "var(--gh-leaf)", fontWeight: 600, marginTop: 2 }}>
-                          Incl. GST &amp; breakfast · ₹{honestPerGuest.toLocaleString("en-IN")}/guest (for {room.splitBasis}) · Max {room.maxGuests}
-                        </div>
-
-                        <h3 style={{ margin: "10px 0 5px", fontSize: "1.08rem", color: "var(--gh-ink)" }}>
-                          {room.name}
-                        </h3>
-                        <div style={{ fontSize: "0.77rem", color: "var(--gh-muted)", fontWeight: 500 }}>
-                          {room.bed}
-                        </div>
-                        <p style={{ margin: "8px 0 0", fontSize: "0.84rem", color: "var(--gh-muted)", lineHeight: 1.52 }}>
-                          {room.summary}
-                        </p>
-
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
-                          {room.perks.map((p) => (
-                            <span
-                              key={p}
-                              style={{
-                                fontSize: "0.72rem",
-                                padding: "3px 9px",
-                                borderRadius: 999,
-                                background: "var(--gh-moss)",
-                                color: "var(--gh-forest)",
-                                fontWeight: 600
-                              }}
-                            >
-                              {p}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ padding: "12px 18px 18px" }}>
-                      <button
-                        type="button"
-                        onClick={() => handleSelectRoom(room)}
-                        className="gh-shimmer-btn"
-                        style={{ width: "100%", minHeight: 42, fontSize: "0.84rem" }}
-                      >
-                        {isSelected ? <Check size={15} /> : <Calendar size={15} />}
-                        <span>{isSelected ? "Selected in Tariff Calculator" : "Select & Check Direct Tariff"}</span>
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Magic UI Border-Beam Direct Booking & Per-Guest Calculator */}
-        <section id="direct-booking" className="cl-band">
-          <div className="pv-wrap">
-            <div className="gh-beam-card">
-              <div className="gh-beam-inner">
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 272px), 1fr))",
-                    gap: 26,
-                    alignItems: "center"
-                  }}
-                >
-                  <div>
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 6,
-                        padding: "4px 11px",
-                        borderRadius: 999,
-                        background: "var(--gh-moss)",
-                        color: "var(--gh-forest)",
-                        fontSize: "0.73rem",
-                        fontWeight: 700
-                      }}
-                    >
-                      <span>PRIVILEGED DIRECT ESTATE TARIFF · INCL. GST &amp; BREAKFAST</span>
-                    </span>
-
-                    <h2 className="cl-h2" style={{ marginTop: 10 }}>
-                      Reserve directly with <em>Host Zayan.</em>
-                    </h2>
-                    <p style={{ margin: "8px 0 16px", fontSize: "0.89rem", color: "var(--gh-muted)", lineHeight: 1.55 }}>
-                      Zero MakeMyTrip/Booking.com commission markup — pay
-                      instantly via UPI on our live Zotel calendar, or confirm
-                      on WhatsApp with flexible 72-hour date reschedule support.
-                    </p>
-
-                    <label htmlFor="gh-room-sel" style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "var(--gh-muted)", marginBottom: 6 }}>
+              <div className="gh-split" style={{ margin: "8px 0" }}>
+                <div style={{ display: "grid", gap: 11 }}>
+                  {/* FIXED 2-LINE CUSTOM STAY CATEGORY PICKER — ZERO TRUNCATION! */}
+                  <div className="gh-picker-wrap" ref={pickerRef}>
+                    <span style={{ display: "block", fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-muted)", marginBottom: 4 }}>
                       Stay Category
-                    </label>
-                    <select
-                      id="gh-room-sel"
-                      value={activeRoom.id}
-                      onChange={(e) => {
-                        const found = ROOMS.find((r) => r.id === e.target.value);
-                        if (found) {
-                          setSelectedRoomId(found.id);
-                          setGuests(found.defaultGuests);
-                        }
-                      }}
-                      style={{
-                        width: "100%",
-                        minWidth: 0,
-                        minHeight: 44,
-                        padding: "0 12px",
-                        borderRadius: 12,
-                        border: "1px solid rgba(30,51,27,0.2)",
-                        background: "#FFF",
-                        fontSize: "1rem",
-                        fontWeight: 600,
-                        color: "var(--gh-ink)"
-                      }}
+                    </span>
+                    <button
+                      type="button"
+                      className={`gh-picker-trigger ${pickerOpen ? "is-open" : ""}`}
+                      onClick={() => setPickerOpen((o) => !o)}
+                      aria-expanded={pickerOpen}
                     >
-                      {ROOMS.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.name} — ₹{r.directInr.toLocaleString("en-IN")}/night (Up to {r.maxGuests})
-                        </option>
-                      ))}
-                    </select>
-
-                    {/* Responsive Nights & Guests (Zero 390px iOS overflow) */}
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 175px), 1fr))",
-                        gap: 12,
-                        marginTop: 14
-                      }}
-                    >
-                      <div>
-                        <span style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "var(--gh-muted)", marginBottom: 6 }}>
-                          Nights (1 PM In / 11 AM Out)
-                        </span>
-                        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                          {[1, 2, 3, 4].map((n) => (
-                            <button
-                              key={n}
-                              type="button"
-                              className={`cl-tab num ${nights === n ? "is-active" : ""}`}
-                              onClick={() => setNights(n)}
-                              style={{ padding: "6px 12px" }}
-                            >
-                              {n}N
-                            </button>
-                          ))}
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: "0.92rem", fontWeight: 700, color: "var(--gh-ink)", lineHeight: 1.25 }}>
+                          {activeRoom.name}
+                        </div>
+                        <div style={{ fontSize: "0.76rem", color: "var(--gh-leaf)", fontWeight: 600, marginTop: 2 }}>
+                          ₹{activeRoom.directInr.toLocaleString("en-IN")} / night · Up to {activeRoom.maxGuests} guests
                         </div>
                       </div>
+                      <ChevronDown
+                        size={18}
+                        style={{
+                          flexShrink: 0,
+                          color: "var(--gh-forest)",
+                          transform: pickerOpen ? "rotate(180deg)" : "none",
+                          transition: "transform 0.18s ease"
+                        }}
+                      />
+                    </button>
 
-                      <div>
-                        <label htmlFor="gh-guests" style={{ display: "block", fontSize: "0.78rem", fontWeight: 600, color: "var(--gh-muted)", marginBottom: 6 }}>
-                          Total Guests (Kids &lt;6 Free · Max {activeRoom.maxGuests})
-                        </label>
-                        <input
-                          id="gh-guests"
-                          type="number"
-                          min={1}
-                          max={activeRoom.maxGuests}
-                          value={guests}
-                          onChange={(e) =>
-                            setGuests(Math.max(1, Math.min(activeRoom.maxGuests, Number(e.target.value) || 1)))
-                          }
-                          style={{
-                            width: "100%",
-                            minWidth: 0,
-                            minHeight: 40,
-                            padding: "0 12px",
-                            borderRadius: 10,
-                            border: "1px solid rgba(30,51,27,0.2)",
-                            background: "#FFF",
-                            fontWeight: 600
-                          }}
-                        />
+                    {pickerOpen && (
+                      <div className="gh-picker-menu" role="listbox">
+                        {ROOMS.map((r, i) => (
+                          <button
+                            key={r.id}
+                            type="button"
+                            className={`gh-picker-opt ${i === roomIdx ? "is-picked" : ""}`}
+                            onClick={() => selectRoom(i, false)}
+                          >
+                            <div>
+                              <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--gh-ink)" }}>
+                                {r.name}
+                              </div>
+                              <div style={{ fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                                Up to {r.maxGuests} guests · {r.shortTab}
+                              </div>
+                            </div>
+                            <strong style={{ fontSize: "0.84rem", color: "var(--gh-forest)", whiteSpace: "nowrap" }}>
+                              ₹{r.directInr.toLocaleString("en-IN")}
+                            </strong>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Nights + Guests Stepper Row */}
+                  <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 10 }}>
+                    <div>
+                      <span style={{ display: "block", fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-muted)", marginBottom: 4 }}>
+                        Nights
+                      </span>
+                      <div style={{ display: "flex", gap: 5 }}>
+                        {[1, 2, 3, 4].map((n) => (
+                          <button
+                            key={n}
+                            type="button"
+                            className={`gh-pill-tab ${nights === n ? "is-active" : ""}`}
+                            style={{ flex: 1, padding: "8px 0" }}
+                            onClick={() => setNights(n)}
+                          >
+                            {n}N
+                          </button>
+                        ))}
                       </div>
                     </div>
 
-                    {/* Responsive Name & Date (16px font = zero iOS auto-zoom + visible labels) */}
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 175px), 1fr))",
-                        gap: 12,
-                        marginTop: 12
-                      }}
-                    >
-                      <div>
-                        <label htmlFor="gh-name" style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--gh-muted)", marginBottom: 4 }}>
-                          Your Name (Optional)
-                        </label>
-                        <input
-                          id="gh-name"
-                          type="text"
-                          placeholder="e.g. Karthik"
-                          value={guestName}
-                          onChange={(e) => setGuestName(e.target.value)}
-                          style={{
-                            width: "100%",
-                            minWidth: 0,
-                            minHeight: 42,
-                            padding: "0 12px",
-                            borderRadius: 10,
-                            border: "1px solid rgba(30,51,27,0.18)",
-                            background: "#FFF",
-                            fontSize: "1rem"
-                          }}
-                        />
+                    <div>
+                      <span style={{ display: "block", fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-muted)", marginBottom: 4 }}>
+                        Guests (Max {activeRoom.maxGuests})
+                      </span>
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          background: "#FFF",
+                          border: "1px solid var(--gh-line)",
+                          borderRadius: 999,
+                          padding: "3px 6px"
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                          aria-label="Decrease guests"
+                          style={{ width: 28, height: 28, borderRadius: 999, border: "none", background: "var(--gh-moss)", cursor: "pointer", display: "grid", placeItems: "center" }}
+                        >
+                          <Minus size={13} />
+                        </button>
+                        <strong style={{ fontSize: "0.88rem" }}>{guests}</strong>
+                        <button
+                          type="button"
+                          onClick={() => setGuests((g) => Math.min(activeRoom.maxGuests, g + 1))}
+                          aria-label="Increase guests"
+                          style={{ width: 28, height: 28, borderRadius: 999, border: "none", background: "var(--gh-moss)", cursor: "pointer", display: "grid", placeItems: "center" }}
+                        >
+                          <Plus size={13} />
+                        </button>
                       </div>
-                      <div>
-                        <label htmlFor="gh-date" style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "var(--gh-muted)", marginBottom: 4 }}>
-                          Check-in Date (Optional)
-                        </label>
-                        <input
-                          id="gh-date"
-                          type="date"
-                          value={checkIn}
-                          onChange={(e) => setCheckIn(e.target.value)}
-                          style={{
-                            width: "100%",
-                            minWidth: 0,
-                            maxWidth: "100%",
-                            minHeight: 42,
-                            padding: "0 12px",
-                            borderRadius: 10,
-                            border: "1px solid rgba(30,51,27,0.18)",
-                            background: "#FFF",
-                            fontSize: "1rem"
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Family & Meal Customization Checkboxes */}
-                    <div style={{ display: "grid", gap: 8, marginTop: 14, fontSize: "0.82rem", color: "var(--gh-ink)" }}>
-                      <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-                        <input
-                          type="checkbox"
-                          checked={elderFriendly}
-                          onChange={(e) => setElderFriendly(e.target.checked)}
-                        />
-                        <span>Travelling with seniors / young kids (prefer easy ground-level access)</span>
-                      </label>
-                      <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
-                        <input
-                          type="checkbox"
-                          checked={includeMeals}
-                          onChange={(e) => setIncludeMeals(e.target.checked)}
-                        />
-                        <span>Include home-cooked Pure-Veg / Kodava Dinner &amp; BBQ menu on WhatsApp</span>
-                      </label>
                     </div>
                   </div>
 
-                  {/* Summary Card */}
-                  <div
+                  {/* Family & Meal Toggles */}
+                  <div style={{ display: "grid", gap: 6, fontSize: "0.78rem" }}>
+                    <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                      <input type="checkbox" checked={elderFriendly} onChange={(e) => setElderFriendly(e.target.checked)} />
+                      <span>Travelling with seniors / young kids (easy ground access)</span>
+                    </label>
+                    <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
+                      <input type="checkbox" checked={includeMeals} onChange={(e) => setIncludeMeals(e.target.checked)} />
+                      <span>Include Pure-Veg / Kodava Dinner &amp; BBQ menu on WhatsApp</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Summary Box */}
+                <div
+                  style={{
+                    background: "var(--gh-forest)",
+                    color: "#F6F3EB",
+                    borderRadius: 20,
+                    padding: "clamp(16px, 2.5vw, 24px)",
+                    display: "grid",
+                    gap: 12
+                  }}
+                >
+                  <div>
+                    <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.08em", color: "#A8C488" }}>
+                      INCL. GST &amp; BREAKFAST · KIDS &lt;6 FREE
+                    </div>
+                    <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(2rem, 3.6vw, 2.6rem)", lineHeight: 1.05, marginTop: 4 }}>
+                      ₹{directTotal.toLocaleString("en-IN")}
+                    </div>
+                    <div style={{ fontSize: "0.79rem", color: "#C6DDB0", marginTop: 4 }}>
+                      <strong>₹{perGuestPerNight.toLocaleString("en-IN")}/guest/night</strong> · Saves{" "}
+                      <strong>₹{totalSaved.toLocaleString("en-IN")}</strong> vs OTA (₹{otaTotal.toLocaleString("en-IN")})
+                    </div>
+                  </div>
+
+                  <div style={{ display: "grid", gap: 8 }}>
+                    <a
+                      href={calcWaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gh-btn-primary"
+                      style={{ background: "#4B711D", width: "100%" }}
+                    >
+                      <MessageCircle size={15} />
+                      <span>Reserve on WhatsApp with Zayan</span>
+                    </a>
+                    <a
+                      href={activeRoom.zotelUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        gap: 7,
+                        minHeight: 40,
+                        borderRadius: 999,
+                        border: "1px solid rgba(246,243,235,0.28)",
+                        color: "#F6F3EB",
+                        textDecoration: "none",
+                        fontSize: "0.8rem",
+                        fontWeight: 600
+                      }}
+                    >
+                      <Calendar size={14} />
+                      <span>Instant UPI on Zotel Calendar</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                <span>Free 72h date reschedule via WhatsApp</span>
+                <button type="button" onClick={() => jumpToPage(3)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
+                  Next Page: Estate Life ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= PAGE 04 / 06: ESTATE LIFE & DUBARE ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[3] = el;
+            }}
+          >
+            <div className="gh-sheet gh-sheet-alt">
+              <div>
+                <div className="gh-folio-kicker">
+                  <span>PAGE 04 / 06 · ESTATE &amp; TRAILS</span>
+                  <span>ON-SITE &amp; NEARBY</span>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 2 }}>
+                  <h2 className="gh-page-h">
+                    Estate living &amp; <em>around Dubare.</em>
+                  </h2>
+                  <div style={{ display: "flex", gap: 6 }}>
+                    <button
+                      type="button"
+                      className={`gh-pill-tab ${exploreTab === "estate" ? "is-active" : ""}`}
+                      onClick={() => setExploreTab("estate")}
+                    >
+                      6 Estate Experiences
+                    </button>
+                    <button
+                      type="button"
+                      className={`gh-pill-tab ${exploreTab === "nearby" ? "is-active" : ""}`}
+                      onClick={() => setExploreTab("nearby")}
+                    >
+                      4 Nearby Coorg Spots
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="gh-exp-grid" style={{ margin: "10px 0" }}>
+                {exploreTab === "estate"
+                  ? EXPERIENCES.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <div
+                          key={item.title}
+                          style={{
+                            background: "var(--gh-card)",
+                            border: "1px solid var(--gh-line)",
+                            borderRadius: 14,
+                            padding: "9px 11px",
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 11
+                          }}
+                        >
+                          <img
+                            src={item.img}
+                            alt={item.title}
+                            width={52}
+                            height={52}
+                            loading="lazy"
+                            style={{ width: 52, height: 52, borderRadius: 11, objectFit: "cover", flexShrink: 0 }}
+                          />
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.84rem", fontWeight: 700 }}>
+                              <Icon size={13} color="#4B711D" style={{ flexShrink: 0 }} />
+                              <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.title}</span>
+                            </div>
+                            <div style={{ fontSize: "0.74rem", color: "var(--gh-muted)", lineHeight: 1.35, marginTop: 2 }}>
+                              {item.sub}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  : NEARBY.map((place) => (
+                      <div
+                        key={place.title}
+                        style={{
+                          background: "var(--gh-card)",
+                          border: "1px solid var(--gh-line)",
+                          borderRadius: 14,
+                          padding: "11px 12px",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 12
+                        }}
+                      >
+                        <img
+                          src={place.img}
+                          alt={place.title}
+                          width={60}
+                          height={60}
+                          loading="lazy"
+                          style={{ width: 60, height: 60, borderRadius: 12, objectFit: "cover", flexShrink: 0 }}
+                        />
+                        <div style={{ minWidth: 0 }}>
+                          <div style={{ fontSize: "0.88rem", fontWeight: 700 }}>{place.title}</div>
+                          <div style={{ fontSize: "0.76rem", color: "var(--gh-muted)", lineHeight: 1.4, marginTop: 2 }}>
+                            {place.sub}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                <span>Curated on-site by Host Zayan &amp; Caretaker Mr. Nizam</span>
+                <button type="button" onClick={() => jumpToPage(4)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
+                  Next Page: Coorg Film ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= PAGE 05 / 06: MISTY COORG FILM & GUEST PRAISE ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[4] = el;
+            }}
+          >
+            <div className="gh-sheet">
+              <div>
+                <div className="gh-folio-kicker">
+                  <span>PAGE 05 / 06 · COORG ATMOSPHERE</span>
+                  <span>WALKTHROUGH &amp; REVIEWS</span>
+                </div>
+                <h2 className="gh-page-h">
+                  Misty mornings <em>before you pack.</em>
+                </h2>
+              </div>
+
+              <div className="gh-split" style={{ margin: "10px 0" }}>
+                <div
+                  style={{
+                    position: "relative",
+                    borderRadius: 18,
+                    overflow: "hidden",
+                    aspectRatio: "16 / 9",
+                    maxHeight: "34dvh",
+                    background: "#142012"
+                  }}
+                >
+                  <video
+                    ref={videoRef}
+                    src="/videos/walkthrough-pine-cottage.mp4"
+                    poster="/images/poster-pine-cottage.webp"
+                    muted={muted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                  <span
                     style={{
-                      background: "var(--gh-forest)",
-                      color: "#F6F4EC",
-                      borderRadius: 20,
-                      padding: 24,
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "space-between",
-                      gap: 18
+                      position: "absolute",
+                      top: 10,
+                      left: 10,
+                      padding: "4px 10px",
+                      borderRadius: 999,
+                      background: "rgba(20,32,18,0.8)",
+                      color: "#F6F3EB",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.64rem"
                     }}
                   >
-                    <div>
-                      <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.71rem", letterSpacing: "0.08em", color: "#A8C488" }}>
-                        ALL-INCLUSIVE DIRECT TARIFF · NO HIDDEN FEES
-                      </div>
-                      <div className="num" style={{ fontFamily: "var(--font-serif)", fontSize: "2.45rem", lineHeight: 1.05, marginTop: 8 }}>
-                        ₹{directTotal.toLocaleString("en-IN")}
-                      </div>
-                      <div className="num" style={{ fontSize: "0.84rem", color: "#C6DDB0", marginTop: 6, lineHeight: 1.5 }}>
-                        <strong>₹{perPersonPerNight.toLocaleString("en-IN")} / guest / night</strong> for {guests}{" "}
-                        {guests === 1 ? "guest" : "guests"} · Direct privilege saves{" "}
-                        <strong>₹{totalSaved.toLocaleString("en-IN")}</strong> vs OTA rate (₹{otaTotal.toLocaleString("en-IN")})
-                      </div>
+                    SAMPLE ESTATE WALKTHROUGH FILM
+                  </span>
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    style={{
+                      position: "absolute",
+                      bottom: 10,
+                      right: 10,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      minHeight: 34,
+                      padding: "0 13px",
+                      borderRadius: 999,
+                      border: "1px solid rgba(255,255,255,0.3)",
+                      background: muted ? "rgba(20,32,18,0.85)" : "#4B711D",
+                      color: "#F6F3EB",
+                      fontSize: "0.74rem",
+                      fontWeight: 600,
+                      cursor: "pointer"
+                    }}
+                  >
+                    {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                    <span>{muted ? "Tap for soothing rain sound" : "Rain sound on"}</span>
+                  </button>
+                </div>
 
-                      <div style={{ display: "grid", gap: 7, marginTop: 16, fontSize: "0.81rem", opacity: 0.92 }}>
-                        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                          <Check size={15} color="#A8C488" style={{ flexShrink: 0 }} />
-                          <span>Complimentary breakfast &amp; estate filter coffee included</span>
-                        </div>
-                        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                          <Check size={15} color="#A8C488" style={{ flexShrink: 0 }} />
-                          <span>Zero extra-person surprises up to room capacity</span>
-                        </div>
-                        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                          <Check size={15} color="#A8C488" style={{ flexShrink: 0 }} />
-                          <span>Free 72-hour date reschedule support via Zayan on WhatsApp</span>
-                        </div>
-                      </div>
+                <div style={{ display: "grid", gap: 12 }}>
+                  <div
+                    style={{
+                      background: "var(--gh-card)",
+                      border: "1px solid var(--gh-line)",
+                      borderRadius: 16,
+                      padding: 16
+                    }}
+                  >
+                    <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-leaf)" }}>
+                      ★★★★★ · {REVIEWS[reviewIdx].by}
                     </div>
+                    <p style={{ margin: "6px 0 10px", fontSize: "0.85rem", lineHeight: 1.5, color: "var(--gh-ink)" }}>
+                      &ldquo;{REVIEWS[reviewIdx].text}&rdquo;
+                    </p>
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {REVIEWS.map((r, idx) => (
+                        <button
+                          key={r.by}
+                          type="button"
+                          onClick={() => setReviewIdx(idx)}
+                          aria-label={`Read review ${idx + 1}`}
+                          style={{
+                            width: idx === reviewIdx ? 20 : 7,
+                            height: 7,
+                            borderRadius: 999,
+                            border: "none",
+                            background: idx === reviewIdx ? "var(--gh-forest)" : "rgba(28,49,25,0.2)",
+                            cursor: "pointer",
+                            padding: 0,
+                            transition: "width 0.2s ease"
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
 
-                    <div style={{ display: "grid", gap: 10 }}>
-                      <a
-                        href={calcWaHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="gh-shimmer-btn"
-                        style={{ background: "#4B711D", color: "#FFF", width: "100%" }}
+                  <div
+                    style={{
+                      padding: "11px 14px",
+                      borderRadius: 14,
+                      background: "var(--gh-moss)",
+                      fontSize: "0.77rem",
+                      color: "var(--gh-forest)",
+                      lineHeight: 1.48
+                    }}
+                  >
+                    <Film size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />
+                    <strong>Optional ~40s Greenhouse Estate Film:</strong> We can
+                    turn your real Coorg cottage, bonfire &amp; plantation
+                    visuals into a soothing signature film for this hero &amp;
+                    Instagram Reels.
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
+                <span>4.4★ Rated · 303 Verified Google Reviews</span>
+                <button type="button" onClick={() => jumpToPage(5)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
+                  Final Page: Host Desk ↓
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ================= PAGE 06 / 06: HOST DESK & FAQS ================= */}
+          <section
+            className="gh-page"
+            ref={(el) => {
+              pageRefs.current[5] = el;
+            }}
+          >
+            <div className="gh-sheet gh-sheet-alt">
+              <div>
+                <div className="gh-folio-kicker">
+                  <span>PAGE 06 / 06 · HOST DESK &amp; FAQS</span>
+                  <span>KUSHALNAGAR · 571234</span>
+                </div>
+                <h2 className="gh-page-h">
+                  Find us on <em>Dubare Road.</em>
+                </h2>
+              </div>
+
+              <div className="gh-split" style={{ margin: "8px 0" }}>
+                {/* Compact Single-Open Accordion FAQs (Zero overflow on phone!) */}
+                <div style={{ display: "grid", gap: 8 }}>
+                  {FAQS.map((f, idx) => {
+                    const isOpen = openFaq === idx;
+                    return (
+                      <div
+                        key={f.q}
+                        style={{
+                          background: "var(--gh-card)",
+                          border: "1px solid var(--gh-line)",
+                          borderRadius: 14,
+                          padding: "11px 14px"
+                        }}
                       >
-                        <MessageCircle size={16} />
-                        <span>Reserve on WhatsApp with Zayan</span>
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                          style={{
+                            width: "100%",
+                            appearance: "none",
+                            border: "none",
+                            background: "none",
+                            padding: 0,
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 8,
+                            textAlign: "left",
+                            fontSize: "0.84rem",
+                            fontWeight: 700,
+                            color: "var(--gh-ink)",
+                            cursor: "pointer"
+                          }}
+                        >
+                          <span>{f.q}</span>
+                          <ChevronDown
+                            size={16}
+                            style={{
+                              flexShrink: 0,
+                              transform: isOpen ? "rotate(180deg)" : "none",
+                              transition: "transform 0.18s ease"
+                            }}
+                          />
+                        </button>
+                        {isOpen && (
+                          <p style={{ margin: "7px 0 0", fontSize: "0.78rem", color: "var(--gh-muted)", lineHeight: 1.48 }}>
+                            {f.a}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Direct Contact Card */}
+                <div
+                  style={{
+                    background: "var(--gh-forest)",
+                    color: "#F6F3EB",
+                    borderRadius: 20,
+                    padding: "clamp(16px, 2.5vw, 24px)",
+                    display: "grid",
+                    gap: 12
+                  }}
+                >
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.72rem", color: "#A8C488", fontWeight: 700 }}>
+                      <ShieldCheck size={15} />
+                      <span>GREENHOUSE HOMESTAY COORG</span>
+                    </div>
+                    <p style={{ margin: "6px 0 0", fontSize: "0.82rem", opacity: 0.9, lineHeight: 1.5 }}>
+                      Dubare Road, near Elephant Camp, Rangasamudra, Kushalnagar,
+                      Kodagu (Coorg), Karnataka 571234
+                    </p>
+                  </div>
+
+                  <div style={{ display: "grid", gap: 8 }}>
+                    <a
+                      href={generalWaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="gh-btn-primary"
+                      style={{ background: "#4B711D", width: "100%" }}
+                    >
+                      <MessageCircle size={15} />
+                      <span>WhatsApp +91 93806 95521</span>
+                    </a>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                      <a
+                        href="tel:+919380695521"
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: 6,
+                          minHeight: 38,
+                          borderRadius: 999,
+                          border: "1px solid rgba(246,243,235,0.28)",
+                          color: "#F6F3EB",
+                          textDecoration: "none",
+                          fontSize: "0.79rem",
+                          fontWeight: 600
+                        }}
+                      >
+                        <Phone size={13} />
+                        <span>Call Zayan</span>
                       </a>
                       <a
-                        href={activeRoom.zotelUrl}
+                        href="https://maps.google.com/?cid=6915589598049962417"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
                           justifyContent: "center",
-                          gap: 8,
-                          minHeight: 44,
+                          gap: 6,
+                          minHeight: 38,
                           borderRadius: 999,
-                          border: "1px solid rgba(246,244,236,0.28)",
-                          color: "#F6F4EC",
+                          border: "1px solid rgba(246,243,235,0.28)",
+                          color: "#F6F3EB",
                           textDecoration: "none",
-                          fontSize: "0.84rem",
+                          fontSize: "0.79rem",
                           fontWeight: 600
                         }}
                       >
-                        <Calendar size={15} />
-                        <span>Instant UPI Booking on Zotel</span>
-                        <ArrowUpRight size={14} />
+                        <MapPin size={13} />
+                        <span>Google Maps</span>
                       </a>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 6 Signature Estate Experiences — Tack-Sharp 3x Retina Horizontal Media Cards */}
-        <section id="experiences" className="cl-band" style={{ background: "#EFECE1" }}>
-          <div className="pv-wrap">
-            <h2 className="cl-h2">
-              More than a room — <em>estate living.</em>
-            </h2>
-            <p style={{ marginTop: 6, color: "var(--gh-muted)", maxWidth: "42rem" }}>
-              Every stay blends slow plantation mornings with warm Kodagu
-              hospitality looked after by host Zayan and caretaker Mr. Nizam.
-            </p>
-
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-                gap: 16,
-                marginTop: 24
-              }}
-            >
-              {EXPERIENCES.map((exp) => {
-                const Icon = exp.icon;
-                return (
-                  <article
-                    key={exp.title}
-                    style={{
-                      background: "var(--gh-card)",
-                      borderRadius: 18,
-                      padding: 16,
-                      border: "1px solid rgba(30,51,27,0.1)",
-                      display: "flex",
-                      gap: 14,
-                      alignItems: "flex-start"
-                    }}
-                  >
-                    <img
-                      src={exp.img}
-                      alt={exp.title}
-                      width={82}
-                      height={82}
-                      loading="lazy"
-                      style={{
-                        width: 82,
-                        height: 82,
-                        borderRadius: 14,
-                        objectFit: "cover",
-                        flexShrink: 0,
-                        background: "#E5E9DD"
-                      }}
-                    />
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.71rem", fontWeight: 700, color: "var(--gh-leaf)" }}>
-                        <Icon size={13} style={{ flexShrink: 0 }} />
-                        <span>{exp.tag}</span>
-                      </div>
-                      <h3 style={{ margin: "4px 0 5px", fontSize: "0.98rem" }}>{exp.title}</h3>
-                      <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--gh-muted)", lineHeight: 1.48 }}>
-                        {exp.desc}
-                      </p>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Dedicated Coorg Misty Estate Film Section */}
-        <CoorgEstateFilmSection />
-
-        {/* Cleaned-Up Nearby Attractions — Crisp Retina Media Cards */}
-        <section id="nearby" className="cl-band" style={{ background: "#EFECE1" }}>
-          <div className="pv-wrap">
-            <h2 className="cl-h2">
-              Right in the heart of <em>Kushalnagar &amp; Dubare.</em>
-            </h2>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-                gap: 16,
-                marginTop: 24
-              }}
-            >
-              {NEARBY.map((place) => (
-                <article
-                  key={place.name}
-                  style={{
-                    background: "var(--gh-card)",
-                    borderRadius: 18,
-                    padding: 16,
-                    border: "1px solid rgba(30,51,27,0.1)",
-                    display: "flex",
-                    gap: 14,
-                    alignItems: "center"
-                  }}
-                >
-                  <img
-                    src={place.img}
-                    alt={place.name}
-                    width={84}
-                    height={84}
-                    loading="lazy"
-                    style={{
-                      width: 84,
-                      height: 84,
-                      borderRadius: 14,
-                      objectFit: "cover",
-                      flexShrink: 0,
-                      background: "#E5E9DD"
-                    }}
-                  />
-                  <div style={{ minWidth: 0 }}>
-                    <span className="num" style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--gh-leaf)", fontWeight: 700 }}>
-                      {place.dist}
-                    </span>
-                    <h3 style={{ margin: "3px 0 4px", fontSize: "0.96rem" }}>{place.name}</h3>
-                    <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--gh-muted)", lineHeight: 1.46 }}>
-                      {place.desc}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FAQs + Clean Direct Contact & Google Maps */}
-        <section id="faqs" className="cl-band">
-          <div className="pv-wrap">
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 28 }}>
-              <div>
-                <h2 className="cl-h2">
-                  Quick answers before <em>you arrive.</em>
-                </h2>
-                <div style={{ display: "grid", gap: 12, marginTop: 20 }}>
-                  {[
-                    {
-                      q: "What meals are included, and do you serve Pure-Veg & Kids' food?",
-                      a: "Complimentary freshly prepared breakfast and morning estate filter coffee/tea are included. Both pure-veg South Indian and homestyle Kodava non-veg lunches, dinners, and evening BBQs are cooked fresh to order (with mild kids' meals & warm milk available)."
-                    },
-                    {
-                      q: "Is the estate comfortable for elderly parents, couples, and WFH?",
-                      a: "Yes — we have smooth tarmac road access off Kushalnagar/NH-275 (sedan-friendly), doorstep gated parking, attached Western bathrooms with 24/7 hot geysers, power backup, estate-wide WiFi, and quiet hours after 10:00 PM."
-                    },
-                    {
-                      q: "What are the check-in and check-out timings?",
-                      a: "Check-in is from 1:00 PM (13:00) and check-out is by 11:00 AM."
-                    },
-                    {
-                      q: "How close are you to Dubare Elephant Camp?",
-                      a: "We are right on Dubare Road — the Cauvery river elephant bathing spot is just 1.2 km away (a 3-minute drive)."
-                    }
-                  ].map((f) => (
-                    <div
-                      key={f.q}
-                      style={{
-                        background: "var(--gh-card)",
-                        border: "1px solid rgba(30,51,27,0.1)",
-                        borderRadius: 14,
-                        padding: 16
-                      }}
-                    >
-                      <strong style={{ display: "block", fontSize: "0.92rem" }}>{f.q}</strong>
-                      <p style={{ margin: "6px 0 0", fontSize: "0.84rem", color: "var(--gh-muted)", lineHeight: 1.52 }}>
-                        {f.a}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               <div
                 style={{
-                  background: "var(--gh-card)",
-                  border: "1px solid rgba(30,51,27,0.14)",
-                  borderRadius: 22,
-                  padding: 24,
                   display: "flex",
-                  flexDirection: "column",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
-                  gap: 18
+                  alignItems: "center",
+                  gap: 8,
+                  fontSize: "0.72rem",
+                  color: "var(--gh-muted)"
                 }}
               >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--gh-leaf)", fontWeight: 700, fontSize: "0.8rem" }}>
-                    <ShieldCheck size={16} />
-                    <span>DIRECT ESTATE DESK · KUSHALNAGAR, COORG</span>
-                  </div>
-                  <h3 style={{ margin: "10px 0 8px", fontSize: "1.45rem", fontFamily: "var(--font-serif)" }}>
-                    Find us on Dubare Road
-                  </h3>
-                  <p style={{ margin: 0, fontSize: "0.89rem", color: "var(--gh-muted)", lineHeight: 1.6 }}>
-                    Greenhouse Homestay, Dubare Road, near Elephant Camp,
-                    Rangasamudra, Kushalnagar, Kodagu (Coorg), Karnataka 571234
-                  </p>
-
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 18, fontSize: "0.81rem", color: "var(--gh-ink)" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                      <Coffee size={15} color="#4B711D" />
-                      <span>Breakfast Included</span>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                      <Car size={15} color="#4B711D" />
-                      <span>Free Gated Parking</span>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                      <Wifi size={15} color="#4B711D" />
-                      <span>WFH Estate WiFi</span>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                      <Users size={15} color="#4B711D" />
-                      <span>Couples to 18 Guests</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ display: "grid", gap: 10 }}>
-                  <a
-                    href={generalWaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="gh-shimmer-btn"
-                    style={{ width: "100%" }}
+                <div style={{ display: "flex", gap: 14 }}>
+                  <Link href="/preview/greenhouse-coorg/privacy" style={{ color: "var(--gh-forest)", fontWeight: 600 }}>
+                    Privacy &amp; Guest Policy
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => jumpToPage(0)}
+                    style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 600, cursor: "pointer", padding: 0 }}
                   >
-                    <MessageCircle size={16} />
-                    <span>WhatsApp +91 93806 95521</span>
-                  </a>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                    <a
-                      href="tel:+919380695521"
-                      className="cl-btn cl-btn-ghost"
-                      style={{ justifyContent: "center", minHeight: 42, fontSize: "0.84rem" }}
-                    >
-                      <Phone size={14} />
-                      <span>Call Zayan</span>
-                    </a>
-                    <a
-                      href="https://maps.google.com/?cid=6915589598049962417"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cl-btn cl-btn-ghost"
-                      style={{ justifyContent: "center", minHeight: 42, fontSize: "0.84rem" }}
-                    >
-                      <MapPin size={14} />
-                      <span>Google Maps</span>
-                    </a>
-                  </div>
+                    ↑ Back to Page 01
+                  </button>
                 </div>
+                <a href={yashveerWaHref} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>
+                  Crafted by Yashveer · VISION Studios
+                </a>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Slim iPhone-First Sticky Bottom Direct Booking Bar */}
-      <div className="gh-mobile-bar">
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontSize: "0.7rem", color: "#A8C488", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {activeRoom.name}
-          </div>
-          <div className="num" style={{ fontSize: "0.92rem", fontWeight: 700 }}>
-            ₹{activeRoom.directInr.toLocaleString("en-IN")}/night{" "}
-            <span style={{ fontSize: "0.72rem", fontWeight: 500, opacity: 0.8 }}>· Save 20%</span>
-          </div>
+          </section>
         </div>
-        <a
-          href={calcWaHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            minHeight: 40,
-            padding: "0 16px",
-            borderRadius: 999,
-            background: "#4B711D",
-            color: "#FFF",
-            fontWeight: 700,
-            fontSize: "0.82rem",
-            textDecoration: "none",
-            flexShrink: 0
-          }}
-        >
-          <MessageCircle size={15} />
-          <span>WhatsApp Direct</span>
-        </a>
       </div>
-
-      {/* Footer */}
-      <footer
-        className="gh-footer"
-        style={{
-          background: "#182615",
-          color: "rgba(246, 244, 236, 0.8)"
-        }}
-      >
-        <div className="pv-wrap gh-footer-inner">
-          <div>
-            © 2026 Greenhouse Homestay · Dubare Road, Kushalnagar, Coorg 571234
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-            <Link href="/preview/greenhouse-coorg/privacy" style={{ color: "#F6F4EC", textDecoration: "underline" }}>
-              Privacy &amp; Guest Policy
-            </Link>
-            <a
-              href={yashveerWaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#A8C488", textDecoration: "underline" }}
-            >
-              Bespoke Coorg Edition by Yashveer · VISION Studios
-            </a>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
