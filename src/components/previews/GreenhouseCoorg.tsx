@@ -610,6 +610,10 @@ export function GreenhouseCoorg() {
           scroll-behavior: smooth;
           -webkit-overflow-scrolling: touch;
           overscroll-behavior-y: contain;
+          scrollbar-width: none;
+        }
+        .gh-deck::-webkit-scrollbar {
+          display: none;
         }
         .gh-page {
           width: 100%;
@@ -924,7 +928,17 @@ export function GreenhouseCoorg() {
               style={{ objectFit: "contain", flexShrink: 0 }}
             />
             <div style={{ textAlign: "left", minWidth: 0 }}>
-              <div style={{ fontSize: "0.88rem", fontWeight: 700, color: "var(--gh-forest)", whiteSpace: "nowrap" }}>
+              <div
+                style={{
+                  fontSize: "clamp(0.76rem, 2.4vw, 0.88rem)",
+                  fontWeight: 700,
+                  color: "var(--gh-forest)",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  maxWidth: "36vw"
+                }}
+              >
                 Greenhouse Homestay
               </div>
               <div className="gh-hide-sm" style={{ fontSize: "0.67rem", color: "var(--gh-muted)" }}>
