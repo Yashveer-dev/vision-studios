@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/preview/greenhouse-coorg/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/preview/adis-home`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/preview/adis-home/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/woodpecker-estate`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/preview/woodpecker-estate/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/refund-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 }
