@@ -590,7 +590,7 @@ export function GreenhouseCoorg() {
           border-color: #6B9A31;
         }
 
-        /* 4. Butter-Smooth 120fps Pure Native CSS Sticky Page-Flip Deck (ZERO JS on scroll!) */
+        /* 4. Butter-Smooth 120fps Bidirectional Scroll-Snap Deck (Both Down & Up Work Effortlessly!) */
         .gh-deck {
           width: 100%;
           height: 100dvh;
@@ -605,15 +605,14 @@ export function GreenhouseCoorg() {
           display: none;
         }
         .gh-page {
-          position: sticky;
-          top: 0;
+          position: relative;
           width: 100%;
           height: 100dvh;
           scroll-snap-align: start;
-          scroll-snap-stop: always;
           padding: 60px clamp(8px, 2.2vw, 24px) 10px;
           box-sizing: border-box;
           display: flex;
+          flex-shrink: 0;
         }
         .gh-sheet {
           width: 100%;
@@ -887,20 +886,20 @@ export function GreenhouseCoorg() {
             <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
               <span className="gh-island-dot" />
               <span style={{ fontSize: "0.78rem", fontWeight: 700, whiteSpace: "nowrap" }}>
-                Greenhouse
+                Greenhouse Coorg
               </span>
-              <span style={{ opacity: 0.35 }}>|</span>
+              <span style={{ opacity: 0.32 }}>|</span>
               <span
                 style={{
                   fontFamily: "var(--font-mono)",
-                  fontSize: "0.7rem",
+                  fontSize: "0.68rem",
                   color: "#A8C488",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
                   textOverflow: "ellipsis"
                 }}
               >
-                {activeChapter.num} · {activeChapter.title}
+                20% Direct Off
               </span>
             </div>
 
