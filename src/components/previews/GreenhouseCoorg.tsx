@@ -647,16 +647,23 @@ export function GreenhouseCoorg() {
           background: #EFECE2;
         }
 
-        /* Chapter Header (Strictly ONE Heading Per Page!) */
+        /* Chapter Header (Strictly ONE Heading Per Page + Clean 2-Line Kicker!) */
         .gh-folio-kicker {
           display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 8px;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2px;
           font-family: var(--font-mono, monospace);
-          font-size: 0.68rem;
           text-transform: uppercase;
           letter-spacing: 0.09em;
+        }
+        .gh-kicker-num {
+          font-size: 0.63rem;
+          color: var(--gh-muted);
+          font-weight: 600;
+        }
+        .gh-kicker-label {
+          font-size: 0.7rem;
           color: var(--gh-leaf);
           font-weight: 700;
         }
@@ -814,6 +821,8 @@ export function GreenhouseCoorg() {
         @media (max-width: 820px) {
           .gh-split {
             grid-template-columns: minmax(0, 1fr);
+            align-items: start;
+            flex: 0 0 auto;
             gap: 12px;
           }
           .gh-exp-grid {
@@ -997,8 +1006,8 @@ export function GreenhouseCoorg() {
           >
             <div className="gh-sheet">
               <div className="gh-folio-kicker">
-                <span>PAGE 01 / 06 · THE SANCTUARY</span>
-                <span>DUBARE ROAD · COORG</span>
+                <span className="gh-kicker-num">PAGE 01 / 06</span>
+                <span className="gh-kicker-label">THE SANCTUARY</span>
               </div>
 
               <div className="gh-split">
@@ -1064,13 +1073,12 @@ export function GreenhouseCoorg() {
                   }}
                 >
                   <img
-                    src="/images/greenhouse/room-cottage.webp"
-                    alt="Private Coffee Estate Cottage at Greenhouse Homestay Coorg"
+                    src="/images/greenhouse/estate-view.webp"
+                    alt="Misty 5-acre Greenhouse Homestay Coorg villa and garden lawn"
                     fetchPriority="high"
                     style={{
                       width: "100%",
-                      aspectRatio: "16 / 10",
-                      maxHeight: "34dvh",
+                      height: "clamp(165px, 24dvh, 250px)",
                       objectFit: "cover",
                       display: "block"
                     }}
@@ -1084,8 +1092,8 @@ export function GreenhouseCoorg() {
                       fontSize: "0.76rem"
                     }}
                   >
-                    <strong>Private Coffee Estate Cottage</strong>
-                    <span style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>₹2,940 Direct</span>
+                    <strong>5-Acre Estate &amp; Bonfire Lawn</strong>
+                    <span style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>20% Off Direct</span>
                   </div>
                 </div>
               </div>
@@ -1113,8 +1121,8 @@ export function GreenhouseCoorg() {
             <div className="gh-sheet gh-sheet-alt">
               <div>
                 <div className="gh-folio-kicker">
-                  <span>PAGE 02 / 06 · ROOMS &amp; VILLA</span>
-                  <span>STAY {roomIdx + 1} OF {ROOMS.length}</span>
+                  <span className="gh-kicker-num">PAGE 02 / 06</span>
+                  <span className="gh-kicker-label">ROOMS &amp; VILLA</span>
                 </div>
                 <h2 className="gh-page-h">
                   Seven stays across <em>five green acres.</em>
@@ -1145,14 +1153,13 @@ export function GreenhouseCoorg() {
                   margin: "10px 0"
                 }}
               >
-                <div style={{ position: "relative", borderRadius: 14, overflow: "hidden" }}>
+                <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", height: "clamp(165px, 24dvh, 245px)" }}>
                   <img
                     src={activeRoom.image}
                     alt={activeRoom.name}
                     style={{
                       width: "100%",
-                      aspectRatio: "16 / 10",
-                      maxHeight: "28dvh",
+                      height: "100%",
                       objectFit: "cover",
                       display: "block"
                     }}
@@ -1259,8 +1266,8 @@ export function GreenhouseCoorg() {
             <div className="gh-sheet">
               <div>
                 <div className="gh-folio-kicker">
-                  <span>PAGE 03 / 06 · DIRECT ESTATE TARIFF</span>
-                  <span>SAVE 20% VS OTA</span>
+                  <span className="gh-kicker-num">PAGE 03 / 06</span>
+                  <span className="gh-kicker-label">DIRECT ESTATE TARIFF</span>
                 </div>
                 <h2 className="gh-page-h">
                   Reserve directly with <em>Host Zayan.</em>
@@ -1475,8 +1482,8 @@ export function GreenhouseCoorg() {
             <div className="gh-sheet gh-sheet-alt">
               <div>
                 <div className="gh-folio-kicker">
-                  <span>PAGE 04 / 06 · ESTATE &amp; TRAILS</span>
-                  <span>ON-SITE &amp; NEARBY</span>
+                  <span className="gh-kicker-num">PAGE 04 / 06</span>
+                  <span className="gh-kicker-label">ESTATE &amp; TRAILS</span>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 2 }}>
                   <h2 className="gh-page-h">
@@ -1588,8 +1595,8 @@ export function GreenhouseCoorg() {
             <div className="gh-sheet">
               <div>
                 <div className="gh-folio-kicker">
-                  <span>PAGE 05 / 06 · COORG ATMOSPHERE</span>
-                  <span>WALKTHROUGH &amp; REVIEWS</span>
+                  <span className="gh-kicker-num">PAGE 05 / 06</span>
+                  <span className="gh-kicker-label">COORG ATMOSPHERE</span>
                 </div>
                 <h2 className="gh-page-h">
                   Misty mornings <em>before you pack.</em>
@@ -1733,8 +1740,8 @@ export function GreenhouseCoorg() {
             <div className="gh-sheet gh-sheet-alt">
               <div>
                 <div className="gh-folio-kicker">
-                  <span>PAGE 06 / 06 · HOST DESK &amp; FAQS</span>
-                  <span>KUSHALNAGAR · 571234</span>
+                  <span className="gh-kicker-num">PAGE 06 / 06</span>
+                  <span className="gh-kicker-label">HOST DESK &amp; FAQS</span>
                 </div>
                 <h2 className="gh-page-h">
                   Find us on <em>Dubare Road.</em>
