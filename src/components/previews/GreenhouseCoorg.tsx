@@ -26,6 +26,7 @@ import {
 
 interface RoomCategory {
   id: string;
+  num: string;
   shortTab: string;
   tag: string;
   name: string;
@@ -40,6 +41,7 @@ interface RoomCategory {
 const ROOMS: RoomCategory[] = [
   {
     id: "estate-cottage",
+    num: "01",
     shortTab: "Forest Cottage",
     tag: "Signature Couple Sanctuary",
     name: "Private Coffee Estate Cottage",
@@ -52,7 +54,8 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "balcony-king",
-    shortTab: "Balcony King",
+    num: "02",
+    shortTab: "Balcony Suite",
     tag: "Plantation & Sunset View",
     name: "Plantation Balcony Suite",
     spec: "King Bed · Elevated Balcony · Up to 3 Guests",
@@ -64,6 +67,7 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "deluxe-queen",
+    num: "03",
     shortTab: "Estate Queen",
     tag: "Intimate Retreat",
     name: "Deluxe Estate Room",
@@ -76,6 +80,7 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "family-3bhk",
+    num: "04",
     shortTab: "3BHK Residence",
     tag: "Private Three-Bedroom Home",
     name: "3BHK Family Residence",
@@ -88,6 +93,7 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "family-5",
+    num: "05",
     shortTab: "Family Suite",
     tag: "Spacious Family Wing",
     name: "Five-Guest Family Suite",
@@ -100,6 +106,7 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "cottage-6",
+    num: "06",
     shortTab: "Garden Cottage",
     tag: "Group & Lawn Pavilion",
     name: "Six-Sharing Estate Cottage",
@@ -112,6 +119,7 @@ const ROOMS: RoomCategory[] = [
   },
   {
     id: "entire-villa",
+    num: "07",
     shortTab: "Entire Villa",
     tag: "Private Estate Buyout",
     name: "The Six-Bedroom Estate Villa",
@@ -119,7 +127,7 @@ const ROOMS: RoomCategory[] = [
     maxGuests: 18,
     defaultGuests: 14,
     directInr: 47200,
-    image: "/images/greenhouse/room-villa.webp",
+    image: "/images/greenhouse/estate-view.webp",
     zotelUrl: "https://www.zotel.ai/hotels/greenhouse-homestay"
   }
 ];
@@ -177,7 +185,7 @@ const NEARBY = [
   {
     title: "Kushalnagar & Bylakuppe",
     sub: "9 km · Smooth highway access",
-    img: "/images/greenhouse/estate-view.webp"
+    img: "/images/greenhouse/gallery-banner.webp"
   },
   {
     title: "Harangi & Madikeri",
@@ -204,24 +212,36 @@ const FAQS = [
 const REVIEWS = [
   {
     by: "Sharmishtha",
-    text: "Cozy cottages, soulful food, and an unforgettable bonfire evening Steps from the coffee trees — Zayan looked after every detail."
+    role: "Estate Group Guest",
+    short: "Soulful food & an unforgettable bonfire steps from the coffee trees.",
+    text: "Cozy cottages, soulful food, and an unforgettable bonfire evening steps from the coffee trees — Zayan looked after every detail."
   },
   {
     by: "Kiran",
+    role: "Family Holiday",
+    short: "The quietest stay of our Coorg trip — felt effortlessly like home.",
     text: "The quietest stay of our Coorg trip. Warm hospitality from Zayan and the team — felt effortlessly like home."
   },
   {
     by: "Pratik",
+    role: "Family Stay",
+    short: "Peaceful sanctuary beside Dubare — Mr. Nizam cared for every need.",
     text: "Peaceful sanctuary right beside Dubare. Caretaker Mr. Nizam made our family feel genuinely cared for."
+  },
+  {
+    by: "Shekar",
+    role: "Couple Retreat",
+    short: "Planned for one night and extended another day for the hospitality.",
+    text: "Spotless cottages and 24-hour warmth near Dubare Camp — we planned one night and extended another day."
   }
 ];
 
 const CHAPTERS = [
   { num: "01", title: "Sanctuary" },
   { num: "02", title: "Residences" },
-  { num: "03", title: "Reserve" },
-  { num: "04", title: "Estate" },
-  { num: "05", title: "Film" },
+  { num: "03", title: "Guest Voices" },
+  { num: "04", title: "Reserve" },
+  { num: "05", title: "Estate" },
   { num: "06", title: "Concierge" }
 ];
 
@@ -241,6 +261,7 @@ export function GreenhouseCoorg() {
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
+  const tabBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const islandRef = useRef<HTMLDivElement | null>(null);
@@ -254,6 +275,14 @@ export function GreenhouseCoorg() {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
+  }, []);
+
+  // Gentle auto-rotate guest reviews so Page 01 & Page 03 feel alive
+  useEffect(() => {
+    const iv = window.setInterval(() => {
+      setReviewIdx((i) => (i + 1) % REVIEWS.length);
+    }, 4400);
+    return () => window.clearInterval(iv);
   }, []);
 
   useEffect(() => {
@@ -279,7 +308,7 @@ export function GreenhouseCoorg() {
             setActivePage(idx);
             const v = videoRef.current;
             if (v) {
-              if (idx === 4) {
+              if (idx === 2) {
                 v.play().catch(() => {});
               } else {
                 v.pause();
@@ -306,12 +335,17 @@ export function GreenhouseCoorg() {
     }
   };
 
-  const selectRoom = (idx: number, goToTariff = false) => {
+  const selectRoom = (idx: number, goToReserve = false) => {
     const rm = ROOMS[idx] ?? ROOMS[0];
     setRoomIdx(idx);
     setGuests(rm.defaultGuests);
     setPickerOpen(false);
-    if (goToTariff) jumpToPage(2);
+    // Smoothly center the selected residence tab in the luxury rail!
+    const btn = tabBtnRefs.current[idx];
+    if (btn) {
+      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+    if (goToReserve) jumpToPage(3);
   };
 
   const toggleSound = () => {
@@ -362,6 +396,7 @@ export function GreenhouseCoorg() {
           --gh-forest: #192B17;
           --gh-deep: #111D10;
           --gh-leaf: #3E5E1E;
+          --gh-gold: #D9B471;
           --gh-moss: #EAEFE5;
           --gh-paper: #F7F5EE;
           --gh-card: #FCFBF8;
@@ -427,7 +462,7 @@ export function GreenhouseCoorg() {
         .gh-progress-bar {
           height: 100%;
           width: 100%;
-          background: #D9B471;
+          background: var(--gh-gold);
           transform-origin: left center;
           animation: ghFillProgress 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -507,7 +542,7 @@ export function GreenhouseCoorg() {
           width: 6px;
           height: 6px;
           border-radius: 999px;
-          background: #D9B471;
+          background: var(--gh-gold);
           flex-shrink: 0;
         }
         .gh-island-drawer {
@@ -564,7 +599,7 @@ export function GreenhouseCoorg() {
           background: var(--gh-paper);
           border: 1px solid rgba(25, 43, 23, 0.12);
           border-radius: 26px;
-          padding: clamp(18px, 3vh, 36px) clamp(18px, 3.6vw, 44px);
+          padding: clamp(16px, 2.8vh, 34px) clamp(16px, 3.6vw, 44px);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -575,7 +610,6 @@ export function GreenhouseCoorg() {
           background: #F0EDE4;
         }
 
-        /* Clean 2-Line Kicker + Whisper-Quiet Serif Heading */
         .gh-folio-kicker {
           display: flex;
           flex-direction: column;
@@ -598,10 +632,10 @@ export function GreenhouseCoorg() {
         .gh-page-h {
           font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
           font-weight: 400;
-          font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+          font-size: clamp(1.85rem, 4vw, 3.05rem);
           line-height: 1.04;
           letter-spacing: -0.02em;
-          margin: 6px 0 0;
+          margin: 5px 0 0;
           color: var(--gh-ink);
         }
         .gh-page-h em {
@@ -626,6 +660,10 @@ export function GreenhouseCoorg() {
           border: none;
           cursor: pointer;
           white-space: nowrap;
+          transition: transform 0.18s ease, background-color 0.2s ease;
+        }
+        .gh-btn-primary:active {
+          transform: scale(0.97);
         }
         .gh-btn-ghost {
           display: inline-flex;
@@ -633,7 +671,7 @@ export function GreenhouseCoorg() {
           justify-content: center;
           gap: 7px;
           min-height: 44px;
-          padding: 0 20px;
+          padding: 0 18px;
           border-radius: 999px;
           background: transparent;
           color: var(--gh-ink);
@@ -643,7 +681,103 @@ export function GreenhouseCoorg() {
           text-decoration: none;
           cursor: pointer;
           white-space: nowrap;
+          transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
+        .gh-btn-ghost:hover {
+          background: rgba(25, 43, 23, 0.05);
+          border-color: var(--gh-forest);
+        }
+        .gh-btn-ghost:active {
+          transform: scale(0.94);
+        }
+
+        /* Tactile Recessed Luxury Residence Rail + Smooth Transitions */
+        .gh-lux-rail {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          margin-top: 10px;
+          padding: 4px;
+          border-radius: 999px;
+          background: rgba(25, 43, 23, 0.06);
+          border: 1px solid rgba(25, 43, 23, 0.08);
+        }
+        .gh-lux-rail::-webkit-scrollbar { display: none; }
+
+        .gh-lux-tab {
+          appearance: none;
+          border: 1px solid transparent;
+          background: transparent;
+          color: var(--gh-muted);
+          padding: 7px 14px;
+          border-radius: 999px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          transition:
+            background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+            color 0.25s ease,
+            transform 0.2s ease,
+            box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gh-lux-tab:hover {
+          color: var(--gh-ink);
+        }
+        .gh-lux-tab:active {
+          transform: scale(0.95);
+        }
+        .gh-lux-tab.is-active {
+          background: var(--gh-forest);
+          color: #F7F5EE;
+          border-color: rgba(217, 180, 113, 0.35);
+          box-shadow: 0 6px 16px rgba(25, 43, 23, 0.2);
+        }
+        .gh-lux-tab-num {
+          font-family: var(--font-mono, monospace);
+          font-size: 0.64rem;
+          opacity: 0.55;
+        }
+        .gh-lux-tab.is-active .gh-lux-tab-num {
+          color: var(--gh-gold);
+          opacity: 1;
+        }
+
+        /* Leica Slide Crossfade & Scale-Settle on Residence Switch */
+        .gh-room-stage {
+          animation: ghSlideSettle 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gh-room-photo {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          animation: ghPhotoZoom 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes ghSlideSettle {
+          from { opacity: 0.35; transform: translate3d(0, 6px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        @keyframes ghPhotoZoom {
+          from { transform: scale(1.045); }
+          to { transform: scale(1); }
+        }
+
+        /* Guest Quote Fade */
+        .gh-quote-fade {
+          animation: ghQuoteIn 0.38s ease;
+        }
+        @keyframes ghQuoteIn {
+          from { opacity: 0.25; transform: translate3d(0, 4px, 0); }
+          to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
         .gh-pill-tab {
           appearance: none;
           border: 1px solid var(--gh-line);
@@ -656,20 +790,14 @@ export function GreenhouseCoorg() {
           cursor: pointer;
           white-space: nowrap;
           flex-shrink: 0;
+          transition: background-color 0.22s ease, color 0.22s ease, transform 0.16s ease;
         }
+        .gh-pill-tab:active { transform: scale(0.95); }
         .gh-pill-tab.is-active {
           background: var(--gh-forest);
           border-color: var(--gh-forest);
           color: #F7F5EE;
         }
-        .gh-pill-strip {
-          display: flex;
-          gap: 6px;
-          overflow-x: auto;
-          scrollbar-width: none;
-          margin-top: 12px;
-        }
-        .gh-pill-strip::-webkit-scrollbar { display: none; }
 
         .gh-picker-wrap {
           position: relative;
@@ -723,8 +851,8 @@ export function GreenhouseCoorg() {
 
         .gh-split {
           display: grid;
-          grid-template-columns: 0.92fr 1.08fr;
-          gap: clamp(18px, 3.2vw, 40px);
+          grid-template-columns: 0.95fr 1.05fr;
+          gap: clamp(16px, 3vw, 38px);
           align-items: center;
         }
         .gh-exp-grid {
@@ -736,7 +864,7 @@ export function GreenhouseCoorg() {
           .gh-split {
             grid-template-columns: minmax(0, 1fr);
             align-items: start;
-            gap: 14px;
+            gap: 12px;
           }
           .gh-exp-grid {
             grid-template-columns: minmax(0, 1fr);
@@ -746,6 +874,7 @@ export function GreenhouseCoorg() {
         @media (prefers-reduced-motion: reduce) {
           .gh-loader { display: none; }
           .gh-unfold-stage.is-folded { clip-path: none; transform: none; }
+          .gh-room-stage, .gh-room-photo, .gh-quote-fade { animation: none; }
         }
       `}</style>
 
@@ -827,7 +956,7 @@ export function GreenhouseCoorg() {
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
-                  jumpToPage(2);
+                  jumpToPage(3);
                 }}
                 style={{
                   appearance: "none",
@@ -939,7 +1068,7 @@ export function GreenhouseCoorg() {
         }`}
       >
         <div className="gh-deck">
-          {/* ================= PAGE 01 / 06: THE SANCTUARY ================= */}
+          {/* ================= PAGE 01 / 06: THE SANCTUARY + FRONT-PAGE GUEST VOICE ================= */}
           <section
             className="gh-page"
             data-idx={0}
@@ -953,7 +1082,7 @@ export function GreenhouseCoorg() {
                   <span className="gh-kicker-num">01 / 06</span>
                   <span className="gh-kicker-label">DUBARE ROAD · COORG</span>
                 </div>
-                <h1 className="gh-page-h" style={{ fontSize: "clamp(2.15rem, 5vw, 3.8rem)", marginTop: 8 }}>
+                <h1 className="gh-page-h" style={{ fontSize: "clamp(2.05rem, 4.8vw, 3.65rem)", marginTop: 6 }}>
                   Five acres of <em>coffee-estate</em> calm.
                 </h1>
               </div>
@@ -967,19 +1096,59 @@ export function GreenhouseCoorg() {
                 }}
               >
                 <img
-                  src="/images/greenhouse/estate-view.webp"
-                  alt="Greenhouse Homestay Coorg — Five-Acre Coffee Estate"
+                  src="/images/greenhouse/gallery-banner.webp"
+                  alt="Greenhouse Homestay Coorg — Canopy Tree & Estate Cottage"
                   fetchPriority="high"
                   style={{
                     width: "100%",
-                    height: "clamp(230px, 42svh, 390px)",
+                    height: "clamp(195px, 34svh, 340px)",
                     objectFit: "cover",
                     display: "block"
                   }}
                 />
+
+                {/* Visible Guest Review Bar Right on Page 01! */}
+                <button
+                  type="button"
+                  onClick={() => jumpToPage(2)}
+                  style={{
+                    width: "100%",
+                    appearance: "none",
+                    border: "none",
+                    borderTop: "1px solid var(--gh-line)",
+                    background: "var(--gh-card)",
+                    padding: "11px 16px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 10,
+                    textAlign: "left",
+                    cursor: "pointer"
+                  }}
+                >
+                  <div key={REVIEWS[reviewIdx].by} className="gh-quote-fade" style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--gh-leaf)" }}>
+                      ★★★★★ · 303 GOOGLE REVIEWS · {REVIEWS[reviewIdx].by.toUpperCase()}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: "0.98rem",
+                        color: "var(--gh-ink)",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        marginTop: 1
+                      }}
+                    >
+                      &ldquo;{REVIEWS[reviewIdx].short}&rdquo;
+                    </div>
+                  </div>
+                  <ChevronRight size={15} style={{ flexShrink: 0, color: "var(--gh-muted)" }} />
+                </button>
               </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                 <div style={{ display: "flex", gap: 8 }}>
                   <button type="button" className="gh-btn-primary" onClick={() => jumpToPage(1)}>
                     <span>View Residences</span>
@@ -989,14 +1158,11 @@ export function GreenhouseCoorg() {
                     <span>Concierge</span>
                   </a>
                 </div>
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.08em", color: "var(--gh-muted)" }}>
-                  1.2 KM FROM DUBARE · 4.4★
-                </span>
               </div>
             </div>
           </section>
 
-          {/* ================= PAGE 02 / 06: RESIDENCES ================= */}
+          {/* ================= PAGE 02 / 06: RESIDENCES (TACTILE LUXURY RAIL + TRANSITIONS) ================= */}
           <section
             className="gh-page"
             data-idx={1}
@@ -1014,22 +1180,31 @@ export function GreenhouseCoorg() {
                   Seven stays across <em>the plantation.</em>
                 </h2>
 
-                <div className="gh-pill-strip">
+                {/* Tactile Segmented Capsule Rail with Auto-Center & Gold Numerals */}
+                <div className="gh-lux-rail" role="tablist" aria-label="Choose residence">
                   {ROOMS.map((r, i) => (
                     <button
                       key={r.id}
+                      ref={(el) => {
+                        tabBtnRefs.current[i] = el;
+                      }}
                       type="button"
-                      className={`gh-pill-tab ${roomIdx === i ? "is-active" : ""}`}
+                      role="tab"
+                      aria-selected={roomIdx === i}
+                      className={`gh-lux-tab ${roomIdx === i ? "is-active" : ""}`}
                       onClick={() => selectRoom(i, false)}
                     >
-                      {r.shortTab}
+                      <span className="gh-lux-tab-num">{r.num}</span>
+                      <span>{r.shortTab}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
+              {/* Animated Leica-Slide Stage on Room Change */}
               <div
-                className="gh-split"
+                key={activeRoom.id}
+                className="gh-split gh-room-stage"
                 style={{
                   background: "var(--gh-card)",
                   border: "1px solid var(--gh-line)",
@@ -1037,16 +1212,11 @@ export function GreenhouseCoorg() {
                   padding: "clamp(14px, 2.2vw, 24px)"
                 }}
               >
-                <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", height: "clamp(200px, 31svh, 300px)" }}>
+                <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", height: "clamp(195px, 30svh, 295px)" }}>
                   <img
                     src={activeRoom.image}
                     alt={activeRoom.name}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block"
-                    }}
+                    className="gh-room-photo"
                   />
                   <span
                     style={{
@@ -1085,13 +1255,13 @@ export function GreenhouseCoorg() {
                   </div>
 
                   <div style={{ display: "flex", gap: 8 }}>
-                    <button type="button" className="gh-btn-primary" style={{ flex: 1 }} onClick={() => jumpToPage(2)}>
+                    <button type="button" className="gh-btn-primary" style={{ flex: 1 }} onClick={() => jumpToPage(3)}>
                       <span>Reserve Residence</span>
                     </button>
                     <button
                       type="button"
                       className="gh-btn-ghost"
-                      style={{ padding: "0 12px" }}
+                      style={{ width: 44, padding: 0 }}
                       onClick={() => selectRoom((roomIdx - 1 + ROOMS.length) % ROOMS.length)}
                       aria-label="Previous residence"
                     >
@@ -1100,7 +1270,7 @@ export function GreenhouseCoorg() {
                     <button
                       type="button"
                       className="gh-btn-ghost"
-                      style={{ padding: "0 12px" }}
+                      style={{ width: 44, padding: 0 }}
                       onClick={() => selectRoom((roomIdx + 1) % ROOMS.length)}
                       aria-label="Next residence"
                     >
@@ -1114,7 +1284,7 @@ export function GreenhouseCoorg() {
             </div>
           </section>
 
-          {/* ================= PAGE 03 / 06: DIRECT RESERVATION ================= */}
+          {/* ================= PAGE 03 / 06: GUEST VOICES & COORG FILM (BROUGHT UP!) ================= */}
           <section
             className="gh-page"
             data-idx={2}
@@ -1126,6 +1296,142 @@ export function GreenhouseCoorg() {
               <div>
                 <div className="gh-folio-kicker">
                   <span className="gh-kicker-num">03 / 06</span>
+                  <span className="gh-kicker-label">GUEST VOICES · 4.4★ (303 REVIEWS)</span>
+                </div>
+                <h2 className="gh-page-h">
+                  Loved by <em>300+ Coorg guests.</em>
+                </h2>
+              </div>
+
+              <div className="gh-split">
+                {/* Prominent Editorial Guest Review Stage */}
+                <div
+                  style={{
+                    background: "var(--gh-card)",
+                    border: "1px solid var(--gh-line)",
+                    borderRadius: 22,
+                    padding: "clamp(18px, 2.8vw, 28px)",
+                    display: "grid",
+                    gap: 14
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                    <span style={{ color: "#B6842D", fontSize: "0.86rem", letterSpacing: "0.08em" }}>
+                      ★★★★★
+                    </span>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", color: "var(--gh-muted)" }}>
+                      VERIFIED GOOGLE REVIEW
+                    </span>
+                  </div>
+
+                  <p
+                    key={REVIEWS[reviewIdx].by}
+                    className="gh-quote-fade"
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(1.22rem, 2.1vw, 1.58rem)",
+                      lineHeight: 1.32,
+                      margin: 0,
+                      color: "var(--gh-ink)"
+                    }}
+                  >
+                    &ldquo;{REVIEWS[reviewIdx].text}&rdquo;
+                  </p>
+
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: 4 }}>
+                    <div style={{ fontSize: "0.76rem", fontWeight: 600, color: "var(--gh-forest)" }}>
+                      {REVIEWS[reviewIdx].by}{" "}
+                      <span style={{ fontWeight: 400, color: "var(--gh-muted)" }}>
+                        · {REVIEWS[reviewIdx].role}
+                      </span>
+                    </div>
+
+                    <div style={{ display: "flex", gap: 6 }}>
+                      {REVIEWS.map((r, idx) => (
+                        <button
+                          key={r.by}
+                          type="button"
+                          onClick={() => setReviewIdx(idx)}
+                          aria-label={`Read review by ${r.by}`}
+                          style={{
+                            width: idx === reviewIdx ? 22 : 8,
+                            height: 8,
+                            borderRadius: 999,
+                            border: "none",
+                            background: idx === reviewIdx ? "var(--gh-forest)" : "rgba(25,43,23,0.18)",
+                            cursor: "pointer",
+                            padding: 0,
+                            transition: "width 0.25s ease, background-color 0.25s ease"
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Misty Coorg Walkthrough Film */}
+                <div
+                  style={{
+                    position: "relative",
+                    borderRadius: 20,
+                    overflow: "hidden",
+                    height: "clamp(185px, 28svh, 295px)",
+                    background: "#142012"
+                  }}
+                >
+                  <video
+                    ref={videoRef}
+                    src="/videos/walkthrough-pine-cottage.mp4"
+                    poster="/images/poster-pine-cottage.webp"
+                    muted={muted}
+                    loop
+                    playsInline
+                    preload="metadata"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                  />
+                  <button
+                    type="button"
+                    onClick={toggleSound}
+                    style={{
+                      position: "absolute",
+                      bottom: 12,
+                      right: 12,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      minHeight: 36,
+                      padding: "0 14px",
+                      borderRadius: 999,
+                      border: "1px solid rgba(255,255,255,0.28)",
+                      background: muted ? "rgba(17,29,16,0.82)" : "#3E5E1E",
+                      color: "#F7F5EE",
+                      fontSize: "0.74rem",
+                      fontWeight: 500,
+                      cursor: "pointer"
+                    }}
+                  >
+                    {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                    <span>{muted ? "Ambient Sound" : "Playing"}</span>
+                  </button>
+                </div>
+              </div>
+
+              <div />
+            </div>
+          </section>
+
+          {/* ================= PAGE 04 / 06: DIRECT RESERVATION ================= */}
+          <section
+            className="gh-page"
+            data-idx={3}
+            ref={(el) => {
+              pageRefs.current[3] = el;
+            }}
+          >
+            <div className="gh-sheet gh-sheet-alt">
+              <div>
+                <div className="gh-folio-kicker">
+                  <span className="gh-kicker-num">04 / 06</span>
                   <span className="gh-kicker-label">PRIVATE RESERVATION</span>
                 </div>
                 <h2 className="gh-page-h">
@@ -1158,7 +1464,8 @@ export function GreenhouseCoorg() {
                         style={{
                           flexShrink: 0,
                           color: "var(--gh-forest)",
-                          transform: pickerOpen ? "rotate(180deg)" : "none"
+                          transform: pickerOpen ? "rotate(180deg)" : "none",
+                          transition: "transform 0.2s ease"
                         }}
                       />
                     </button>
@@ -1309,18 +1616,18 @@ export function GreenhouseCoorg() {
             </div>
           </section>
 
-          {/* ================= PAGE 04 / 06: ESTATE & TRAILS ================= */}
+          {/* ================= PAGE 05 / 06: ESTATE & TRAILS ================= */}
           <section
             className="gh-page"
-            data-idx={3}
+            data-idx={4}
             ref={(el) => {
-              pageRefs.current[3] = el;
+              pageRefs.current[4] = el;
             }}
           >
-            <div className="gh-sheet gh-sheet-alt">
+            <div className="gh-sheet">
               <div>
                 <div className="gh-folio-kicker">
-                  <span className="gh-kicker-num">04 / 06</span>
+                  <span className="gh-kicker-num">05 / 06</span>
                   <span className="gh-kicker-label">EXPERIENCES</span>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 10, marginTop: 4 }}>
@@ -1418,121 +1725,6 @@ export function GreenhouseCoorg() {
             </div>
           </section>
 
-          {/* ================= PAGE 05 / 06: COORG FILM & GUEST VOICES ================= */}
-          <section
-            className="gh-page"
-            data-idx={4}
-            ref={(el) => {
-              pageRefs.current[4] = el;
-            }}
-          >
-            <div className="gh-sheet">
-              <div>
-                <div className="gh-folio-kicker">
-                  <span className="gh-kicker-num">05 / 06</span>
-                  <span className="gh-kicker-label">ATMOSPHERE</span>
-                </div>
-                <h2 className="gh-page-h">
-                  Misty mornings <em>in Kodagu.</em>
-                </h2>
-              </div>
-
-              <div className="gh-split">
-                <div
-                  style={{
-                    position: "relative",
-                    borderRadius: 20,
-                    overflow: "hidden",
-                    height: "clamp(210px, 34svh, 330px)",
-                    background: "#142012"
-                  }}
-                >
-                  <video
-                    ref={videoRef}
-                    src="/videos/walkthrough-pine-cottage.mp4"
-                    poster="/images/poster-pine-cottage.webp"
-                    muted={muted}
-                    loop
-                    playsInline
-                    preload="metadata"
-                    style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-                  />
-                  <button
-                    type="button"
-                    onClick={toggleSound}
-                    style={{
-                      position: "absolute",
-                      bottom: 12,
-                      right: 12,
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      minHeight: 36,
-                      padding: "0 14px",
-                      borderRadius: 999,
-                      border: "1px solid rgba(255,255,255,0.28)",
-                      background: muted ? "rgba(17,29,16,0.82)" : "#3E5E1E",
-                      color: "#F7F5EE",
-                      fontSize: "0.74rem",
-                      fontWeight: 500,
-                      cursor: "pointer"
-                    }}
-                  >
-                    {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-                    <span>{muted ? "Sound On" : "Playing"}</span>
-                  </button>
-                </div>
-
-                <div
-                  style={{
-                    background: "var(--gh-card)",
-                    border: "1px solid var(--gh-line)",
-                    borderRadius: 20,
-                    padding: "clamp(18px, 2.8vw, 28px)"
-                  }}
-                >
-                  <p
-                    style={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: "clamp(1.25rem, 2.1vw, 1.6rem)",
-                      lineHeight: 1.32,
-                      margin: "0 0 14px",
-                      color: "var(--gh-ink)"
-                    }}
-                  >
-                    &ldquo;{REVIEWS[reviewIdx].text}&rdquo;
-                  </p>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", letterSpacing: "0.08em", color: "var(--gh-muted)" }}>
-                      — {REVIEWS[reviewIdx].by.toUpperCase()}
-                    </span>
-                    <div style={{ display: "flex", gap: 6 }}>
-                      {REVIEWS.map((r, idx) => (
-                        <button
-                          key={r.by}
-                          type="button"
-                          onClick={() => setReviewIdx(idx)}
-                          aria-label={`Guest note ${idx + 1}`}
-                          style={{
-                            width: idx === reviewIdx ? 20 : 7,
-                            height: 7,
-                            borderRadius: 999,
-                            border: "none",
-                            background: idx === reviewIdx ? "var(--gh-forest)" : "rgba(25,43,23,0.2)",
-                            cursor: "pointer",
-                            padding: 0
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div />
-            </div>
-          </section>
-
           {/* ================= PAGE 06 / 06: CONCIERGE ================= */}
           <section
             className="gh-page"
@@ -1591,7 +1783,8 @@ export function GreenhouseCoorg() {
                             size={15}
                             style={{
                               flexShrink: 0,
-                              transform: isOpen ? "rotate(180deg)" : "none"
+                              transform: isOpen ? "rotate(180deg)" : "none",
+                              transition: "transform 0.2s ease"
                             }}
                           />
                         </button>
