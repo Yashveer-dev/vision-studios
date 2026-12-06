@@ -7,7 +7,6 @@ import {
   ArrowUpRight,
   Award,
   Calendar,
-  Check,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -24,7 +23,8 @@ import {
   Trees,
   Utensils,
   Volume2,
-  VolumeX
+  VolumeX,
+  X
 } from "lucide-react";
 
 interface RoomCategory {
@@ -258,21 +258,20 @@ const REVIEWS = [
   }
 ];
 
-const PAGE_LABELS = [
-  "Sanctuary",
-  "7 Stays",
-  "Direct Tariff",
-  "Estate & Dubare",
-  "Coorg Film",
-  "Host Desk"
+const CHAPTERS = [
+  { num: "01", title: "Sanctuary" },
+  { num: "02", title: "7 Stays" },
+  { num: "03", title: "Direct Tariff" },
+  { num: "04", title: "Estate & Dubare" },
+  { num: "05", title: "Coorg Film" },
+  { num: "06", title: "Host Desk" }
 ];
 
 export function GreenhouseCoorg() {
-  // Loading screen -> Center-card unfold state
   const [stage, setStage] = useState<"loading" | "unfolding" | "open">("loading");
   const [activePage, setActivePage] = useState<number>(0);
+  const [islandOpen, setIslandOpen] = useState<boolean>(false);
 
-  // Room & Booking state
   const [roomIdx, setRoomIdx] = useState<number>(0);
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [nights, setNights] = useState<number>(2);
@@ -280,7 +279,6 @@ export function GreenhouseCoorg() {
   const [elderFriendly, setElderFriendly] = useState<boolean>(false);
   const [includeMeals, setIncludeMeals] = useState<boolean>(false);
 
-  // Page 4 & 5 & 6 interactive sub-states (keeps every page strictly 1-screen!)
   const [exploreTab, setExploreTab] = useState<"estate" | "nearby">("estate");
   const [muted, setMuted] = useState<boolean>(true);
   const [reviewIdx, setReviewIdx] = useState<number>(0);
@@ -290,115 +288,74 @@ export function GreenhouseCoorg() {
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pickerRef = useRef<HTMLDivElement | null>(null);
+  const islandRef = useRef<HTMLDivElement | null>(null);
 
   const activeRoom = ROOMS[roomIdx] ?? ROOMS[0];
+  const activeChapter = CHAPTERS[activePage] ?? CHAPTERS[0];
 
-  // Stage 1 -> Stage 2 (Center-Card Unfold) -> Stage 3 (Interactive Deck)
+  // Loading -> Center-Card Unfold -> Pure Unclipped Native 120fps Mode
   useEffect(() => {
-    const t1 = window.setTimeout(() => setStage("unfolding"), 1050);
-    const t2 = window.setTimeout(() => setStage("open"), 1800);
+    const t1 = window.setTimeout(() => setStage("unfolding"), 900);
+    const t2 = window.setTimeout(() => setStage("open"), 1550);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
     };
   }, []);
 
-  // Close custom StayPicker on outside click
+  // Outside click closes StayPicker & Dynamic Island
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
-      if (pickerRef.current && !pickerRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      if (pickerRef.current && !pickerRef.current.contains(target)) {
         setPickerOpen(false);
+      }
+      if (islandRef.current && !islandRef.current.contains(target)) {
+        setIslandOpen(false);
       }
     };
     document.addEventListener("mousedown", onDocClick);
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  // Gentle auto-cycle reviews on Page 5
-  useEffect(() => {
-    const iv = window.setInterval(() => {
-      setReviewIdx((i) => (i + 1) % REVIEWS.length);
-    }, 4500);
-    return () => window.clearInterval(iv);
-  }, []);
-
-  // 120fps GPU Page-Flip Scroll Engine
+  // ZERO-LAG Page Detection via IntersectionObserver (Zero JS running during scroll frames!)
   useEffect(() => {
     const deck = deckRef.current;
     if (!deck) return;
 
-    let raf = 0;
-    const updatePages = () => {
-      raf = 0;
-      const vh = deck.clientHeight || window.innerHeight || 1;
-      const scrollTop = deck.scrollTop;
-      const currentIdx = Math.min(
-        PAGE_LABELS.length - 1,
-        Math.max(0, Math.round(scrollTop / vh))
-      );
-      setActivePage((prev) => (prev === currentIdx ? prev : currentIdx));
-
-      // Pause/play film only when Page 5 (index 4) is active
-      const v = videoRef.current;
-      if (v) {
-        if (currentIdx === 4) {
-          v.play().catch(() => {});
-        } else {
-          v.pause();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+            const idx = Number((entry.target as HTMLElement).dataset.idx || "0");
+            setActivePage(idx);
+            const v = videoRef.current;
+            if (v) {
+              if (idx === 4) {
+                v.play().catch(() => {});
+              } else {
+                v.pause();
+              }
+            }
+          }
         }
-      }
+      },
+      { root: deck, threshold: [0.55] }
+    );
 
-      pageRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const progress = (scrollTop - idx * vh) / vh; // 0 = centered, >0 = scrolled past (departing upward), <0 = incoming below
-        const inner = el.firstElementChild as HTMLElement | null;
-        if (!inner) return;
+    pageRefs.current.forEach((el) => {
+      if (el) io.observe(el);
+    });
 
-        if (progress > 0.005 && progress < 1.1) {
-          // Page being flipped over as next page rises
-          const p = Math.min(1, progress);
-          const scale = 1 - p * 0.065;
-          const rotX = p * 8;
-          const fade = 1 - p * 0.38;
-          inner.style.transformOrigin = "center top";
-          inner.style.transform = `perspective(1300px) translate3d(0, ${p * 26}px, 0) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
-          inner.style.opacity = fade.toFixed(3);
-        } else if (progress < -0.005 && progress > -1.1) {
-          // Incoming page flipping into place from below
-          const p = Math.min(1, Math.abs(progress));
-          const rotX = -p * 5;
-          const scale = 1 - p * 0.025;
-          inner.style.transformOrigin = "center bottom";
-          inner.style.transform = `perspective(1300px) scale(${scale.toFixed(3)}) rotateX(${rotX.toFixed(2)}deg)`;
-          inner.style.opacity = "1";
-        } else {
-          inner.style.transform = "none";
-          inner.style.opacity = "1";
-        }
-      });
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(updatePages);
-    };
-
-    updatePages();
-    deck.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      deck.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
+    return () => io.disconnect();
   }, []);
 
   const jumpToPage = (idx: number) => {
-    const deck = deckRef.current;
-    if (!deck) return;
-    deck.scrollTo({
-      top: idx * deck.clientHeight,
-      behavior: "smooth"
-    });
+    setIslandOpen(false);
+    const target = pageRefs.current[idx];
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   const selectRoom = (idx: number, goToTariff = false) => {
@@ -448,7 +405,7 @@ export function GreenhouseCoorg() {
   const yashveerWaHref =
     "https://wa.me/917398201362?text=" +
     encodeURIComponent(
-      "Hi Yashveer, just opened the Greenhouse Homestay Coorg page-flip preview — let's discuss launching it live!"
+      "Hi Yashveer, just opened the Greenhouse Homestay Coorg preview — let's discuss launching it live!"
     );
 
   return (
@@ -465,7 +422,7 @@ export function GreenhouseCoorg() {
           --gh-muted: #52604E;
           --gh-line: rgba(28, 49, 25, 0.13);
           position: relative;
-          width: 100vw;
+          width: 100%;
           height: 100dvh;
           overflow: hidden;
           background: var(--gh-deep);
@@ -473,49 +430,45 @@ export function GreenhouseCoorg() {
           font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
         }
 
-        /* 1. Bespoke Full-Screen Coorg Coracle & Tree-Over-Cottage Loading Screen */
+        /* 1. Bespoke Full-Screen Coorg Coracle Loading Screen (Unmounts cleanly after 1.5s -> 0 GPU cost!) */
         .gh-loader {
           position: fixed;
           inset: 0;
           z-index: 200;
-          background: radial-gradient(circle at 50% 38%, #213B1D 0%, #122010 75%);
+          background: #142412;
           color: #F6F3EB;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
           padding: 24px;
-          transition: opacity 0.42s ease, visibility 0.42s ease;
+          transition: opacity 0.36s ease;
         }
         .gh-loader.is-done {
           opacity: 0;
-          visibility: hidden;
           pointer-events: none;
         }
         .gh-loader-card {
-          width: min(320px, 86vw);
-          padding: 28px 24px 24px;
-          border-radius: 26px;
-          background: rgba(246, 243, 235, 0.06);
-          border: 1px solid rgba(168, 196, 136, 0.26);
-          backdrop-filter: blur(12px);
+          width: min(310px, 86vw);
+          padding: 26px 22px 22px;
+          border-radius: 24px;
+          background: #1B3018;
+          border: 1px solid rgba(168, 196, 136, 0.25);
           text-align: center;
-          box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
         }
         .gh-boat-anim {
-          animation: ghCoracleGlide 1.5s ease-in-out infinite alternate;
-          transform-origin: center;
+          animation: ghCoracleGlide 1.2s ease-in-out infinite alternate;
         }
         .gh-steam-anim {
-          animation: ghSteamFloat 1.2s ease-in-out infinite alternate;
+          animation: ghSteamFloat 1.1s ease-in-out infinite alternate;
         }
         @keyframes ghCoracleGlide {
-          0% { transform: translateX(-5px) translateY(-1px) rotate(-1.5deg); }
-          100% { transform: translateX(5px) translateY(2px) rotate(1.5deg); }
+          0% { transform: translate3d(-4px, -1px, 0) rotate(-1deg); }
+          100% { transform: translate3d(4px, 2px, 0) rotate(1deg); }
         }
         @keyframes ghSteamFloat {
-          0% { opacity: 0.35; transform: translateY(2px); }
-          100% { opacity: 0.95; transform: translateY(-4px); }
+          0% { opacity: 0.35; transform: translate3d(0, 2px, 0); }
+          100% { opacity: 0.95; transform: translate3d(0, -3px, 0); }
         }
         .gh-progress-track {
           width: 100%;
@@ -523,91 +476,127 @@ export function GreenhouseCoorg() {
           border-radius: 999px;
           background: rgba(246, 243, 235, 0.14);
           overflow: hidden;
-          margin-top: 18px;
+          margin-top: 16px;
         }
         .gh-progress-bar {
           height: 100%;
           width: 100%;
           background: linear-gradient(90deg, #8FB369, #E5C17B);
           transform-origin: left center;
-          animation: ghFillProgress 1.02s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: ghFillProgress 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes ghFillProgress {
           from { transform: scaleX(0.08); }
           to { transform: scaleX(1); }
         }
 
-        /* 2. Center-Card Unfold Opening Stage (Opens outward from middle like an invitation card!) */
+        /* 2. Center-Card Unfold Stage — Removes clip-path & transform completely once open = ZERO scroll lag! */
         .gh-unfold-stage {
           width: 100%;
           height: 100dvh;
-          will-change: clip-path, transform;
-          transition:
-            clip-path 0.76s cubic-bezier(0.22, 1, 0.36, 1),
-            transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .gh-unfold-stage.is-folded {
-          clip-path: inset(30% 34% 30% 34% round 28px);
-          transform: scale(0.92);
+          clip-path: inset(28% 32% 28% 32% round 26px);
+          transform: scale(0.94);
         }
         @media (max-width: 640px) {
           .gh-unfold-stage.is-folded {
-            clip-path: inset(26% 14% 26% 14% round 26px);
-            transform: scale(0.92);
+            clip-path: inset(24% 12% 24% 12% round 24px);
+            transform: scale(0.94);
           }
         }
-        .gh-unfold-stage.is-unfolding,
-        .gh-unfold-stage.is-open {
+        .gh-unfold-stage.is-unfolding {
           clip-path: inset(0% 0% 0% 0% round 0px);
           transform: scale(1);
+          transition:
+            clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gh-unfold-stage.is-open {
+          clip-path: none;
+          transform: none;
         }
 
-        /* Fixed Compact Folio Top Bar (52px) */
-        .gh-topbar {
+        /* 3. Floating Apple-Style Dynamic Island (Centered Top) */
+        .gh-island-shell {
           position: fixed;
-          top: 0;
+          top: 10px;
           left: 0;
           right: 0;
-          height: 54px;
-          z-index: 80;
-          background: rgba(246, 243, 235, 0.92);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid var(--gh-line);
+          z-index: 120;
+          display: flex;
+          justify-content: center;
+          padding: 0 12px;
+          pointer-events: none;
+        }
+        .gh-island {
+          pointer-events: auto;
+          background: rgba(19, 34, 17, 0.96);
+          color: #F6F3EB;
+          border: 1px solid rgba(168, 196, 136, 0.24);
+          box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+          border-radius: 26px;
+          width: fit-content;
+          min-width: min(334px, calc(100vw - 24px));
+          max-width: min(440px, calc(100vw - 24px));
+          overflow: hidden;
+          transition: border-radius 0.22s ease;
+        }
+        .gh-island-bar {
+          min-height: 42px;
+          padding: 5px 8px 5px 14px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 0 clamp(12px, 3vw, 28px);
           gap: 10px;
+          cursor: pointer;
+          user-select: none;
         }
-        .gh-dots {
+        .gh-island-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 999px;
+          background: #77B243;
+          flex-shrink: 0;
+        }
+        .gh-island-drawer {
+          padding: 10px 12px 12px;
+          border-top: 1px solid rgba(246, 243, 235, 0.1);
+          display: grid;
+          gap: 8px;
+        }
+        .gh-island-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 6px;
+        }
+        .gh-island-jump {
+          appearance: none;
+          border: 1px solid rgba(246, 243, 235, 0.12);
+          background: rgba(246, 243, 235, 0.05);
+          color: #F6F3EB;
+          border-radius: 12px;
+          padding: 8px 10px;
+          text-align: left;
+          font-size: 0.76rem;
+          font-weight: 600;
+          cursor: pointer;
           display: flex;
           align-items: center;
-          gap: 5px;
+          gap: 7px;
         }
-        .gh-dot-btn {
-          appearance: none;
-          border: none;
-          background: rgba(28, 49, 25, 0.16);
-          height: 7px;
-          width: 7px;
-          padding: 0;
-          border-radius: 999px;
-          cursor: pointer;
-          transition: width 0.22s ease, background-color 0.22s ease;
-        }
-        .gh-dot-btn.is-active {
-          width: 22px;
-          background: var(--gh-forest);
+        .gh-island-jump.is-current {
+          background: #4B711D;
+          border-color: #6B9A31;
         }
 
-        /* 3. Smooth 100dvh Scroll-Snap Page-Flip Deck */
+        /* 4. Butter-Smooth 120fps Pure Native CSS Sticky Page-Flip Deck (ZERO JS on scroll!) */
         .gh-deck {
           width: 100%;
           height: 100dvh;
           overflow-y: auto;
           overflow-x: hidden;
           scroll-snap-type: y mandatory;
-          scroll-behavior: smooth;
           -webkit-overflow-scrolling: touch;
           overscroll-behavior-y: contain;
           scrollbar-width: none;
@@ -616,38 +605,38 @@ export function GreenhouseCoorg() {
           display: none;
         }
         .gh-page {
+          position: sticky;
+          top: 0;
           width: 100%;
           height: 100dvh;
           scroll-snap-align: start;
           scroll-snap-stop: always;
-          position: relative;
-          display: flex;
-          padding: 60px clamp(10px, 2.5vw, 26px) 10px;
+          padding: 60px clamp(8px, 2.2vw, 24px) 10px;
           box-sizing: border-box;
+          display: flex;
         }
         .gh-sheet {
           width: 100%;
-          max-width: 1120px;
+          max-width: 1100px;
           height: 100%;
           margin: 0 auto;
           background: var(--gh-paper);
-          border: 1px solid rgba(28, 49, 25, 0.12);
+          border: 1px solid rgba(28, 49, 25, 0.15);
           border-radius: 24px;
-          box-shadow: 0 -14px 36px rgba(10, 18, 9, 0.22), 0 12px 30px rgba(10, 18, 9, 0.14);
-          padding: clamp(14px, 2.4vh, 28px) clamp(14px, 3vw, 36px);
+          box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+          padding: clamp(14px, 2.5vh, 28px) clamp(15px, 3vw, 36px);
           display: flex;
           flex-direction: column;
-          justify-content: space-between;
-          overflow-y: auto;
-          overflow-x: hidden;
+          justify-content: center;
+          gap: clamp(10px, 1.8vh, 18px);
+          overflow: hidden;
           box-sizing: border-box;
-          will-change: transform, opacity;
         }
         .gh-sheet-alt {
           background: #EFECE2;
         }
 
-        /* Chapter Header (Strictly ONE Heading Per Page + Clean 2-Line Kicker!) */
+        /* Clean 2-Line Left Kicker + Single Heading */
         .gh-folio-kicker {
           display: flex;
           flex-direction: column;
@@ -658,12 +647,12 @@ export function GreenhouseCoorg() {
           letter-spacing: 0.09em;
         }
         .gh-kicker-num {
-          font-size: 0.63rem;
+          font-size: 0.62rem;
           color: var(--gh-muted);
           font-weight: 600;
         }
         .gh-kicker-label {
-          font-size: 0.7rem;
+          font-size: 0.69rem;
           color: var(--gh-leaf);
           font-weight: 700;
         }
@@ -673,7 +662,7 @@ export function GreenhouseCoorg() {
           font-size: clamp(1.65rem, 3.6vw, 2.65rem);
           line-height: 1.06;
           letter-spacing: -0.015em;
-          margin: 4px 0 0;
+          margin: 3px 0 0;
           color: var(--gh-ink);
         }
         .gh-page-h em {
@@ -683,8 +672,6 @@ export function GreenhouseCoorg() {
 
         /* Buttons & Pills */
         .gh-btn-primary {
-          position: relative;
-          overflow: hidden;
           display: inline-flex;
           align-items: center;
           justify-content: center;
@@ -725,7 +712,7 @@ export function GreenhouseCoorg() {
           color: var(--gh-ink);
           padding: 6px 12px;
           border-radius: 999px;
-          font-size: 0.76rem;
+          font-size: 0.75rem;
           font-weight: 600;
           cursor: pointer;
           white-space: nowrap;
@@ -763,25 +750,21 @@ export function GreenhouseCoorg() {
           gap: 10px;
           text-align: left;
           cursor: pointer;
-          transition: border-color 0.16s ease, box-shadow 0.16s ease;
         }
-        .gh-picker-trigger:focus-visible,
         .gh-picker-trigger.is-open {
-          outline: none;
           border-color: var(--gh-forest);
-          box-shadow: 0 0 0 3px rgba(75, 113, 29, 0.15);
         }
         .gh-picker-menu {
           position: absolute;
           top: calc(100% + 6px);
           left: 0;
           right: 0;
-          z-index: 60;
+          z-index: 70;
           background: #FFFFFF;
           border: 1px solid rgba(28, 49, 25, 0.18);
           border-radius: 16px;
-          box-shadow: 0 18px 40px rgba(15, 26, 14, 0.18);
-          max-height: 240px;
+          box-shadow: 0 14px 32px rgba(15, 26, 14, 0.18);
+          max-height: 230px;
           overflow-y: auto;
           padding: 6px;
         }
@@ -799,19 +782,15 @@ export function GreenhouseCoorg() {
           text-align: left;
           cursor: pointer;
         }
-        .gh-picker-opt:hover,
         .gh-picker-opt.is-picked {
           background: var(--gh-moss);
         }
 
-        /* Responsive Two-Column Desktop -> Compact Single-Screen Mobile Grids */
         .gh-split {
           display: grid;
           grid-template-columns: 1.05fr 0.95fr;
           gap: clamp(14px, 2.6vw, 30px);
           align-items: center;
-          flex: 1;
-          min-height: 0;
         }
         .gh-exp-grid {
           display: grid;
@@ -822,15 +801,11 @@ export function GreenhouseCoorg() {
           .gh-split {
             grid-template-columns: minmax(0, 1fr);
             align-items: start;
-            flex: 0 0 auto;
-            gap: 12px;
+            gap: 11px;
           }
           .gh-exp-grid {
             grid-template-columns: minmax(0, 1fr);
             gap: 8px;
-          }
-          .gh-hide-sm {
-            display: none !important;
           }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -839,70 +814,203 @@ export function GreenhouseCoorg() {
         }
       `}</style>
 
-      {/* STAGE 1: Creative Full-Screen Coorg Coracle & Tree-House Loading Screen */}
-      <div className={`gh-loader ${stage !== "loading" ? "is-done" : ""}`} aria-hidden="true">
-        <div className="gh-loader-card">
-          <svg width="108" height="86" viewBox="0 0 128 100" fill="none" style={{ margin: "0 auto" }}>
-            {/* Rising Coorg morning coffee mist */}
-            <path
-              className="gh-steam-anim"
-              d="M48 22c0-5 6-6 6-11M64 19c0-5 6-6 6-11M80 22c0-5 6-6 6-11"
-              stroke="#A8C488"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            {/* Tree canopy & pitched cottage roof from Greenhouse Homestay's real logo */}
-            <circle cx="52" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
-            <circle cx="64" cy="24" r="6" fill="#8FB369" opacity="0.9" />
-            <circle cx="76" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
-            <path
-              d="M42 44L64 28L86 44"
-              stroke="#F6F3EB"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <rect x="58" y="39" width="12" height="10" rx="1.5" stroke="#D9B471" strokeWidth="1.8" />
-            {/* Traditional Dubare round coracle boat gliding on the Cauvery */}
-            <g className="gh-boat-anim">
+      {/* STAGE 1: Creative Coorg Coracle Loading Screen (Unmounted completely once open = 0 memory/GPU!) */}
+      {stage !== "open" && (
+        <div className={`gh-loader ${stage !== "loading" ? "is-done" : ""}`} aria-hidden="true">
+          <div className="gh-loader-card">
+            <svg width="104" height="82" viewBox="0 0 128 100" fill="none" style={{ margin: "0 auto" }}>
               <path
-                d="M28 58C34 75 94 75 100 58H28Z"
-                fill="#4B711D"
-                stroke="#F6F3EB"
+                className="gh-steam-anim"
+                d="M48 22c0-5 6-6 6-11M64 19c0-5 6-6 6-11M80 22c0-5 6-6 6-11"
+                stroke="#A8C488"
                 strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <circle cx="52" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
+              <circle cx="64" cy="24" r="6" fill="#8FB369" opacity="0.9" />
+              <circle cx="76" cy="28" r="5" fill="#6F9A3D" opacity="0.85" />
+              <path
+                d="M42 44L64 28L86 44"
+                stroke="#F6F3EB"
+                strokeWidth="3"
+                strokeLinecap="round"
                 strokeLinejoin="round"
               />
+              <rect x="58" y="39" width="12" height="10" rx="1.5" stroke="#D9B471" strokeWidth="1.8" />
+              <g className="gh-boat-anim">
+                <path
+                  d="M28 58C34 75 94 75 100 58H28Z"
+                  fill="#4B711D"
+                  stroke="#F6F3EB"
+                  strokeWidth="2.4"
+                  strokeLinejoin="round"
+                />
+                <path d="M78 46L95 73" stroke="#E5C17B" strokeWidth="2.6" strokeLinecap="round" />
+              </g>
               <path
-                d="M40 63L52 70M58 63L70 71M76 63L86 69"
-                stroke="#F6F3EB"
-                strokeWidth="1.5"
+                d="M14 81C28 76 42 85 56 81C70 76 84 85 98 81"
+                stroke="#8FB369"
+                strokeWidth="2.2"
                 strokeLinecap="round"
-                opacity="0.6"
               />
-              <path d="M78 46L95 73" stroke="#E5C17B" strokeWidth="2.6" strokeLinecap="round" />
-            </g>
-            {/* Cauvery river ripples */}
-            <path
-              d="M14 81C28 76 42 85 56 81C70 76 84 85 98 81C106 78 112 81 116 82"
-              stroke="#8FB369"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
+            </svg>
 
-          <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.5rem", marginTop: 8 }}>
-            Greenhouse Homestay
+            <div style={{ fontFamily: "var(--font-serif)", fontSize: "1.45rem", marginTop: 8 }}>
+              Greenhouse Homestay
+            </div>
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", letterSpacing: "0.1em", color: "#A8C488", marginTop: 4 }}>
+              DUBARE ROAD · 5-ACRE COFFEE ESTATE
+            </div>
+            <div className="gh-progress-track">
+              <div className="gh-progress-bar" />
+            </div>
           </div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.1em", color: "#A8C488", marginTop: 4 }}>
-            CROSSING TO 5 ACRES OF COFFEE CALM · COORG
+        </div>
+      )}
+
+      {/* STAGE 2: Floating Apple-Style Dynamic Island */}
+      <div className="gh-island-shell">
+        <div className="gh-island" ref={islandRef}>
+          <div
+            className="gh-island-bar"
+            role="button"
+            tabIndex={0}
+            aria-expanded={islandOpen}
+            onClick={() => setIslandOpen((o) => !o)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setIslandOpen((o) => !o);
+              }
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+              <span className="gh-island-dot" />
+              <span style={{ fontSize: "0.78rem", fontWeight: 700, whiteSpace: "nowrap" }}>
+                Greenhouse
+              </span>
+              <span style={{ opacity: 0.35 }}>|</span>
+              <span
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.7rem",
+                  color: "#A8C488",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis"
+                }}
+              >
+                {activeChapter.num} · {activeChapter.title}
+              </span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  jumpToPage(2);
+                }}
+                style={{
+                  appearance: "none",
+                  border: "none",
+                  borderRadius: 999,
+                  background: "#4B711D",
+                  color: "#FFF",
+                  padding: "5px 11px",
+                  fontSize: "0.72rem",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  whiteSpace: "nowrap"
+                }}
+              >
+                ₹{activeRoom.directInr.toLocaleString("en-IN")}
+              </button>
+              {islandOpen ? (
+                <X size={14} style={{ opacity: 0.75, marginRight: 4 }} />
+              ) : (
+                <ChevronDown size={14} style={{ opacity: 0.75, marginRight: 4 }} />
+              )}
+            </div>
           </div>
-          <div className="gh-progress-track">
-            <div className="gh-progress-bar" />
-          </div>
+
+          {islandOpen && (
+            <div className="gh-island-drawer">
+              <div className="gh-island-grid">
+                {CHAPTERS.map((ch, idx) => (
+                  <button
+                    key={ch.num}
+                    type="button"
+                    className={`gh-island-jump ${activePage === idx ? "is-current" : ""}`}
+                    onClick={() => jumpToPage(idx)}
+                  >
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", opacity: 0.75 }}>
+                      {ch.num}
+                    </span>
+                    <span>{ch.title}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div style={{ display: "flex", gap: 6, paddingTop: 4 }}>
+                <a
+                  href={generalWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    flex: 1,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 6,
+                    minHeight: 36,
+                    borderRadius: 999,
+                    background: "#4B711D",
+                    color: "#FFF",
+                    fontSize: "0.76rem",
+                    fontWeight: 700,
+                    textDecoration: "none"
+                  }}
+                >
+                  <MessageCircle size={13} />
+                  <span>WhatsApp Zayan</span>
+                </a>
+                <a
+                  href={yashveerWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    flex: 1,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 5,
+                    minHeight: 36,
+                    borderRadius: 999,
+                    border: "1px solid rgba(246,243,235,0.22)",
+                    color: "#F6F3EB",
+                    fontSize: "0.74rem",
+                    fontWeight: 600,
+                    textDecoration: "none"
+                  }}
+                >
+                  <span>Go Live · Yashveer</span>
+                  <ArrowUpRight size={12} />
+                </a>
+              </div>
+
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", opacity: 0.72, padding: "2px 4px 0" }}>
+                <Link href="/preview/greenhouse-coorg/privacy" style={{ color: "#F6F3EB" }}>
+                  Privacy &amp; Guest Policy
+                </Link>
+                <span>Dubare Rd · Coorg</span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* STAGE 2: Center-Card Unfold Stage + 6-Page 100dvh Folio Deck */}
+      {/* STAGE 3: Center-Card Unfold + 120fps Pure Sticky Page-Flip Deck */}
       <div
         className={`gh-unfold-stage ${
           stage === "loading"
@@ -912,94 +1020,12 @@ export function GreenhouseCoorg() {
             : "is-open"
         }`}
       >
-        {/* Fixed Compact Top Folio Bar */}
-        <header className="gh-topbar">
-          <button
-            type="button"
-            onClick={() => jumpToPage(0)}
-            style={{
-              appearance: "none",
-              border: "none",
-              background: "transparent",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              padding: 0,
-              cursor: "pointer",
-              minWidth: 0
-            }}
-          >
-            <img
-              src="/images/greenhouse/logo.webp"
-              alt="Greenhouse Homestay Coorg"
-              width={42}
-              height={30}
-              style={{ objectFit: "contain", flexShrink: 0 }}
-            />
-            <div style={{ textAlign: "left", minWidth: 0 }}>
-              <div
-                style={{
-                  fontSize: "clamp(0.76rem, 2.4vw, 0.88rem)",
-                  fontWeight: 700,
-                  color: "var(--gh-forest)",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  maxWidth: "36vw"
-                }}
-              >
-                Greenhouse Homestay
-              </div>
-              <div className="gh-hide-sm" style={{ fontSize: "0.67rem", color: "var(--gh-muted)" }}>
-                Dubare Road · Kushalnagar, Coorg
-              </div>
-            </div>
-          </button>
-
-          {/* Page Flip Progress Dots (01..06) */}
-          <nav className="gh-dots" aria-label="Folio pages">
-            {PAGE_LABELS.map((lbl, idx) => (
-              <button
-                key={lbl}
-                type="button"
-                className={`gh-dot-btn ${activePage === idx ? "is-active" : ""}`}
-                onClick={() => jumpToPage(idx)}
-                aria-label={`Jump to page ${idx + 1}: ${lbl}`}
-                title={`0${idx + 1} · ${lbl}`}
-              />
-            ))}
-          </nav>
-
-          <a
-            href={yashveerWaHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              padding: "6px 12px",
-              borderRadius: 999,
-              background: "var(--gh-forest)",
-              color: "#F6F3EB",
-              fontSize: "0.73rem",
-              fontWeight: 600,
-              textDecoration: "none",
-              whiteSpace: "nowrap",
-              flexShrink: 0
-            }}
-          >
-            <span>Go Live</span>
-            <span className="gh-hide-sm">· Chat with Yashveer</span>
-            <ArrowUpRight size={13} />
-          </a>
-        </header>
-
-        {/* 6-Page 100dvh Scroll-Snap Folio Deck */}
         <div className="gh-deck" ref={deckRef}>
           {/* ================= PAGE 01 / 06: THE SANCTUARY ================= */}
           <section
             className="gh-page"
+            data-idx={0}
+            style={{ zIndex: 1 }}
             ref={(el) => {
               pageRefs.current[0] = el;
             }}
@@ -1054,7 +1080,7 @@ export function GreenhouseCoorg() {
 
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
                     <button type="button" className="gh-btn-primary" onClick={() => jumpToPage(1)}>
-                      <span>Flip Through 7 Stays</span>
+                      <span>Explore 7 Stays</span>
                       <ArrowDown size={15} />
                     </button>
                     <a href={generalWaHref} target="_blank" rel="noopener noreferrer" className="gh-btn-ghost">
@@ -1078,7 +1104,7 @@ export function GreenhouseCoorg() {
                     fetchPriority="high"
                     style={{
                       width: "100%",
-                      height: "clamp(165px, 24dvh, 250px)",
+                      height: "clamp(170px, 26dvh, 270px)",
                       objectFit: "cover",
                       display: "block"
                     }}
@@ -1097,23 +1123,14 @@ export function GreenhouseCoorg() {
                   </div>
                 </div>
               </div>
-
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
-                <span>Smooth Tarmac Access · Free Gated Parking · Pure-Veg &amp; Kodava Kitchen</span>
-                <button
-                  type="button"
-                  onClick={() => jumpToPage(1)}
-                  style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}
-                >
-                  Swipe Up to Flip Page ↓
-                </button>
-              </div>
             </div>
           </section>
 
           {/* ================= PAGE 02 / 06: 7 STAYS DECK ================= */}
           <section
             className="gh-page"
+            data-idx={1}
+            style={{ zIndex: 2 }}
             ref={(el) => {
               pageRefs.current[1] = el;
             }}
@@ -1142,18 +1159,16 @@ export function GreenhouseCoorg() {
                 </div>
               </div>
 
-              {/* Single-Screen Interactive Room Folio Card */}
               <div
                 className="gh-split"
                 style={{
                   background: "var(--gh-card)",
                   border: "1px solid var(--gh-line)",
                   borderRadius: 20,
-                  padding: "clamp(12px, 2vw, 22px)",
-                  margin: "10px 0"
+                  padding: "clamp(12px, 2vw, 22px)"
                 }}
               >
-                <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", height: "clamp(165px, 24dvh, 245px)" }}>
+                <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", height: "clamp(168px, 25dvh, 255px)" }}>
                   <img
                     src={activeRoom.image}
                     alt={activeRoom.name}
@@ -1246,19 +1261,14 @@ export function GreenhouseCoorg() {
                   </div>
                 </div>
               </div>
-
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
-                <span>Check-in 1:00 PM · Check-out 11:00 AM</span>
-                <button type="button" onClick={() => jumpToPage(2)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
-                  Next Page: Direct Tariff ↓
-                </button>
-              </div>
             </div>
           </section>
 
           {/* ================= PAGE 03 / 06: DIRECT TARIFF CALCULATOR ================= */}
           <section
             className="gh-page"
+            data-idx={2}
+            style={{ zIndex: 3 }}
             ref={(el) => {
               pageRefs.current[2] = el;
             }}
@@ -1274,9 +1284,8 @@ export function GreenhouseCoorg() {
                 </h2>
               </div>
 
-              <div className="gh-split" style={{ margin: "8px 0" }}>
+              <div className="gh-split">
                 <div style={{ display: "grid", gap: 11 }}>
-                  {/* FIXED 2-LINE CUSTOM STAY CATEGORY PICKER — ZERO TRUNCATION! */}
                   <div className="gh-picker-wrap" ref={pickerRef}>
                     <span style={{ display: "block", fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-muted)", marginBottom: 4 }}>
                       Stay Category
@@ -1300,8 +1309,7 @@ export function GreenhouseCoorg() {
                         style={{
                           flexShrink: 0,
                           color: "var(--gh-forest)",
-                          transform: pickerOpen ? "rotate(180deg)" : "none",
-                          transition: "transform 0.18s ease"
+                          transform: pickerOpen ? "rotate(180deg)" : "none"
                         }}
                       />
                     </button>
@@ -1332,7 +1340,6 @@ export function GreenhouseCoorg() {
                     )}
                   </div>
 
-                  {/* Nights + Guests Stepper Row */}
                   <div style={{ display: "grid", gridTemplateColumns: "1.15fr 0.85fr", gap: 10 }}>
                     <div>
                       <span style={{ display: "block", fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-muted)", marginBottom: 4 }}>
@@ -1389,7 +1396,6 @@ export function GreenhouseCoorg() {
                     </div>
                   </div>
 
-                  {/* Family & Meal Toggles */}
                   <div style={{ display: "grid", gap: 6, fontSize: "0.78rem" }}>
                     <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer" }}>
                       <input type="checkbox" checked={elderFriendly} onChange={(e) => setElderFriendly(e.target.checked)} />
@@ -1402,7 +1408,6 @@ export function GreenhouseCoorg() {
                   </div>
                 </div>
 
-                {/* Summary Box */}
                 <div
                   style={{
                     background: "var(--gh-forest)",
@@ -1462,19 +1467,14 @@ export function GreenhouseCoorg() {
                   </div>
                 </div>
               </div>
-
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
-                <span>Free 72h date reschedule via WhatsApp</span>
-                <button type="button" onClick={() => jumpToPage(3)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
-                  Next Page: Estate Life ↓
-                </button>
-              </div>
             </div>
           </section>
 
           {/* ================= PAGE 04 / 06: ESTATE LIFE & DUBARE ================= */}
           <section
             className="gh-page"
+            data-idx={3}
+            style={{ zIndex: 4 }}
             ref={(el) => {
               pageRefs.current[3] = el;
             }}
@@ -1502,13 +1502,13 @@ export function GreenhouseCoorg() {
                       className={`gh-pill-tab ${exploreTab === "nearby" ? "is-active" : ""}`}
                       onClick={() => setExploreTab("nearby")}
                     >
-                      4 Nearby Coorg Spots
+                      4 Nearby Spots
                     </button>
                   </div>
                 </div>
               </div>
 
-              <div className="gh-exp-grid" style={{ margin: "10px 0" }}>
+              <div className="gh-exp-grid">
                 {exploreTab === "estate"
                   ? EXPERIENCES.map((item) => {
                       const Icon = item.icon;
@@ -1528,17 +1528,17 @@ export function GreenhouseCoorg() {
                           <img
                             src={item.img}
                             alt={item.title}
-                            width={52}
-                            height={52}
+                            width={50}
+                            height={50}
                             loading="lazy"
-                            style={{ width: 52, height: 52, borderRadius: 11, objectFit: "cover", flexShrink: 0 }}
+                            style={{ width: 50, height: 50, borderRadius: 11, objectFit: "cover", flexShrink: 0 }}
                           />
                           <div style={{ minWidth: 0 }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 5, fontSize: "0.84rem", fontWeight: 700 }}>
                               <Icon size={13} color="#4B711D" style={{ flexShrink: 0 }} />
                               <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.title}</span>
                             </div>
-                            <div style={{ fontSize: "0.74rem", color: "var(--gh-muted)", lineHeight: 1.35, marginTop: 2 }}>
+                            <div style={{ fontSize: "0.73rem", color: "var(--gh-muted)", lineHeight: 1.35, marginTop: 2 }}>
                               {item.sub}
                             </div>
                           </div>
@@ -1561,26 +1561,19 @@ export function GreenhouseCoorg() {
                         <img
                           src={place.img}
                           alt={place.title}
-                          width={60}
-                          height={60}
+                          width={58}
+                          height={58}
                           loading="lazy"
-                          style={{ width: 60, height: 60, borderRadius: 12, objectFit: "cover", flexShrink: 0 }}
+                          style={{ width: 58, height: 58, borderRadius: 12, objectFit: "cover", flexShrink: 0 }}
                         />
                         <div style={{ minWidth: 0 }}>
                           <div style={{ fontSize: "0.88rem", fontWeight: 700 }}>{place.title}</div>
-                          <div style={{ fontSize: "0.76rem", color: "var(--gh-muted)", lineHeight: 1.4, marginTop: 2 }}>
+                          <div style={{ fontSize: "0.75rem", color: "var(--gh-muted)", lineHeight: 1.4, marginTop: 2 }}>
                             {place.sub}
                           </div>
                         </div>
                       </div>
                     ))}
-              </div>
-
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
-                <span>Curated on-site by Host Zayan &amp; Caretaker Mr. Nizam</span>
-                <button type="button" onClick={() => jumpToPage(4)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
-                  Next Page: Coorg Film ↓
-                </button>
               </div>
             </div>
           </section>
@@ -1588,6 +1581,8 @@ export function GreenhouseCoorg() {
           {/* ================= PAGE 05 / 06: MISTY COORG FILM & GUEST PRAISE ================= */}
           <section
             className="gh-page"
+            data-idx={4}
+            style={{ zIndex: 5 }}
             ref={(el) => {
               pageRefs.current[4] = el;
             }}
@@ -1603,14 +1598,13 @@ export function GreenhouseCoorg() {
                 </h2>
               </div>
 
-              <div className="gh-split" style={{ margin: "10px 0" }}>
+              <div className="gh-split">
                 <div
                   style={{
                     position: "relative",
                     borderRadius: 18,
                     overflow: "hidden",
-                    aspectRatio: "16 / 9",
-                    maxHeight: "34dvh",
+                    height: "clamp(185px, 28dvh, 285px)",
                     background: "#142012"
                   }}
                 >
@@ -1665,19 +1659,19 @@ export function GreenhouseCoorg() {
                   </button>
                 </div>
 
-                <div style={{ display: "grid", gap: 12 }}>
+                <div style={{ display: "grid", gap: 11 }}>
                   <div
                     style={{
                       background: "var(--gh-card)",
                       border: "1px solid var(--gh-line)",
                       borderRadius: 16,
-                      padding: 16
+                      padding: 15
                     }}
                   >
                     <div style={{ fontSize: "0.74rem", fontWeight: 700, color: "var(--gh-leaf)" }}>
                       ★★★★★ · {REVIEWS[reviewIdx].by}
                     </div>
-                    <p style={{ margin: "6px 0 10px", fontSize: "0.85rem", lineHeight: 1.5, color: "var(--gh-ink)" }}>
+                    <p style={{ margin: "6px 0 10px", fontSize: "0.84rem", lineHeight: 1.5, color: "var(--gh-ink)" }}>
                       &ldquo;{REVIEWS[reviewIdx].text}&rdquo;
                     </p>
                     <div style={{ display: "flex", gap: 6 }}>
@@ -1694,8 +1688,7 @@ export function GreenhouseCoorg() {
                             border: "none",
                             background: idx === reviewIdx ? "var(--gh-forest)" : "rgba(28,49,25,0.2)",
                             cursor: "pointer",
-                            padding: 0,
-                            transition: "width 0.2s ease"
+                            padding: 0
                           }}
                         />
                       ))}
@@ -1707,25 +1700,17 @@ export function GreenhouseCoorg() {
                       padding: "11px 14px",
                       borderRadius: 14,
                       background: "var(--gh-moss)",
-                      fontSize: "0.77rem",
+                      fontSize: "0.76rem",
                       color: "var(--gh-forest)",
                       lineHeight: 1.48
                     }}
                   >
                     <Film size={13} style={{ display: "inline", verticalAlign: "-2px", marginRight: 6 }} />
                     <strong>Optional ~40s Greenhouse Estate Film:</strong> We can
-                    turn your real Coorg cottage, bonfire &amp; plantation
-                    visuals into a soothing signature film for this hero &amp;
-                    Instagram Reels.
+                    craft a signature film from your real Coorg cottage, bonfire
+                    &amp; plantation visuals for this hero &amp; Instagram Reels.
                   </div>
                 </div>
-              </div>
-
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.72rem", color: "var(--gh-muted)" }}>
-                <span>4.4★ Rated · 303 Verified Google Reviews</span>
-                <button type="button" onClick={() => jumpToPage(5)} style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 700, cursor: "pointer", padding: 0 }}>
-                  Final Page: Host Desk ↓
-                </button>
               </div>
             </div>
           </section>
@@ -1733,6 +1718,8 @@ export function GreenhouseCoorg() {
           {/* ================= PAGE 06 / 06: HOST DESK & FAQS ================= */}
           <section
             className="gh-page"
+            data-idx={5}
+            style={{ zIndex: 6 }}
             ref={(el) => {
               pageRefs.current[5] = el;
             }}
@@ -1748,8 +1735,7 @@ export function GreenhouseCoorg() {
                 </h2>
               </div>
 
-              <div className="gh-split" style={{ margin: "8px 0" }}>
-                {/* Compact Single-Open Accordion FAQs (Zero overflow on phone!) */}
+              <div className="gh-split">
                 <div style={{ display: "grid", gap: 8 }}>
                   {FAQS.map((f, idx) => {
                     const isOpen = openFaq === idx;
@@ -1788,8 +1774,7 @@ export function GreenhouseCoorg() {
                             size={16}
                             style={{
                               flexShrink: 0,
-                              transform: isOpen ? "rotate(180deg)" : "none",
-                              transition: "transform 0.18s ease"
+                              transform: isOpen ? "rotate(180deg)" : "none"
                             }}
                           />
                         </button>
@@ -1803,7 +1788,6 @@ export function GreenhouseCoorg() {
                   })}
                 </div>
 
-                {/* Direct Contact Card */}
                 <div
                   style={{
                     background: "var(--gh-forest)",
@@ -1880,34 +1864,6 @@ export function GreenhouseCoorg() {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 8,
-                  fontSize: "0.72rem",
-                  color: "var(--gh-muted)"
-                }}
-              >
-                <div style={{ display: "flex", gap: 14 }}>
-                  <Link href="/preview/greenhouse-coorg/privacy" style={{ color: "var(--gh-forest)", fontWeight: 600 }}>
-                    Privacy &amp; Guest Policy
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => jumpToPage(0)}
-                    style={{ appearance: "none", border: "none", background: "none", color: "var(--gh-forest)", fontWeight: 600, cursor: "pointer", padding: 0 }}
-                  >
-                    ↑ Back to Page 01
-                  </button>
-                </div>
-                <a href={yashveerWaHref} target="_blank" rel="noopener noreferrer" style={{ color: "var(--gh-leaf)", fontWeight: 700 }}>
-                  Crafted by Yashveer · VISION Studios
-                </a>
               </div>
             </div>
           </section>
