@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { VillaSanctuary } from "@/components/previews/VillaSanctuary";
 import { DOMAIN_DEMOS } from "@/lib/studio-data";
 
@@ -14,6 +15,22 @@ export const metadata: Metadata = {
   }
 };
 
-export default function VillasDomainPage() {
+export default async function VillasDomainPage({
+  searchParams
+}: {
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  const sp = searchParams ? await searchParams : {};
+  const rawFor = Array.isArray(sp.for) ? sp.for[0] : sp.for;
+  const norm = (rawFor || "").toLowerCase();
+
+  // Auto-upgrade hot watchers who re-open their original first-touch WhatsApp link!
+  if (norm.includes("greenhouse")) {
+    redirect("/preview/greenhouse-coorg");
+  }
+  if (norm.includes("adi's home") || norm.includes("adis home") || norm.includes("adishome")) {
+    redirect("/preview/adis-home");
+  }
+
   return <VillaSanctuary config={cfg} />;
 }

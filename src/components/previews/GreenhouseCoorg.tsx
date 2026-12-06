@@ -696,6 +696,7 @@ export function GreenhouseCoorg() {
 
         /* Tactile Recessed Luxury Residence Rail + Smooth Transitions */
         .gh-lux-rail {
+          position: relative;
           display: flex;
           align-items: center;
           gap: 4px;
