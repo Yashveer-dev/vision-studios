@@ -34,6 +34,9 @@ export default async function VillasDomainPage({
   if (norm.includes("woodpecker")) {
     redirect("/preview/woodpecker-estate");
   }
+  if (norm.includes("coffeebean") || norm.includes("coffee bean villa")) {
+    redirect("/preview/coffeebean-villa");
+  }
 
   return <VillaSanctuary config={cfg} />;
 }
