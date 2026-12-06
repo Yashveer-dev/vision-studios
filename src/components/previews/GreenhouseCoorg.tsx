@@ -318,11 +318,8 @@ export function GreenhouseCoorg() {
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  // ZERO-LAG Page Detection via IntersectionObserver (Zero JS running during scroll frames!)
+  // ZERO-LAG Page Detection via Window IntersectionObserver (Native window scroll = effortless up & down on phone!)
   useEffect(() => {
-    const deck = deckRef.current;
-    if (!deck) return;
-
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -340,7 +337,7 @@ export function GreenhouseCoorg() {
           }
         }
       },
-      { root: deck, threshold: [0.55] }
+      { root: null, threshold: [0.55] }
     );
 
     pageRefs.current.forEach((el) => {
@@ -411,6 +408,14 @@ export function GreenhouseCoorg() {
   return (
     <div className="gh-shell">
       <style>{`
+        html:has(.gh-shell) {
+          scroll-snap-type: y mandatory;
+          scrollbar-width: none;
+          background: #132211;
+        }
+        html:has(.gh-shell)::-webkit-scrollbar {
+          display: none;
+        }
         .gh-shell {
           --gh-forest: #1C3119;
           --gh-deep: #132211;
@@ -423,8 +428,7 @@ export function GreenhouseCoorg() {
           --gh-line: rgba(28, 49, 25, 0.13);
           position: relative;
           width: 100%;
-          height: 100dvh;
-          overflow: hidden;
+          min-height: 100dvh;
           background: var(--gh-deep);
           color: var(--gh-ink);
           font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
@@ -490,12 +494,13 @@ export function GreenhouseCoorg() {
           to { transform: scaleX(1); }
         }
 
-        /* 2. Center-Card Unfold Stage — Removes clip-path & transform completely once open = ZERO scroll lag! */
+        /* 2. Center-Card Unfold Stage — Removes clip-path & fixed height completely once open = ZERO scroll lock! */
         .gh-unfold-stage {
           width: 100%;
-          height: 100dvh;
         }
         .gh-unfold-stage.is-folded {
+          height: 100dvh;
+          overflow: hidden;
           clip-path: inset(28% 32% 28% 32% round 26px);
           transform: scale(0.94);
         }
@@ -506,6 +511,8 @@ export function GreenhouseCoorg() {
           }
         }
         .gh-unfold-stage.is-unfolding {
+          height: 100dvh;
+          overflow: hidden;
           clip-path: inset(0% 0% 0% 0% round 0px);
           transform: scale(1);
           transition:
@@ -590,29 +597,19 @@ export function GreenhouseCoorg() {
           border-color: #6B9A31;
         }
 
-        /* 4. Butter-Smooth 120fps Bidirectional Scroll-Snap Deck (Both Down & Up Work Effortlessly!) */
+        /* 4. Butter-Smooth 120fps Bidirectional Window Scroll-Snap Deck */
         .gh-deck {
           width: 100%;
-          height: 100dvh;
-          overflow-y: auto;
-          overflow-x: hidden;
-          scroll-snap-type: y mandatory;
-          -webkit-overflow-scrolling: touch;
-          overscroll-behavior-y: contain;
-          scrollbar-width: none;
-        }
-        .gh-deck::-webkit-scrollbar {
-          display: none;
         }
         .gh-page {
           position: relative;
           width: 100%;
-          height: 100dvh;
+          height: 100svh;
+          min-height: 100svh;
           scroll-snap-align: start;
           padding: 60px clamp(8px, 2.2vw, 24px) 10px;
           box-sizing: border-box;
           display: flex;
-          flex-shrink: 0;
         }
         .gh-sheet {
           width: 100%;
