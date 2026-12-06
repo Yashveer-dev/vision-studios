@@ -3,7 +3,22 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy, Refund & Guest Stay Policy — Adi's Home Kalasa",
+  title: {
+    absolute: "Privacy, Refund & Guest Stay Policy — Adi's Home Kalasa"
+  },
+  openGraph: {
+    title: "Guest Privacy & Stay Policy — Adi's Home Kalasa",
+    description:
+      "3-day full-refund cancellation policy, check-in timings, and waterfall safety guidelines for Adi's Home, Kalasa, Chikmagalur.",
+    images: ["/images/adis-home/hero-house.webp"]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guest Privacy & Stay Policy — Adi's Home Kalasa",
+    description:
+      "3-day full-refund cancellation policy, check-in timings, and waterfall safety guidelines for Adi's Home, Kalasa, Chikmagalur.",
+    images: ["/images/adis-home/hero-house.webp"]
+  },
   description:
     "Guest privacy, 3-day full-refund cancellation policy, check-in timings, and house guidelines for Adi's Home Waterfall Homestay, Kalasa, Chikmagalur."
 };

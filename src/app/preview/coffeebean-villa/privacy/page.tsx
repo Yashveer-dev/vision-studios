@@ -3,9 +3,27 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Guest Privacy, Refund & Stay Policy — CoffeeBean Villa Sakleshpur",
+  title: {
+    absolute: "Guest Privacy, Refund & Stay Policy — CoffeeBean Villa Sakleshpur"
+  },
+  alternates: {
+    canonical: "https://studio.odinsystems.in/preview/coffeebean-villa/privacy"
+  },
   description:
-    "Check-in timings, separate Veg & Non-Veg Malnad kitchen guidelines, child & driver policies, and refund terms for CoffeeBean Villa, Heddaravalli, Sakleshpur."
+    "Check-in timings, separate Veg & Non-Veg Malnad kitchen guidelines, child & driver policies, and refund terms for CoffeeBean Villa, Heddaravalli, Sakleshpur.",
+  openGraph: {
+    title: "Guest Privacy & Stay Policy — CoffeeBean Villa Sakleshpur",
+    description:
+      "Official check-in, separate Veg/Non-Veg Malnad kitchen, child & driver stay guidelines for CoffeeBean Villa, Sakleshpur.",
+    images: ["/images/coffeebean-villa/hero-villa-twilight.webp"]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guest Privacy & Stay Policy — CoffeeBean Villa Sakleshpur",
+    description:
+      "Official check-in, separate Veg/Non-Veg Malnad kitchen, child & driver stay guidelines for CoffeeBean Villa, Sakleshpur.",
+    images: ["/images/coffeebean-villa/hero-villa-twilight.webp"]
+  }
 };
 
 export default function CoffeeBeanPrivacyPage() {

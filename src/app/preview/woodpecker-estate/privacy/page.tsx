@@ -3,7 +3,22 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Guest Privacy, Reservations & Estate Policy — The Woodpecker Estate Coorg",
+  title: {
+    absolute: "Guest Privacy, Reservations & Estate Policy — The Woodpecker Estate Coorg"
+  },
+  openGraph: {
+    title: "Guest Privacy & Estate Policy — The Woodpecker Estate Coorg",
+    description:
+      "Check-in guidelines, Valley Dining Pavilion hours, pet & BYOB policy, and Maps route for The Woodpecker Estate, Madikeri, Coorg.",
+    images: ["/images/woodpecker-estate/timber-villa.webp"]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guest Privacy & Estate Policy — The Woodpecker Estate Coorg",
+    description:
+      "Check-in guidelines, Valley Dining Pavilion hours, pet & BYOB policy, and Maps route for The Woodpecker Estate, Madikeri, Coorg.",
+    images: ["/images/woodpecker-estate/timber-villa.webp"]
+  },
   description:
     "Check-in guidelines, Valley Dining Pavilion hours, pet & BYOB policy, Maps route, and reservation terms for The Woodpecker Estate, Madikeri, Coorg."
 };

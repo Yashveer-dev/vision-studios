@@ -3,7 +3,22 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Privacy & Guest Stay Policy — Greenhouse Homestay Coorg",
+  title: {
+    absolute: "Privacy & Guest Stay Policy — Greenhouse Homestay Coorg"
+  },
+  openGraph: {
+    title: "Guest Privacy & Stay Policy — Greenhouse Homestay Coorg",
+    description:
+      "Direct UPI booking terms, check-in/check-out guidelines, and estate etiquette for Greenhouse Homestay Coorg.",
+    images: ["/images/greenhouse/room-cottage.webp"]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Guest Privacy & Stay Policy — Greenhouse Homestay Coorg",
+    description:
+      "Direct UPI booking terms, check-in/check-out guidelines, and estate etiquette for Greenhouse Homestay Coorg.",
+    images: ["/images/greenhouse/room-cottage.webp"]
+  },
   description:
     "Guest data privacy, direct UPI booking terms, check-in/check-out guidelines, and estate etiquette for Greenhouse Homestay Coorg."
 };

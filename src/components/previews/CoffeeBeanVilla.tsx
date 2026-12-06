@@ -32,7 +32,7 @@ interface VillaStay {
   tag: string;
   name: string;
   spec: string;
-  pricingMode: "per_guest" | "buyout";
+  pricingMode: "per_guest" | "custom_group";
   minGuests: number;
   maxGuests: number;
   defaultGuests: number;
@@ -116,8 +116,25 @@ const STAYS: VillaStay[] = [
     image: "/images/coffeebean-villa/woodside-chalet-exterior.webp"
   },
   {
-    id: "family-cottage",
+    id: "family-studio",
     num: "05",
+    shortTab: "Family Studio",
+    tag: "Ground Floor · Room 107",
+    name: "Family Studio Estate Room",
+    spec: "Queen Cot · Ground-Floor Garden Access · 2–3 Guests",
+    pricingMode: "per_guest",
+    minGuests: 2,
+    maxGuests: 3,
+    defaultGuests: 2,
+    weekdayCpInr: 1900,
+    weekdayApInr: 2300,
+    weekendCpInr: 2100,
+    weekendApInr: 2500,
+    image: "/images/coffeebean-villa/family-studio-room.webp"
+  },
+  {
+    id: "family-cottage",
+    num: "06",
     shortTab: "Family Cottage",
     tag: "Private Group Wing · Up to 7 Guests",
     name: "Family Cottage Room",
@@ -134,9 +151,9 @@ const STAYS: VillaStay[] = [
   },
   {
     id: "safari-tent",
-    num: "06",
+    num: "07",
     shortTab: "Safari Tent",
-    tag: "10-Acre Silver-Oak Plinth",
+    tag: "Sheltered Estate Plinth",
     name: "Jungle Safari & Garden Tent",
     spec: "Sheltered Raised Plinth · Cots & Western Baths · 2–5 Guests",
     pricingMode: "per_guest",
@@ -151,19 +168,19 @@ const STAYS: VillaStay[] = [
   },
   {
     id: "villa-buyout",
-    num: "07",
-    shortTab: "7-Suite Buyout",
-    tag: "Entire 1982 Heritage Bungalow",
-    name: "Complete 7-Suite Villa Buyout",
-    spec: "All 7 Heritage Suites · Exclusive Courtyards · Up to 20 Guests",
-    pricingMode: "buyout",
-    minGuests: 8,
-    maxGuests: 20,
-    defaultGuests: 14,
-    weekdayCpInr: 48000,
-    weekdayApInr: 48000,
-    weekendCpInr: 48000,
-    weekendApInr: 48000,
+    num: "08",
+    shortTab: "Group Buyout",
+    tag: "Full Estate · 15 to 30+ Guests",
+    name: "Full Villa & Cottages Group Buyout",
+    spec: "Suites + Cottages + Veranda · Custom Group & Corporate Quote",
+    pricingMode: "custom_group",
+    minGuests: 12,
+    maxGuests: 35,
+    defaultGuests: 18,
+    weekdayCpInr: 1900,
+    weekdayApInr: 2300,
+    weekendCpInr: 2100,
+    weekendApInr: 2500,
     image: "/images/coffeebean-villa/villa-facade-daylight.webp"
   }
 ];
@@ -171,7 +188,7 @@ const STAYS: VillaStay[] = [
 const REEL_FRAMES = [
   {
     img: "/images/coffeebean-villa/balcony-colonnade-view.webp",
-    caption: "1982 Redwood Colonnade & Estate Canopy"
+    caption: "Redwood Colonnade & Coffee Canopy"
   },
   {
     img: "/images/coffeebean-villa/veranda-dining-pavilion.webp",
@@ -179,7 +196,7 @@ const REEL_FRAMES = [
   },
   {
     img: "/images/coffeebean-villa/plantation-entry-trail.webp",
-    caption: "10-Acre Coffee, Pepper & Cardamom Trail"
+    caption: "8-Acre Coffee, Pepper & Cardamom Trail"
   },
   {
     img: "/images/coffeebean-villa/recreation-pavilion.webp",
@@ -190,7 +207,7 @@ const REEL_FRAMES = [
 const PLANTATION_ITEMS = [
   {
     title: "Coffee & Spice Walk",
-    sub: "Guided 10-acre bean-to-cup trail (included)",
+    sub: "Guided 8-acre bean-to-cup trail (included)",
     img: "/images/coffeebean-villa/coffee-estate-walk.webp",
     icon: Coffee
   },
@@ -201,9 +218,9 @@ const PLANTATION_ITEMS = [
     icon: Compass
   },
   {
-    title: "Coracle & Outdoor Courts",
-    sub: "Boating, badminton, cricket & air rifle",
-    img: "/images/coffeebean-villa/villa-facade-daylight.webp",
+    title: "Outdoor Sports & Boating",
+    sub: "Coracle ride, badminton, cricket & air rifle",
+    img: "/images/coffeebean-villa/woodside-chalet-exterior.webp",
     icon: Waves
   },
   {
@@ -234,9 +251,9 @@ const EVENING_ITEMS = [
     icon: Flame
   },
   {
-    title: "Custom Evening Grill",
-    sub: "Freshly marinated veg & Malnad BBQ",
-    img: "/images/coffeebean-villa/balcony-colonnade-view.webp",
+    title: "On-Request Evening BBQ",
+    sub: "Freshly marinated veg & Malnad starters",
+    img: "/images/coffeebean-villa/hero-villa-twilight.webp",
     icon: Sparkles
   }
 ];
@@ -245,25 +262,25 @@ const SAKLESHPUR_ITEMS = [
   {
     title: "Pandavaragudda & Ettina Bhuja",
     sub: "14 km · 600-yr hilltop temple & ridge trek",
-    img: "/images/coffeebean-villa/coffee-estate-walk.webp",
+    img: "",
     icon: Compass
   },
   {
     title: "Magajahalli (Abbi) Falls",
     sub: "17 km · Cascading forest waterfall",
-    img: "/images/coffeebean-villa/plantation-entry-trail.webp",
+    img: "",
     icon: Waves
   },
   {
     title: "Manjarabad Star Fort",
     sub: "18 km · Tipu Sultan's 1792 misty fort",
-    img: "/images/coffeebean-villa/villa-facade-daylight.webp",
+    img: "",
     icon: MapPin
   },
   {
     title: "Belur UNESCO & Yagachi",
     sub: "18 km · Hoysala temple & water sports",
-    img: "/images/coffeebean-villa/balcony-colonnade-view.webp",
+    img: "",
     icon: Trees
   }
 ];
@@ -292,9 +309,9 @@ const REVIEWS = [
   },
   {
     by: "Karthik Shetty",
-    role: "Family Stay · 5★",
-    short: "Peaceful greenery, homely Malnad food & gracious care from Host Mr. Dhanush.",
-    text: "A lovely family escape from Bangalore's routine — peaceful greenery, homely Malnad food, and very courteous hospitality from Host Mr. Dhanush."
+    role: "Bengaluru · Family Stay",
+    short: "Peaceful greenery, homely Malnad food & wonderful family atmosphere.",
+    text: "A lovely place to spend quality time with family away from Bangalore's hectic routine. We enjoyed the greenery, peaceful atmosphere and homely Malnad food."
   },
   {
     by: "Anjali M.",
@@ -345,7 +362,7 @@ export function CoffeeBeanVilla() {
   const islandRef = useRef<HTMLDivElement | null>(null);
 
   const activeStay = STAYS[stayIdx] ?? STAYS[0];
-  const isBuyout = activeStay.pricingMode === "buyout";
+  const isBuyout = activeStay.pricingMode === "custom_group";
   const isGroupUnit = activeStay.id === "family-cottage" || activeStay.id === "safari-tent";
 
   const rawGuests = isBuyout ? buyoutGuests : isGroupUnit ? groupGuests : suiteGuests;
@@ -442,13 +459,10 @@ export function CoffeeBeanVilla() {
     ? activeStay.weekdayApInr
     : activeStay.weekdayCpInr;
 
-  const totalInr = isBuyout ? unitRate * nights : unitRate * guests * nights;
+  const totalInr = unitRate * guests * nights;
   const guestWord = guests === 1 ? "adult" : "adults";
-  const planLabel = isBuyout
-    ? "Exclusive 7-Suite Bungalow"
-    : mealPlan === "ap"
-    ? "All Meals (B+L+D)"
-    : "Stay + Breakfast";
+  const planLabel =
+    mealPlan === "ap" ? "All Meals (B+L+D)" : "Stay + Breakfast";
 
   const generalWaHref =
     "https://wa.me/917406339977?text=" +
@@ -462,7 +476,9 @@ export function CoffeeBeanVilla() {
     `• Accommodation: ${activeStay.name}`,
     `• Plan: ${planLabel} (${isWeekend ? "Weekend" : "Weekday Sun–Thu"})`,
     `• Stay: ${nights} ${nights === 1 ? "Night" : "Nights"} · ${guests} ${guests === 1 ? "Adult" : "Adults"}`,
-    `• Direct Estate Tariff: ₹${totalInr.toLocaleString("en-IN")}`
+    isBuyout
+      ? `• Group Inquiry: Requesting custom group buyout tariff`
+      : `• Direct Estate Tariff: ₹${totalInr.toLocaleString("en-IN")}`
   ].join("\n");
 
   const calcWaHref = `https://wa.me/917406339977?text=${encodeURIComponent(calcWaMessage)}`;
@@ -1120,7 +1136,7 @@ export function CoffeeBeanVilla() {
               CoffeeBean Villa
             </div>
             <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.56rem", letterSpacing: "0.16em", color: "#CFA15B", marginTop: 4 }}>
-              EST. 1982 · SAKLESHPUR
+              8-ACRE COFFEE ESTATE · SAKLESHPUR
             </div>
             <div className="cb-progress-track">
               <div className="cb-progress-bar" />
@@ -1287,7 +1303,7 @@ export function CoffeeBeanVilla() {
             <div className="cb-hero-bleed">
               <img
                 src="/images/coffeebean-villa/hero-villa-twilight.webp"
-                alt="CoffeeBean Villa Sakleshpur — 1982 Heritage Malnad Bungalow at Twilight"
+                alt="CoffeeBean Villa Sakleshpur — Heritage Malnad Bungalow at Twilight"
                 fetchPriority="high"
                 className="cb-hero-bg"
               />
@@ -1297,7 +1313,7 @@ export function CoffeeBeanVilla() {
                 <div className="cb-folio-kicker">
                   <span style={{ fontSize: "0.6rem", color: "rgba(246,242,234,0.72)" }}>01 / 06</span>
                   <span style={{ fontSize: "0.65rem", color: "#CFA15B", fontWeight: 700 }}>
-                    EST. 1982 · 10-ACRE COFFEE ESTATE, SAKLESHPUR
+                    8-ACRE COFFEE &amp; SPICE ESTATE · SAKLESHPUR
                   </span>
                 </div>
                 <h1
@@ -1311,7 +1327,7 @@ export function CoffeeBeanVilla() {
                     color: "#F6F2EA"
                   }}
                 >
-                  A 1982 redwood home <em style={{ fontStyle: "italic", color: "#E2BA78" }}>in the coffee hills.</em>
+                  A redwood heritage home <em style={{ fontStyle: "italic", color: "#E2BA78" }}>in the coffee hills.</em>
                 </h1>
               </div>
 
@@ -1359,7 +1375,7 @@ export function CoffeeBeanVilla() {
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                   <div style={{ display: "flex", gap: 8 }}>
                     <button type="button" className="cb-btn-brass" onClick={() => jumpToPage(1)}>
-                      <span>Explore 7 Stays</span>
+                      <span>Explore 8 Stays</span>
                       <ArrowDown size={15} />
                     </button>
                     <a
@@ -1479,11 +1495,13 @@ export function CoffeeBeanVilla() {
 
                   <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                     <span style={{ fontFamily: "var(--font-serif)", fontSize: "1.92rem", lineHeight: 1.04, color: "var(--cb-espresso)" }}>
-                      ₹{activeStay.weekdayApInr.toLocaleString("en-IN")}
+                      {activeStay.pricingMode === "custom_group"
+                        ? "Custom Quote"
+                        : `₹${activeStay.weekdayApInr.toLocaleString("en-IN")}`}
                     </span>
                     <span style={{ fontSize: "0.74rem", color: "var(--cb-muted)" }}>
-                      {activeStay.pricingMode === "buyout"
-                        ? "/ night · Full 7-suite bungalow"
+                      {activeStay.pricingMode === "custom_group"
+                        ? "· Tailored for 12–35+ group stays"
                         : "/ adult · All Malnad meals (B+L+D)"}
                     </span>
                   </div>
@@ -1690,8 +1708,9 @@ export function CoffeeBeanVilla() {
                           {activeStay.name}
                         </div>
                         <div style={{ fontSize: "0.71rem", color: "var(--cb-muted)", marginTop: 2 }}>
-                          ₹{unitRate.toLocaleString("en-IN")}{" "}
-                          {isBuyout ? "/ night · Full 7-suite villa" : `/ adult · ${planLabel}`}
+                          {isBuyout
+                            ? "Custom group & buyout tariff · 12–35 guests"
+                            : `₹${unitRate.toLocaleString("en-IN")} / adult · ${planLabel}`}
                         </div>
                       </div>
                       <ChevronDown
@@ -1719,13 +1738,15 @@ export function CoffeeBeanVilla() {
                                 {st.name}
                               </div>
                               <div style={{ fontSize: "0.68rem", color: "var(--cb-muted)" }}>
-                                {st.pricingMode === "buyout"
-                                  ? "Full 7-suite bungalow · Up to 20 guests"
+                                {st.pricingMode === "custom_group"
+                                  ? "Custom group buyout · 12–35+ guests"
                                   : `Up to ${st.maxGuests} guests · All meals option`}
                               </div>
                             </div>
                             <strong style={{ fontSize: "0.81rem", color: "var(--cb-espresso)", whiteSpace: "nowrap" }}>
-                              ₹{st.weekdayApInr.toLocaleString("en-IN")}
+                              {st.pricingMode === "custom_group"
+                                ? "Custom"
+                                : `₹${st.weekdayApInr.toLocaleString("en-IN")}`}
                             </strong>
                           </button>
                         ))}
@@ -1840,11 +1861,11 @@ export function CoffeeBeanVilla() {
                       DIRECT ESTATE TARIFF · {isWeekend ? "WEEKEND" : "WEEKDAY"}
                     </div>
                     <div style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.92rem, 3.8vw, 2.7rem)", lineHeight: 1.04, marginTop: 3 }}>
-                      ₹{totalInr.toLocaleString("en-IN")}
+                      {isBuyout ? "Custom Group Quote" : `₹${totalInr.toLocaleString("en-IN")}`}
                     </div>
                     <div style={{ fontSize: "0.72rem", opacity: 0.86, marginTop: 3 }}>
                       {isBuyout
-                        ? `${nights}N · Full 7-Suite Villa (${guests} ${guestWord})`
+                        ? `${nights}N · ${guests} ${guestWord} · Tailored group & buyout rate`
                         : `${guests} ${guestWord} × ${nights}N · ${planLabel} + Plantation Walk`}
                     </div>
                     <div style={{ fontSize: "0.67rem", opacity: 0.72, marginTop: 3 }}>
@@ -1909,7 +1930,7 @@ export function CoffeeBeanVilla() {
                 <div className="cb-folio-kicker">
                   <span className="cb-kicker-num">05 / 06</span>
                   <span className="cb-kicker-label">
-                    {isEvening ? "SEPARATE VEG & NON-VEG KITCHENS" : "10-ACRE COFFEE & SPICE ESTATE"}
+                    {isEvening ? "SEPARATE VEG & NON-VEG KITCHENS" : "8-ACRE COFFEE & SPICE ESTATE"}
                   </span>
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 8, marginTop: 4 }}>
@@ -1972,15 +1993,31 @@ export function CoffeeBeanVilla() {
                         transition: "background-color 0.35s ease, border-color 0.35s ease"
                       }}
                     >
-                      <img
-                        src={item.img}
-                        alt={item.title}
-                        width={50}
-                        height={50}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ width: 50, height: 50, borderRadius: 11, objectFit: "cover", flexShrink: 0 }}
-                      />
+                      {item.img ? (
+                        <img
+                          src={item.img}
+                          alt={item.title}
+                          width={50}
+                          height={50}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ width: 50, height: 50, borderRadius: 11, objectFit: "cover", flexShrink: 0 }}
+                        />
+                      ) : (
+                        <div
+                          style={{
+                            width: 44,
+                            height: 44,
+                            borderRadius: 11,
+                            background: "rgba(90, 45, 30, 0.09)",
+                            display: "grid",
+                            placeItems: "center",
+                            flexShrink: 0
+                          }}
+                        >
+                          <Icon size={18} color="#5A2D1E" />
+                        </div>
+                      )}
                       <div style={{ minWidth: 0 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.84rem", fontWeight: 600 }}>
                           <Icon size={13} color={isEvening ? "#CFA15B" : "#5A2D1E"} style={{ flexShrink: 0 }} />
@@ -2112,7 +2149,7 @@ export function CoffeeBeanVilla() {
                     </a>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 7 }}>
                       <a
-                        href="tel:+919110445164"
+                        href="tel:+917406339977"
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
@@ -2128,10 +2165,10 @@ export function CoffeeBeanVilla() {
                         }}
                       >
                         <Phone size={12} />
-                        <span>+91 91104 45164</span>
+                        <span>Call Desk</span>
                       </a>
                       <a
-                        href="https://maps.google.com/?cid=1259918075827756540"
+                        href="https://www.google.com/maps?cid=1259917512614026748"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
