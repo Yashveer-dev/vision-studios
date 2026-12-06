@@ -20,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/preview/woodpecker-estate/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/preview/coffeebean-villa`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/preview/coffeebean-villa/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/susanj-villa`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/preview/susanj-villa/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/fairy-glen`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/preview/fairy-glen/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/pahuna-haveli`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/preview/pahuna-haveli/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/refund-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 }

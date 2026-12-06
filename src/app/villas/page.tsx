@@ -37,6 +37,15 @@ export default async function VillasDomainPage({
   if (norm.includes("coffeebean") || norm.includes("coffee bean villa")) {
     redirect("/preview/coffeebean-villa");
   }
+  if (norm.includes("susanj")) {
+    redirect("/preview/susanj-villa");
+  }
+  if (norm.includes("fairy glen") || norm.includes("fairyglen")) {
+    redirect("/preview/fairy-glen");
+  }
+  if (norm.includes("pahuna")) {
+    redirect("/preview/pahuna-haveli");
+  }
 
   return <VillaSanctuary config={cfg} />;
 }
