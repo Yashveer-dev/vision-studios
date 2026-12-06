@@ -261,6 +261,7 @@ export function GreenhouseCoorg() {
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
+  const railRef = useRef<HTMLDivElement | null>(null);
   const tabBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const pickerRef = useRef<HTMLDivElement | null>(null);
@@ -340,10 +341,12 @@ export function GreenhouseCoorg() {
     setRoomIdx(idx);
     setGuests(rm.defaultGuests);
     setPickerOpen(false);
-    // Smoothly center the selected residence tab in the luxury rail!
+    // Horizontally center the active pill inside the rail ONLY (never touches vertical window scroll!)
+    const rail = railRef.current;
     const btn = tabBtnRefs.current[idx];
-    if (btn) {
-      btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    if (rail && btn) {
+      const targetLeft = btn.offsetLeft - rail.clientWidth / 2 + btn.offsetWidth / 2;
+      rail.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
     }
     if (goToReserve) jumpToPage(3);
   };
@@ -1127,18 +1130,16 @@ export function GreenhouseCoorg() {
                   }}
                 >
                   <div key={REVIEWS[reviewIdx].by} className="gh-quote-fade" style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.06em", color: "var(--gh-leaf)" }}>
-                      ★★★★★ · 303 GOOGLE REVIEWS · {REVIEWS[reviewIdx].by.toUpperCase()}
+                    <div style={{ fontSize: "0.66rem", fontWeight: 700, letterSpacing: "0.08em", color: "var(--gh-leaf)" }}>
+                      ★★★★★ · 303 REVIEWS · {REVIEWS[reviewIdx].by.toUpperCase()}
                     </div>
                     <div
                       style={{
                         fontFamily: "var(--font-serif)",
-                        fontSize: "0.98rem",
+                        fontSize: "0.96rem",
+                        lineHeight: 1.25,
                         color: "var(--gh-ink)",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        marginTop: 1
+                        marginTop: 3
                       }}
                     >
                       &ldquo;{REVIEWS[reviewIdx].short}&rdquo;
@@ -1181,7 +1182,7 @@ export function GreenhouseCoorg() {
                 </h2>
 
                 {/* Tactile Segmented Capsule Rail with Auto-Center & Gold Numerals */}
-                <div className="gh-lux-rail" role="tablist" aria-label="Choose residence">
+                <div className="gh-lux-rail" ref={railRef} role="tablist" aria-label="Choose residence">
                   {ROOMS.map((r, i) => (
                     <button
                       key={r.id}
