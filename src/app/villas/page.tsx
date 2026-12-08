@@ -46,6 +46,9 @@ export default async function VillasDomainPage({
   if (norm.includes("pahuna")) {
     redirect("/preview/pahuna-haveli");
   }
+  if (norm.includes("rhonda")) {
+    redirect("/preview/rhondas-bnb");
+  }
 
   return <VillaSanctuary config={cfg} />;
 }
