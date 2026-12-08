@@ -16,6 +16,12 @@ import {
   Zap
 } from "lucide-react";
 import { DaylightPreloader } from "@/components/DaylightPreloader";
+import {
+  MagneticAction,
+  OpticalLoupeScreen,
+  ScrambleHeadline,
+  VelocityMarquee
+} from "@/components/TactileEffects";
 import { WalkthroughShowcase } from "@/components/WalkthroughShowcase";
 import {
   CURRENCY_MAP,
@@ -50,7 +56,6 @@ function computeDeliverySlot(): { weekday: string; shortDate: string; full: stri
 }
 
 export function StudioExperience() {
-  const [revealed, setRevealed] = useState(false);
   const [zone, setZone] = useState<IslandZone>("hero");
   const [islandExpanded, setIslandExpanded] = useState(false);
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
@@ -190,10 +195,6 @@ export function StudioExperience() {
     };
   }, []);
 
-  const handleReveal = useCallback(() => {
-    setRevealed(true);
-  }, []);
-
   const jumpTo = useCallback((target: IslandZone) => {
     const map: Record<IslandZone, HTMLElement | null> = {
       hero: heroRef.current,
@@ -259,7 +260,7 @@ export function StudioExperience() {
 
   return (
     <>
-      <DaylightPreloader preloadUrls={preloadUrls} onReveal={handleReveal} />
+      <DaylightPreloader preloadUrls={preloadUrls} />
 
       <DynamicIsland
         zone={zone}
@@ -278,15 +279,7 @@ export function StudioExperience() {
             HERO — AIRY DAYLIGHT + 4-DOMAIN 0%->100% COMPARISON
            ============================================================ */}
         <section ref={heroRef} data-zone="hero" className="hero-daylight">
-          <div
-            className="vs-container"
-            style={{
-              opacity: revealed ? 1 : 0.01,
-              transform: revealed ? "translate3d(0,0,0)" : "translate3d(0,14px,0)",
-              transition:
-                "opacity 0.5s var(--ease-cinema), transform 0.5s var(--ease-cinema)"
-            }}
-          >
+          <div className="vs-container">
             <div className="hero-utility-right hero-hide-mobile">
               <div
                 className="currency-switch-inline"
@@ -318,9 +311,7 @@ export function StudioExperience() {
 
             <div className="hero-split">
               <div>
-                <h1 className="hero-h1">
-                  Websites built for brands that sell on <em>taste.</em>
-                </h1>
+                <ScrambleHeadline />
 
                 <p className="hero-sub">
                   Bespoke digital flagships for clinics, designers, boutiques &amp;
@@ -336,21 +327,19 @@ export function StudioExperience() {
                 </p>
 
                 <div className="hero-cta-row">
-                  <button
-                    type="button"
+                  <MagneticAction
                     className="btn-primary shimmer-btn"
                     onClick={() => jumpTo("commission")}
                   >
                     <span>Start with {curr.deposit}</span>
                     <ArrowUpRight size={17} />
-                  </button>
-                  <button
-                    type="button"
+                  </MagneticAction>
+                  <MagneticAction
                     className="btn-quiet"
                     onClick={() => jumpTo("proof")}
                   >
                     <span>Explore 4 domains</span>
-                  </button>
+                  </MagneticAction>
                 </div>
               </div>
 
@@ -477,16 +466,7 @@ export function StudioExperience() {
             </div>
           </div>
 
-          <div className="magic-marquee" aria-hidden="true">
-            <div className="magic-marquee-track">
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-                <span key={`${item}-${idx}`} className="magic-marquee-item">
-                  <span className="magic-marquee-dot" />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
+          <VelocityMarquee items={MARQUEE_ITEMS} />
         </section>
 
         {/* ============================================================
@@ -598,14 +578,7 @@ export function StudioExperience() {
                     </span>
                   </div>
 
-                  <div className="browser-screen">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
+                  <OpticalLoupeScreen src={item.image} alt={item.alt} />
 
                   <div className="browser-meta">
                     <div>
@@ -667,15 +640,14 @@ export function StudioExperience() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
+                <MagneticAction
                   className="btn-primary shimmer-btn"
                   style={{ width: "100%", marginTop: 20 }}
                   onClick={() => jumpTo("commission")}
                 >
                   <span>Reserve slot with {curr.deposit}</span>
                   <ArrowUpRight size={16} />
-                </button>
+                </MagneticAction>
               </div>
 
               <div className="magic-bento-grid">
@@ -875,17 +847,20 @@ export function StudioExperience() {
                 </div>
 
                 <div className="brief-actions">
-                  <a href={mailtoUrl} className="btn-primary shimmer-btn">
+                  <MagneticAction
+                    as="a"
+                    href={mailtoUrl}
+                    className="btn-primary shimmer-btn"
+                  >
                     <Mail size={17} />
                     <span>Email Brief to {STUDIO_INFO.email}</span>
-                  </a>
-                  <button
-                    type="button"
+                  </MagneticAction>
+                  <MagneticAction
                     className="btn-quiet"
                     onClick={handleCopyBrief}
                   >
                     <span>{copied ? "Copied" : "Copy Brief"}</span>
-                  </button>
+                  </MagneticAction>
                 </div>
               </div>
 

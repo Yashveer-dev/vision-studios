@@ -144,6 +144,7 @@ a {
   inset: 0;
   background: var(--ink-primary);
   transform-origin: left center;
+  transform: scaleX(0);
   will-change: transform;
 }
 
