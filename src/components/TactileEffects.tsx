@@ -278,8 +278,6 @@ export function ScrambleHeadline({
                 position: "absolute",
                 left: 0,
                 top: 0,
-                maxWidth: "114%",
-                overflow: "hidden",
                 whiteSpace: "nowrap",
                 pointerEvents: "none"
               }}

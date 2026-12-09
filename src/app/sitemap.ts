@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/preview/pahuna-haveli/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/preview/rhondas-bnb`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
     { url: `${base}/preview/rhondas-bnb/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/idaho-sna`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/preview/idaho-sna/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/cdcpda`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/preview/cdcpda/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/preview/lund-vt`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/preview/lund-vt/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/refund-policy`, lastModified: now, changeFrequency: "monthly", priority: 0.4 }
