@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { PreviewRadar } from "@/components/PreviewRadar";
 import { STUDIO_INFO } from "@/lib/studio-data";
 import "./globals.css";
 
@@ -79,7 +78,6 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <PreviewRadar />
         {children}
       </body>
     </html>
