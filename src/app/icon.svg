@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Obsidian Tile -->
+  <rect width="512" height="512" rx="112" fill="#121211" />
+  <rect x="2" y="2" width="508" height="508" rx="110" stroke="rgba(255,255,255,0.12)" stroke-width="4" />
+  
+  <!-- Emerald Live Status Pulse (Dynamic Island DNA) -->
+  <circle cx="412" cy="112" r="36" fill="#34D399" fill-opacity="0.22" />
+  <circle cx="412" cy="112" r="24" fill="#34D399" />
+  <circle cx="406" cy="106" r="8" fill="#FFFFFF" fill-opacity="0.7" />
+  
+  <!-- Architectural Editorial 'V' -->
+  <polygon points="108,140 204,140 204,160 176,160 244,376 270,376 350,160 324,160 324,140 396,140 396,160 374,160 282,396 232,396 136,160 108,160" fill="#F7F6F2" />
+</svg>
