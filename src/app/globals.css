@@ -2982,9 +2982,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .daylight-shimmer,
-  .island-live-dot,
-  .wevi-aura-pill__glow,
-  .wevi-logo-glint {
+  .island-live-dot {
     animation: none !important;
   }
 
@@ -2996,302 +2994,143 @@ a {
 }
 
 /* =========================================================
-   @WEVIMOTION (Dgych9EIzJB) LUXURY LAUNCH & UI MOTION STRIP
+   3-CARD TACTILE ARCHITECTURE STRIP (QUIET GALLERY RESTRAINT)
    ========================================================= */
-.wevi-strip {
-  margin-top: clamp(44px, 5.5vw, 72px);
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: 26px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.wevi-strip__header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--border-subtle);
+.wevi-section {
+  margin-top: clamp(48px, 6vw, 76px);
 }
 
 .wevi-strip__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 24px);
   align-items: stretch;
 }
 
-.wevi-strip__col {
+.wevi-card {
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-card);
+}
+
+/* Card 1: Inbound Channel Slot-Drum */
+.wevi-platform-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-/* 1. Aura Pill (#12) */
-.wevi-aura-pill {
-  position: relative;
-  display: inline-flex;
-  padding: 1.5px;
-  border-radius: 999px;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.wevi-aura-pill__glow {
-  position: absolute;
-  inset: -140%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(31, 122, 83, 0.85) 85deg,
-    rgba(154, 123, 79, 0.8) 170deg,
-    transparent 240deg
-  );
-  animation: weviAuraSpin 4.6s linear infinite;
-  z-index: 0;
-}
-
-@keyframes weviAuraSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.wevi-aura-pill__core {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: #141413;
-  color: #f7f6f2;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-}
-
-.wevi-aura-pill__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
-
-/* 2. Switch On (#1 — Focus/Direct-Booking Toggle) */
-.wevi-switch-card {
-  width: 100%;
-  min-height: 62px;
-  padding: 12px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--border-default);
-  background: var(--bg-canvas);
-  color: var(--ink-primary);
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  text-align: left;
-  transition: background-color 0.28s var(--ease-cinema),
-    border-color 0.28s var(--ease-cinema),
-    color 0.28s var(--ease-cinema),
-    box-shadow 0.28s var(--ease-cinema);
-}
-
-.wevi-switch-card.is-on {
-  background: #141413;
-  border-color: #141413;
-  color: #f7f6f2;
-  box-shadow: 0 14px 32px -12px rgba(20, 20, 19, 0.34);
-}
-
-.wevi-switch-card__badge {
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.67rem;
-  font-weight: 600;
-  background: rgba(31, 122, 83, 0.14);
-  color: var(--accent-live);
-  flex-shrink: 0;
-}
-
-.wevi-switch-card.is-on .wevi-switch-card__badge {
-  background: rgba(47, 208, 138, 0.16);
-  color: #5ce0a8;
-}
-
-.wevi-switch-card__label {
-  flex: 1;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.wevi-switch-track {
-  width: 44px;
-  height: 25px;
-  padding: 3px;
-  border-radius: 999px;
-  background: rgba(124, 121, 114, 0.28);
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  transition: background-color 0.26s var(--ease-cinema);
-}
-
-.wevi-switch-card.is-on .wevi-switch-track {
-  background: var(--accent-live);
-}
-
-.wevi-switch-thumb {
-  width: 19px;
-  height: 19px;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.32s var(--ease-island);
-}
-
-.wevi-switch-card.is-on .wevi-switch-thumb {
-  transform: translate3d(19px, 0, 0);
-}
-
-/* 3. Platform Roll (#2 — Vertical 3D Slot-Drum) */
-.wevi-platform-roll {
-  flex: 1;
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--border-default);
-  background: var(--bg-canvas);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
+  gap: 18px;
 }
 
 .wevi-platform-roll__prefix {
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+  margin-top: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .wevi-platform-roll__window {
-  height: 32px;
+  margin-top: 8px;
   overflow: hidden;
-  display: block;
+  position: relative;
 }
 
 .wevi-platform-roll__track {
   display: flex;
   flex-direction: column;
-  transition: transform 0.56s var(--ease-cinema);
+  transition: transform 0.52s var(--ease-cinema);
   will-change: transform;
 }
 
 .wevi-platform-roll__row {
-  height: 32px;
-  display: inline-flex;
+  flex: 0 0 42px;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.94rem;
+  gap: 10px;
+  transition: opacity 0.28s ease;
+}
+
+.wevi-platform-roll__name {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
 }
 
 .wevi-platform-roll__chip {
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 3px 8px;
+  border-radius: 7px;
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
-/* 4. Logo Glint (#9 — Specular Metallic Sheen) */
-.wevi-logo-glint {
-  background: linear-gradient(
-    110deg,
-    var(--ink-muted) 0%,
-    var(--ink-muted) 38%,
-    var(--ink-primary) 50%,
-    var(--ink-muted) 62%,
-    var(--ink-muted) 100%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: weviGlintSweep 4.2s ease-in-out infinite;
+.wevi-platform-roll__note {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
 }
 
-@keyframes weviGlintSweep {
-  0% {
-    background-position: 160% 0;
-  }
-  65%,
-  100% {
-    background-position: -60% 0;
-  }
+.wevi-platform-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
 }
 
-/* 5. Focus Sweep Tagline (#4 & #13) */
-.wevi-focus-sweep {
-  margin: 0;
-  font-size: 0.94rem;
+.wevi-platform-dot-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 500;
-  color: var(--ink-primary);
-  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.wevi-focus-sweep__word {
-  display: inline-block;
-  transition: opacity 0.42s ease, filter 0.42s ease;
-  will-change: opacity, filter;
+.wevi-platform-dot-btn.is-active {
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-inverse);
 }
 
-/* 6. Scroll Select (#8 — Curved Opacity Drum Wheel) */
+/* Card 2: Curved Opacity Architecture Selector */
 .wevi-wheel-card {
-  padding: 16px 18px;
-  border-radius: 20px;
-  border: 1px solid var(--border-default);
-  background: linear-gradient(140deg, var(--bg-canvas) 0%, #ffffff 100%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
 }
 
 .wevi-wheel-card__title {
-  font-size: 1.04rem;
+  font-size: 1.12rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .wevi-wheel-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .wevi-wheel-item {
   width: 100%;
-  padding: 6px 10px;
+  padding: 6px 11px;
   border-radius: 10px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-secondary);
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 500;
   display: flex;
   align-items: center;
@@ -3307,11 +3146,10 @@ a {
 }
 
 .wevi-wheel-item.is-active {
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   border-color: var(--border-default);
   color: var(--ink-primary);
   font-weight: 600;
-  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.05);
 }
 
 .wevi-wheel-dot {
@@ -3326,11 +3164,11 @@ a {
   background: var(--accent-live);
 }
 
-/* 7. Deck Flip (#15 — 3D Stacked Card Perspective Deck) */
+/* Card 3: 3-Step Perspective Flip Deck */
 .wevi-deck {
   position: relative;
-  min-height: 176px;
-  padding-top: 22px;
+  min-height: 236px;
+  padding-top: 20px;
   perspective: 900px;
   cursor: pointer;
   user-select: none;
@@ -3338,18 +3176,13 @@ a {
 
 .wevi-deck__card {
   position: absolute;
-  inset: 22px 0 0 0;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  box-shadow: var(--shadow-card);
+  inset: 20px 0 0 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   transform-origin: center top;
-  transition: transform 0.48s var(--ease-cinema), opacity 0.38s ease;
+  transition: transform 0.46s var(--ease-cinema), opacity 0.36s ease;
   will-change: transform, opacity;
 }
 
@@ -3367,7 +3200,7 @@ a {
 }
 
 .wevi-deck__headline {
-  font-size: 1.02rem;
+  font-size: 1.08rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-primary);
@@ -3375,8 +3208,8 @@ a {
 
 .wevi-deck__detail {
   margin: 0;
-  font-size: 0.82rem;
-  line-height: 1.46;
+  font-size: 0.84rem;
+  line-height: 1.5;
   color: var(--ink-secondary);
 }
 
@@ -3386,6 +3219,6 @@ a {
   }
 
   .wevi-deck {
-    min-height: 186px;
+    min-height: 206px;
   }
 }
