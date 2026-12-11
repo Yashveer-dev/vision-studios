@@ -66,8 +66,7 @@ export function WeviPlatformRoll({
                 style={{
                   height: `${ROW_H}px`,
                   minHeight: `${ROW_H}px`,
-                  maxHeight: `${ROW_H}px`,
-                  opacity: i === idx ? 1 : 0
+                  maxHeight: `${ROW_H}px`
                 }}
               >
                 <span
