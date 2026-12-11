@@ -166,14 +166,14 @@ export const STUDIO_INFO = {
   turnaround: "48 hours",
   standardPriceUsd: 1000,
   standardPriceAed: 3670,
-  standardPriceInr: 50000,
+  standardPriceInr: 90000,
   depositUsd: 500,
   monthlyCareUsd: 55,
   monthlyCareAed: 200,
-  monthlyCareInr: 2500,
+  monthlyCareInr: 5500,
   walkthroughUsd: 1000,
   walkthroughAed: 3670,
-  walkthroughInr: 50000,
+  walkthroughInr: 90000,
   paymentMethods: "PayPal & UPI"
 } as const;
 

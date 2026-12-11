@@ -40,13 +40,13 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
   },
   INR: {
     code: "INR",
-    short: "₹50,000",
-    total: "₹50,000",
-    deposit: "₹25,000",
-    splitText: "₹25,000 + ₹25,000",
-    monthlyCare: "₹2,500 / month",
-    walkthroughAddOn: "₹50,000",
-    label: "INR (₹50,000)"
+    short: "₹90,000",
+    total: "₹90,000",
+    deposit: "₹45,000",
+    splitText: "₹45,000 + ₹45,000",
+    monthlyCare: "₹5,500 / month",
+    walkthroughAddOn: "₹90,000",
+    label: "INR (₹90,000)"
   }
 };
 
