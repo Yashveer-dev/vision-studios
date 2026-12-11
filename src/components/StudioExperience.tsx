@@ -22,6 +22,7 @@ import {
   ScrambleHeadline,
   VelocityMarquee
 } from "@/components/TactileEffects";
+import { WeviSignatureStrip } from "@/components/motion/WeviLuxuryElements";
 import { WalkthroughShowcase } from "@/components/WalkthroughShowcase";
 import {
   CURRENCY_MAP,
@@ -544,6 +545,8 @@ export function StudioExperience() {
                 }}
               />
             </div>
+
+            <WeviSignatureStrip />
 
             <div
               className="section-title-row"

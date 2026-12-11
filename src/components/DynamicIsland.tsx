@@ -24,29 +24,29 @@ export const CURRENCY_MAP: Record<CurrencyCode, CurrencySpec> = {
     total: "$1,000",
     deposit: "$500",
     splitText: "$500 + $500",
-    monthlyCare: "$50 / month",
+    monthlyCare: "$55 / month",
     walkthroughAddOn: "$1,000",
     label: "USD ($1,000)"
   },
   AED: {
     code: "AED",
-    short: "AED 3,650",
-    total: "AED 3,650",
-    deposit: "AED 1,825",
-    splitText: "AED 1,825 + 1,825",
-    monthlyCare: "AED 185 / month",
-    walkthroughAddOn: "AED 3,650",
-    label: "AED (3,650)"
+    short: "AED 3,670",
+    total: "AED 3,670",
+    deposit: "AED 1,835",
+    splitText: "AED 1,835 + 1,835",
+    monthlyCare: "AED 200 / month",
+    walkthroughAddOn: "AED 3,670",
+    label: "AED (3,670)"
   },
   INR: {
     code: "INR",
-    short: "₹90,000",
-    total: "₹90,000",
-    deposit: "₹45,000",
-    splitText: "₹45,000 + ₹45,000",
-    monthlyCare: "₹4,500 / month",
-    walkthroughAddOn: "₹90,000",
-    label: "INR (₹90,000)"
+    short: "₹50,000",
+    total: "₹50,000",
+    deposit: "₹25,000",
+    splitText: "₹25,000 + ₹25,000",
+    monthlyCare: "₹2,500 / month",
+    walkthroughAddOn: "₹50,000",
+    label: "INR (₹50,000)"
   }
 };
 

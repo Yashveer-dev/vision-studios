@@ -165,15 +165,15 @@ export const STUDIO_INFO = {
   whatsappDigits: "917398201362",
   turnaround: "48 hours",
   standardPriceUsd: 1000,
-  standardPriceAed: 3650,
-  standardPriceInr: 90000,
+  standardPriceAed: 3670,
+  standardPriceInr: 50000,
   depositUsd: 500,
-  monthlyCareUsd: 50,
-  monthlyCareAed: 185,
-  monthlyCareInr: 4500,
+  monthlyCareUsd: 55,
+  monthlyCareAed: 200,
+  monthlyCareInr: 2500,
   walkthroughUsd: 1000,
-  walkthroughAed: 3650,
-  walkthroughInr: 90000,
+  walkthroughAed: 3670,
+  walkthroughInr: 50000,
   paymentMethods: "PayPal & UPI"
 } as const;
 
